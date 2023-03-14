@@ -31,94 +31,246 @@ class MyApp extends StatelessWidget {
 // is not restarted.
         primarySwatch: Colors.deepPurple,
       ),
-      home: const MyHomePage(title: 'Moodie'),
+      home: const Homepage(),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-// This widget is the home page of your application. It is stateful, meaning
-// that it has a State object (defined below) that contains fields that affect
-// how it looks.
-
-// This class is the configuration for the state. It holds the values (in this
-// case the title) provided by the parent (in this case the App widget) and
-// used by the build method of the State. Fields in a Widget subclass are
-// always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-// This call to setState tells the Flutter framework that something has
-// changed in this State, which causes it to rerun the build method below
-// so that the display can reflect the updated values. If we changed
-// _counter without calling setState(), then the build method would not be
-// called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
+class Homepage extends StatelessWidget {
+  const Homepage({super.key});
 
   @override
   Widget build(BuildContext context) {
-// This method is rerun every time setState is called, for instance as done
-// by the _incrementCounter method above.
-//
-// The Flutter framework has been optimized to make rerunning build methods
-// fast, so that you can just rebuild anything that needs updating rather
-// than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-// Here we take the value from the MyHomePage object that was created by
-// the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color.fromRGBO(112, 29, 83, 1),
+              Color.fromRGBO(30, 30, 30, 1)
+            ]),
       ),
-      body: Center(
-// Center is a layout widget. It takes a single child and positions it
-// in the middle of the parent.
-
-        child: Column(
-// Column is also a layout widget. It takes a list of children and
-// arranges them vertically. By default, it sizes itself to fit its
-// children horizontally, and tries to be as tall as its parent.
-//
-// Invoke "debug painting" (press "p" in the console, choose the
-// "Toggle Debug Paint" action from the Flutter Inspector in Android
-// Studio, or the "Toggle Debug Paint" command in Visual Studio Code)
-// to see the wireframe for each widget.
-//
-// Column has various properties to control how it sizes itself and
-// how it positions its children. Here we use mainAxisAlignment to
-// center the children vertically; the main axis here is the vertical
-// axis because Columns are vertical (the cross axis would be
-// horizontal).
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text(
-              'You have pushed the button this many times:',
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        //extendBodyBehindAppBar: true,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          centerTitle: true,
+          toolbarHeight: 90,
+          flexibleSpace: SafeArea(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                const Icon(
+                  Icons.more_horiz,
+                  color: Colors.white,
+                  size: 40,
+                  semanticLabel:
+                      'Three horizontal dots, indicating more options available',
+                ),
+                Text(
+                  'Moodie',
+                  style: TextStyle(
+                      shadows: [
+                        Shadow(
+                            color: Colors.black.withOpacity(0.3),
+                            offset: const Offset(2, 1),
+                            blurRadius: 15),
+                      ],
+                      color: const Color.fromRGBO(207, 184, 66, 1),
+                      fontFamily: 'Leckerli One',
+                      fontSize: 64,
+                      fontWeight: FontWeight.normal,
+                      height: 1),
+                ),
+                Container(
+                  height: 40,
+                  width: 40,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.white, width: 3.0),
+                    shape: BoxShape.circle,
+                  ),
+                  child: IconButton(
+                    iconSize: 20,
+                    padding: EdgeInsets.zero,
+                    icon: Image.asset('./assets/images/avatar.png'),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) =>
+                                const Homepage() /*TODO ProfileScreen*/),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
+          ),
+        ),
+        body: Column(
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20.0, 0.0, 20.0, 10.0),
+              child: SizedBox(
+                height: 40,
+                child: TextField(
+                  /*TODO controller:,*/
+                  decoration: InputDecoration(
+                    contentPadding: const EdgeInsets.only(top: 5.0),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      borderSide: const BorderSide(
+                        width: 0,
+                        style: BorderStyle.none,
+                      ),
+                    ),
+                    filled: true,
+                    fillColor: Colors.white,
+                    hintText: 'Search',
+                    hintStyle: const TextStyle(
+                      color: Color.fromRGBO(112, 29, 83, 1),
+                    ),
+                    suffixIcon: IconButton(
+                      icon: const Icon(
+                        Icons.close,
+                        color: Color.fromRGBO(112, 29, 83, 1),
+                      ),
+                      onPressed: /*TODO: Search screen (https://flutterassets.com/search-bar-in-flutter/)*/
+                          () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const Homepage()),
+                        );
+                      },
+                    ),
+                    prefixIcon: IconButton(
+                      icon: const Icon(
+                        Icons.search,
+                        color: Color.fromRGBO(112, 29, 83, 1),
+                      ),
+                      onPressed: /*TODO: Search screen (https://flutterassets.com/search-bar-in-flutter/)*/
+                          () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const Homepage()),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 5.0),
+              child: Container(
+                alignment: Alignment.center,
+                padding: const EdgeInsets.all(20.0),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30.0),
+                  color: const Color.fromRGBO(112, 29, 83, 1),
+                ),
+                child: Column(
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.only(top: 15.0, bottom: 15.0),
+                      child: Text(
+                        'SUGGESTED MOVIES',
+                        style: TextStyle(
+                          fontFamily: 'Josefin Sans',
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          fontSize: 24,
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 15.0, bottom: 15.0),
+                      child: Container(
+                        alignment: const Alignment(1.1, 1.0),
+                        height: MediaQuery.of(context).size.height * 0.2,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10.0),
+                          image: const DecorationImage(
+                            image: AssetImage('assets/images/mazeRunner.jpeg'),
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        child: Container(
+                          padding:
+                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(30.0),
+                            color: const Color.fromRGBO(207, 185, 66, 1),
+                          ),
+                          child: const Text(
+                            'The Maze Runner',
+                            style: TextStyle(
+                              fontFamily: 'Josefin Sans',
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
+                              color: Color.fromRGBO(112, 29, 83, 1),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 15.0, bottom: 15.0),
+                      child: Container(
+                        alignment: const Alignment(1.1, 1.0),
+                        height: MediaQuery.of(context).size.height * 0.2,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10.0),
+                          image: const DecorationImage(
+                            image: AssetImage('assets/images/mazeRunner.jpeg'),
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        child: Container(
+                          padding:
+                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(30.0),
+                            color: const Color.fromRGBO(207, 185, 66, 1),
+                          ),
+                          child: const Text(
+                            'The Maze Runner',
+                            style: TextStyle(
+                              fontFamily: 'Josefin Sans',
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
+                              color: Color.fromRGBO(112, 29, 83, 1),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const Expanded(
+              child: Align(
+                alignment: Alignment.center,
+                child: Text(
+                  '©2LEIC13T2',
+                  style: TextStyle(
+                    color: Color.fromRGBO(207, 185, 66, 1),
+                    fontFamily: 'Josefin Sans',
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
             ),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
     );
   }
 }
-
