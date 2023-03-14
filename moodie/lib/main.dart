@@ -31,12 +31,14 @@ class MyApp extends StatelessWidget {
 // is not restarted.
         primarySwatch: Colors.deepPurple,
       ),
-      home: Homepage(),
+      home: const Homepage(),
     );
   }
 }
 
 class Homepage extends StatelessWidget {
+  const Homepage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -99,7 +101,7 @@ class Homepage extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                             builder: (context) =>
-                                Homepage() /*TODO ProfileScreen*/),
+                                const Homepage() /*TODO ProfileScreen*/),
                       );
                     },
                   ),
@@ -140,7 +142,8 @@ class Homepage extends StatelessWidget {
                           () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => Homepage()),
+                          MaterialPageRoute(
+                              builder: (context) => const Homepage()),
                         );
                       },
                     ),
@@ -153,7 +156,8 @@ class Homepage extends StatelessWidget {
                           () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => Homepage()),
+                          MaterialPageRoute(
+                              builder: (context) => const Homepage()),
                         );
                       },
                     ),
@@ -164,19 +168,102 @@ class Homepage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 5.0),
               child: Container(
-                width: double.infinity,
-                height: 360,
+                alignment: Alignment.center,
                 padding: const EdgeInsets.all(20.0),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30.0),
-                  color: Color.fromRGBO(112, 29, 83, 1),
+                  color: const Color.fromRGBO(112, 29, 83, 1),
                 ),
-                child: SizedBox(
-                  height: 10,
-                  width: 10,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(30.0),
-                    child: Image.asset('assets/images/mazeRunner.jpeg', fit: BoxFit.fill,),
+                child: Column(
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.only(top: 15.0, bottom: 15.0),
+                      child: Text(
+                        'SUGGESTED MOVIES',
+                        style: TextStyle(
+                          fontFamily: 'Josefin Sans',
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          fontSize: 24,
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 15.0, bottom: 15.0),
+                      child: Container(
+                        alignment: const Alignment(1.1, 1.0),
+                        height: MediaQuery.of(context).size.height * 0.2,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10.0),
+                          image: const DecorationImage(
+                            image: AssetImage('assets/images/mazeRunner.jpeg'),
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        child: Container(
+                          padding:
+                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(30.0),
+                            color: const Color.fromRGBO(207, 185, 66, 1),
+                          ),
+                          child: const Text(
+                            'The Maze Runner',
+                            style: TextStyle(
+                              fontFamily: 'Josefin Sans',
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
+                              color: Color.fromRGBO(112, 29, 83, 1),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 15.0, bottom: 15.0),
+                      child: Container(
+                        alignment: const Alignment(1.1, 1.0),
+                        height: MediaQuery.of(context).size.height * 0.2,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10.0),
+                          image: const DecorationImage(
+                            image: AssetImage('assets/images/mazeRunner.jpeg'),
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        child: Container(
+                          padding:
+                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(30.0),
+                            color: const Color.fromRGBO(207, 185, 66, 1),
+                          ),
+                          child: const Text(
+                            'The Maze Runner',
+                            style: TextStyle(
+                              fontFamily: 'Josefin Sans',
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
+                              color: Color.fromRGBO(112, 29, 83, 1),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const Expanded(
+              child: Align(
+                alignment: Alignment.center,
+                child: Text(
+                  '©2LEIC13T2',
+                  style: TextStyle(
+                    color: Color.fromRGBO(207, 185, 66, 1),
+                    fontFamily: 'Josefin Sans',
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
