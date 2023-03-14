@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:moodie/services/authService.dart';
 
+/*
 class Login extends StatefulWidget {
   final Function toggleView;
 
@@ -51,9 +52,14 @@ class _LoginState extends State<Login> {
     );
   }
 }
+*/
 
 class Login extends StatefulWidget {
-  const Login({Key? key}) : super(key: key);
+  //final Function toggleView;
+
+  const Login({Key? key /*, required this.toggleView*/
+      })
+      : super(key: key);
 
   @override
   State<Login> createState() => _LoginState();
@@ -75,11 +81,11 @@ class _LoginState extends State<Login> {
     return Container(
       decoration: const BoxDecoration(
           gradient: LinearGradient(colors: [
-            Color(0xff6F1C54),
-            Color(0xff6F1C54),
-            Color(0xff4A1D3A),
-            Color(0xff281E26),
-          ], begin: Alignment.topCenter, end: Alignment.bottomCenter)),
+        Color(0xff6F1C54),
+        Color(0xff6F1C54),
+        Color(0xff4A1D3A),
+        Color(0xff281E26),
+      ], begin: Alignment.topCenter, end: Alignment.bottomCenter)),
       child: SafeArea(
         child: Scaffold(
           backgroundColor: Colors.transparent,
@@ -87,25 +93,16 @@ class _LoginState extends State<Login> {
             child: Column(
               children: [
                 SizedBox(
-                  height: MediaQuery
-                      .of(context)
-                      .size
-                      .height * 0.2,
+                  height: MediaQuery.of(context).size.height * 0.2,
                 ),
                 Container(
                   margin:
-                  const EdgeInsets.symmetric(vertical: 10, horizontal: 50),
-                  height: MediaQuery
-                      .of(context)
-                      .size
-                      .height * 0.4,
-                  width: MediaQuery
-                      .of(context)
-                      .size
-                      .width,
+                      const EdgeInsets.symmetric(vertical: 10, horizontal: 50),
+                  height: MediaQuery.of(context).size.height * 0.35,
+                  width: MediaQuery.of(context).size.width,
                   decoration: BoxDecoration(
                     color: const Color(0xff6F1C54),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(30.0),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 30.0),
@@ -129,7 +126,7 @@ class _LoginState extends State<Login> {
                             style: TextStyle(
                               color: Colors.white,
                               fontFamily: 'Inter',
-                              fontWeight: 400,
+                              fontWeight: FontWeight.w400,
                               fontSize: 12,
                             ),
                           ),
@@ -140,26 +137,29 @@ class _LoginState extends State<Login> {
                         SizedBox(
                           height: 45,
                           child: TextFormField(
+                            onChanged: (val) {
+                              setState(() => email = val);
+                            },
                             //controller: userNameController,
                             decoration: InputDecoration(
                               contentPadding: const EdgeInsets.all(0),
-                              prefixIcon: const Icon(Icons.person_3_outlined),
+                              prefixIcon: const Icon(
+                                Icons.person_outline,
+                                color: Color(0xff6F1C54),
+                              ),
                               fillColor: Colors.white,
                               filled: true,
                               border: InputBorder.none,
                               enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(
-                                    color: Colors.white),
+                                borderRadius: BorderRadius.circular(10),
+                                borderSide:
+                                    const BorderSide(color: Colors.white),
                               ),
                               focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                                 borderSide:
-                                const BorderSide(color: Color(0xffE3E3E3)),
+                                    const BorderSide(color: Color(0xffE3E3E3)),
                               ),
-                              onChanged: (val) {
-                                setState(() => email = val);
-                              },
                             ),
                           ),
                         ),
@@ -173,7 +173,7 @@ class _LoginState extends State<Login> {
                             style: TextStyle(
                               color: Colors.white,
                               fontFamily: 'Inter',
-                              fontWeight: 400,
+                              fontWeight: FontWeight.w400,
                               fontSize: 12,
                             ),
                           ),
@@ -184,26 +184,30 @@ class _LoginState extends State<Login> {
                         SizedBox(
                           height: 45,
                           child: TextFormField(
+                            onChanged: (val) {
+                              setState(() => email = val);
+                            },
+                            obscureText: true,
                             //controller: userNameController,
                             decoration: InputDecoration(
                               contentPadding: const EdgeInsets.all(0),
-                              prefixIcon: const Icon(Icons.lock_outline),
+                              prefixIcon: const Icon(
+                                Icons.lock_outline,
+                                color: Color(0xff6F1C54),
+                              ),
                               fillColor: Colors.white,
                               filled: true,
                               border: InputBorder.none,
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(
-                                    color: Colors.white),
+                                borderSide:
+                                    const BorderSide(color: Colors.white),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                                 borderSide:
-                                const BorderSide(color: Color(0xffE3E3E3)),
+                                    const BorderSide(color: Color(0xffE3E3E3)),
                               ),
-                              onChanged: (val) {
-                                setState(() => email = val);
-                              },
                             ),
                           ),
                         ),
@@ -212,91 +216,92 @@ class _LoginState extends State<Login> {
                         ),
                         showErrorText
                             ? const Text(
-                          'Your username or password were incorrect.',
-                          style: TextStyle(
-                            color: Color(0xffCEB846),
-                            fontFamily: 'Inter',
-                            fontWeight: 400,
-                            fontSize: 10,
-                          ),
-                        )
+                                'Your username or password were incorrect.',
+                                style: TextStyle(
+                                  color: Color(0xffCEB846),
+                                  fontFamily: 'Inter',
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 10,
+                                ),
+                              )
                             : const SizedBox(),
                         const SizedBox(
                           height: 15,
                         ),
                         Center(
-                          child: ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  backgroundColor: const Color(0xffCEB846),
-                                  foregroundColor: Colors.white),
+                          child: Container(
+                            width: MediaQuery.of(context).size.width * 0.35,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: const Color(0xffCEB846),
+                            ),
+                            child: IconButton(
+                              icon: const Icon(Icons.shortcut),
+                              color: Colors.white,
                               onPressed: () {
                                 setState(() {
                                   showErrorText = !showErrorText;
                                 });
                               },
-                              child: const Padding(
-                                padding: EdgeInsets.all(4.0),
-                                child: Text(
-                                  'Login',
-                                  style: TextStyle(
-                                      fontSize: 30,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              )),
+                            ),
+                          ),
                         ),
                       ],
                     ),
                   ),
                 ),
                 SizedBox(
-                  height: MediaQuery
-                      .of(context)
-                      .size
-                      .height * 0.15,
+                  height: MediaQuery.of(context).size.height * 0.10,
                 ),
                 const Text(
                   'Don\'t have an account?',
                   style: TextStyle(
                     color: Colors.white,
                     fontFamily: 'Inter',
-                    fontWeight: 500,
+                    fontWeight: FontWeight.w500,
                     fontSize: 11,
                   ),
                 ),
                 ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        backgroundColor: const Color(0xff6F1C54),
-                        foregroundColor: Colors.white),
-                    onPressed: () {
-                      setState(() {
-                        showErrorText = !showErrorText;
-                      });
-                    },
-                    child: const Text(
-                      'SIGN UP',
-                      style: TextStyle(
-                          fontSize: 20, fontWeight: FontWeight.bold),
-                    )),
-
-                const Text('Moodie',
+                  style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      backgroundColor: const Color(0xff6F1C54),
+                      foregroundColor: Colors.white),
+                  onPressed: () {
+                    setState(() {
+                      showErrorText = !showErrorText;
+                    });
+                  },
+                  child: const Text(
+                    'SIGN UP',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      fontFamily: 'Josefin Sans',
+                    ),
+                  ),
+                ),
+                Text(
+                  'Moodie',
                   style: TextStyle(
+                    shadows: [
+                      Shadow(
+                          color: Colors.black.withOpacity(0.3),
+                          offset: const Offset(2, 1),
+                          blurRadius: 15),
+                    ],
                     fontSize: 50,
-                    color: Color(0xffCEB846),
+                    color: const Color(0xffCEB846),
                     fontFamily: 'Leckerli One',
                   ),
                 ),
               ],
             ),
-          ),)
-        ,
-      )
-      ,
+          ),
+        ),
+      ),
     );
   }
 }

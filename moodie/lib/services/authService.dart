@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
-
+/*
   User _createUser(User user) {
     return user != null ? User(uid: uid)
   }
@@ -23,7 +23,7 @@ class AuthService {
       return null;
     }
   }
-
+*/
 //Email/Password Register
 
 //Sign Out

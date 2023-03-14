@@ -1,9 +1,11 @@
+/*
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/screens/login/login.dart';
 import 'package:provider/provider.dart';
 
 import 'home/home.dart';
+
 
 class AuthWrapper extends StatelessWidget {
   const AuthWrapper({Key? key}) : super(key: key);
@@ -19,3 +21,4 @@ class AuthWrapper extends StatelessWidget {
     }
   }
 }
+ */
