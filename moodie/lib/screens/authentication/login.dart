@@ -89,11 +89,25 @@ class _LoginState extends State<Login> {
       child: SafeArea(
         child: Scaffold(
           backgroundColor: Colors.transparent,
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0.0,
+            leading: Padding(
+              padding: const EdgeInsets.only(left: 20),
+              child: IconButton(
+                color: const Color(0xffCEB846),
+                icon: const Icon(Icons.arrow_back_ios_new),
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+              ),
+            ),
+          ),
           body: SingleChildScrollView(
             child: Column(
               children: [
                 SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.2,
+                  height: MediaQuery.of(context).size.height * 0.1,
                 ),
                 Container(
                   margin:

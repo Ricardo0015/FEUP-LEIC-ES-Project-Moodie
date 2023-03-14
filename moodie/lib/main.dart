@@ -34,12 +34,14 @@ class MyApp extends StatelessWidget {
 // is not restarted.
         primarySwatch: Colors.deepPurple,
       ),
-      home: Login(),
+      home: const Homepage(),
     );
   }
 }
 
 class Homepage extends StatelessWidget {
+  const Homepage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -101,8 +103,8 @@ class Homepage extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) =>
-                                Homepage() /*TODO ProfileScreen*/),
+                            builder: (context) => const
+                                Login() /*TODO ProfileScreen*/),
                       );
                     },
                   ),
@@ -143,7 +145,7 @@ class Homepage extends StatelessWidget {
                           () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => Homepage()),
+                          MaterialPageRoute(builder: (context) => const Homepage()),
                         );
                       },
                     ),
@@ -156,7 +158,7 @@ class Homepage extends StatelessWidget {
                           () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => Homepage()),
+                          MaterialPageRoute(builder: (context) => const Homepage()),
                         );
                       },
                     ),
@@ -172,7 +174,7 @@ class Homepage extends StatelessWidget {
                 padding: const EdgeInsets.all(20.0),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30.0),
-                  color: Color.fromRGBO(112, 29, 83, 1),
+                  color: const Color.fromRGBO(112, 29, 83, 1),
                 ),
                 child: SizedBox(
                   height: 10,
