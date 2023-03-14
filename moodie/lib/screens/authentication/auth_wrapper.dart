@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:moodie/screens/authentication/login.dart';
 import 'package:moodie/screens/authentication/register.dart';
 
+/*
 class AuthWrapper extends StatefulWidget {
   const AuthWrapper({Key? key}) : super(key: key);
 
@@ -21,3 +22,4 @@ class _AuthWrapperState extends State<AuthWrapper> {
     return showLogin ? Login(toggleView: toggleView) : Register(toggleView: toggleView);
   }
 }
+*/

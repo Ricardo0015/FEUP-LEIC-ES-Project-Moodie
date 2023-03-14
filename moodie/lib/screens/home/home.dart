@@ -10,9 +10,7 @@ class Home extends StatelessWidget {
         children: <Widget>[
           SizedBox(height: 20.0),
           TextFormField(
-            onChanged: (val) {
-
-            },
+            onChanged: (val) {},
           ),
           SizedBox(height: 20.0),
           TextFormField(
