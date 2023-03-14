@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
+import 'screens/authentication/login.dart';
+
 
 // ...
 
@@ -31,7 +33,7 @@ class MyApp extends StatelessWidget {
 // is not restarted.
         primarySwatch: Colors.deepPurple,
       ),
-      home: Homepage(),
+      home: Login(),
     );
   }
 }
@@ -66,7 +68,7 @@ class Homepage extends StatelessWidget {
                   color: Colors.white,
                   size: 40,
                   semanticLabel:
-                      'Three horizontal dots, indicating more options available',
+                  'Three horizontal dots, indicating more options available',
                 ),
                 Text(
                   'Moodie',
@@ -176,7 +178,8 @@ class Homepage extends StatelessWidget {
                   width: 10,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(30.0),
-                    child: Image.asset('assets/images/mazeRunner.jpeg', fit: BoxFit.fill,),
+                    child: Image.asset(
+                      'assets/images/mazeRunner.jpeg', fit: BoxFit.fill,),
                   ),
                 ),
               ),
