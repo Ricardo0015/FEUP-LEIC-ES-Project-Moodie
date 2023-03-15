@@ -1,17 +1,17 @@
-_[your product name]_ Development Report
+Moodie Development Report
 
-Welcome to the documentation pages of the _[your product name]_!
+Welcome to the documentation pages of the Moodle!
 
 You can find here details about the product (or mini-app or module), from a high-level vision to low-level implementation decisions, a kind of Software Development Report, organized by discipline (as of Rational Unified Process): 
 
 * Business modeling 
-  * [Product Vision](https://github.com/FEUP-LEIC-ES-2022-23/templates/blob/main/docs/ProductVision.md)
+  * [Product Vision](https://github.com/FEUP-LEIC-ES-2022-23/2LEIC13T2/blob/main/moodie/docs/ProductVision.md)
   * [Elevator Pitch](https://github.com/FEUP-LEIC-ES-2022-23/templates/blob/main/docs/ElevatorPitch.md)
-* [Requirements](https://github.com/FEUP-LEIC-ES-2022-23/templates/blob/main/docs/requirements.md)
+* [Requirements](https://github.com/FEUP-LEIC-ES-2022-23/2LEIC13T2/blob/main/moodie/docs/requirements.md)
   * [Use Case Model](https://github.com/FEUP-LEIC-ES-2022-23/templates/blob/main/docs/requirements.md#Use-case-model)
   * [User stories](https://github.com/FEUP-LEIC-ES-2022-23/templates/blob/main/docs/requirements.md#User-stories)
   * [Domain model](https://github.com/FEUP-LEIC-ES-2022-23/templates/blob/main/docs/requirements.md#Domain-model)
-* [Architecture and Design](https://github.com/FEUP-LEIC-ES-2022-23/templates/blob/main/docs/ArchitectureAndDesign.md)
+* [Architecture and Design](https://github.com/FEUP-LEIC-ES-2022-23/2LEIC13T2/blob/main/moodie/docs/ArchitectureAndDesign.md)
   * [Logical architecture]
   * [Physical architecture]
   * [Vertical prototype]
@@ -26,7 +26,8 @@ Please contact us!
 
 Thank you!
 
-*team members names*
-
----
-
+Diogo Monteiro
+Matilde Faro
+Ricardo Cardoso
+Ricardo Leite
+Rita Lopes
