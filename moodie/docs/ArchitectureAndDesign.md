@@ -4,9 +4,10 @@
 - Movies and moods UI - Refers to the user interface (his interaction with the app)
 - Movies and Moods display logic - Refers to the logic of how the information is displayed to the user
 - Movies and Moods database schema - Refers to the schema of how to store and organize data in a database
-- IMDB web parsing - Refers to the IMDB analysis in order to use the movie data to be able to show it on the app
- <p align="center" justify="center">
-  <img src=https://user-images.githubusercontent.com/114681434/225098041-c6510f68-eec8-42d0-b62d-8692cd9349b9.png>
+- IMDB API - Refers to the IMDB analysis in order to use the movie data to be able to show it on the app
+
+<p align="center" justify="center">
+  <img src=https://user-images.githubusercontent.com/114681434/225259932-a32f49ff-1e71-4b5e-88dc-ba9be1a56e8a.png>
 </p>
 
 
