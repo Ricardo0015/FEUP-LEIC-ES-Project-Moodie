@@ -16,7 +16,7 @@
 
 - Flutter - Framework for mobile applications, used to create the app
 - Dart - Programming language, used by flutter
-- MySQL - Relational database management system based on SQL, used to store data
+- NoSQL - Relational database management system based on SQL, used to store data
 - API - Communication between two or more computers, necessary to use information from IMDB
 
 #### Short description
@@ -24,16 +24,16 @@
 - Moodie application - Refers to the application used by each user
 - UI - Refers to how the information will appear to the user
 - Business logic services - Refers to the services responsible for determining how data can be created, stored, and changed
-- Database - Refers to the databases used to store profile information, movies, comments and moods
+- Database - Refers to the database used to store profile information, movies, comments and moods
 - IMDB API - As stated above, the API is necessary to use information from IMDB
 
 <p align="center" justify="center">
-  <img src=https://user-images.githubusercontent.com/114681434/225102402-8142dd87-0317-4e4e-b9c7-638b96562edf.png>
+  <img src=https://user-images.githubusercontent.com/114681434/225257424-b1d46e3f-1b2c-47bc-88e2-91d38a0b8028.png>
 </p>
 
 
 ### Vertical prototype
 
-The implemented feature allows to switch from the main menu to the login page and back
+We chose to implement the main menu and the login page and it is possible to switch from one to another.
 
 ![ezgif com-optimize](https://user-images.githubusercontent.com/114681434/225151633-9c71de2a-d543-4cea-b002-00646b6dddf3.gif)
