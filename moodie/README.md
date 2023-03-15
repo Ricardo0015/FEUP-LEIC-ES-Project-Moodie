@@ -27,7 +27,11 @@ Please contact us!
 Thank you!
 
 Diogo Monteiro
+
 Matilde Faro
+
 Ricardo Cardoso
+
 Ricardo Leite
+
 Rita Lopes
