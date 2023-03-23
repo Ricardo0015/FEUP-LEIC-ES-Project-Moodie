@@ -16,6 +16,7 @@ class _RegisterState extends State<Register> {
   final _formKey = GlobalKey<FormState>();
 
   String email = '';
+  String username = '';
   String password = '';
   String confirmPassword = '';
 
@@ -55,12 +56,12 @@ class _RegisterState extends State<Register> {
             child: Column(
               children: [
                 SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.1,
+                  height: MediaQuery.of(context).size.height * 0.05,
                 ),
                 Container(
                   margin:
                       const EdgeInsets.symmetric(vertical: 10, horizontal: 50),
-                  height: MediaQuery.of(context).size.height * 0.35,
+                  height: MediaQuery.of(context).size.height * 0.55,
                   width: MediaQuery.of(context).size.width,
                   decoration: BoxDecoration(
                     color: const Color(0xff6F1C54),
@@ -86,6 +87,54 @@ class _RegisterState extends State<Register> {
                           const Padding(
                             padding: EdgeInsets.only(left: 18.0),
                             child: Text(
+                              'email:',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w400,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          SizedBox(
+                            height: MediaQuery.of(context).size.height * 0.05,
+                            child: TextFormField(
+                              onChanged: (val) {
+                                setState(() => email = val);
+                              },
+                              obscureText: true,
+                              //controller: userNameController,
+                              decoration: InputDecoration(
+                                contentPadding: const EdgeInsets.all(0),
+                                prefixIcon: const Icon(
+                                  Icons.email_outlined,
+                                  color: Color(0xff6F1C54),
+                                ),
+                                fillColor: Colors.white,
+                                filled: true,
+                                border: InputBorder.none,
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide:
+                                      const BorderSide(color: Colors.white),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: const BorderSide(
+                                      color: Color(0xffE3E3E3)),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.only(left: 18.0),
+                            child: Text(
                               'username:',
                               style: TextStyle(
                                 color: Colors.white,
@@ -99,17 +148,10 @@ class _RegisterState extends State<Register> {
                             height: 5,
                           ),
                           SizedBox(
-                            height: 45,
+                            height: MediaQuery.of(context).size.height * 0.05,
                             child: TextFormField(
                               onChanged: (val) {
-                                setState(() => email = val);
-                              },
-                              //controller: userNameController,
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Enter a valid email';
-                                }
-                                return null;
+                                setState(() => username = val);
                               },
                               //controller: userNameController,
                               decoration: InputDecoration(
@@ -153,18 +195,10 @@ class _RegisterState extends State<Register> {
                             height: 5,
                           ),
                           SizedBox(
-                            height: 45,
+                            height: MediaQuery.of(context).size.height * 0.05,
                             child: TextFormField(
                               onChanged: (val) {
                                 setState(() => password = val);
-                              },
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Enter a valid password';
-                                } else if (value.length < 8) {
-                                  return 'Enter a password that is at least 8 characters long';
-                                }
-                                return null;
                               },
                               obscureText: true,
                               //controller: userNameController,
@@ -178,12 +212,12 @@ class _RegisterState extends State<Register> {
                                 filled: true,
                                 border: InputBorder.none,
                                 enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(10),
                                   borderSide:
                                       const BorderSide(color: Colors.white),
                                 ),
                                 focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(10),
                                   borderSide: const BorderSide(
                                       color: Color(0xffE3E3E3)),
                                 ),
@@ -209,7 +243,7 @@ class _RegisterState extends State<Register> {
                             height: 5,
                           ),
                           SizedBox(
-                            height: 45,
+                            height: MediaQuery.of(context).size.height * 0.05,
                             child: TextFormField(
                               onChanged: (val) {
                                 setState(() => confirmPassword = val);
@@ -226,64 +260,65 @@ class _RegisterState extends State<Register> {
                                 filled: true,
                                 border: InputBorder.none,
                                 enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(10),
                                   borderSide:
                                       const BorderSide(color: Colors.white),
                                 ),
                                 focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(10),
                                   borderSide: const BorderSide(
                                       color: Color(0xffE3E3E3)),
                                 ),
                               ),
                             ),
                           ),
-                          const SizedBox(
-                            height: 15,
-                          ),
-                          showErrorText && password != confirmPassword
-                              ? const Text(
-                                  'This password does not match ',
-                                  style: TextStyle(
-                                    color: Color(0xffCEB846),
-                                    fontFamily: 'Inter',
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 10,
-                                  ),
-                                )
-                              : const SizedBox(),
-                          const SizedBox(
-                            height: 11,
-                          ),
-                          showErrorText && password == email
-                              ? const Text(
-                                  'This username is already in use',
-                                  style: TextStyle(
-                                    color: Color(0xffCEB846),
-                                    fontFamily: 'Inter',
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 10,
-                                  ),
-                                )
-                              : const SizedBox(),
-                          const SizedBox(
-                            height: 11,
-                          ),
-                          showErrorText &&
-                                  password == confirmPassword &&
-                                  password.length < 8
-                              ? const Text(
-                                  'This password is too short',
-                                  style: TextStyle(
-                                    color: Color(0xffCEB846),
-                                    fontFamily: 'Inter',
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 10,
-                                  ),
-                                )
-                              : const SizedBox(),
-                          const SizedBox(
-                            height: 11,
+                          Center(
+                            child: Column(
+                              children: [
+                                const SizedBox(
+                                  height: 15,
+                                ),
+                                showErrorText && password != confirmPassword
+                                    ? const Text(
+                                        'Passwords do not match ',
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          color: Color(0xffCEB846),
+                                          fontFamily: 'Inter',
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 10,
+                                        ),
+                                      )
+                                    : showErrorText && password == username
+                                        ? const Text(
+                                            'Username is already in use',
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              color: Color(0xffCEB846),
+                                              fontFamily: 'Inter',
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 10,
+                                            ),
+                                          )
+                                        : showErrorText &&
+                                                password == confirmPassword &&
+                                                password.length < 8
+                                            ? const Text(
+                                                'Enter a password at least 8 characters long',
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                  color: Color(0xffCEB846),
+                                                  fontFamily: 'Inter',
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 10,
+                                                ),
+                                              )
+                                            : const SizedBox(),
+                                const SizedBox(
+                                  height: 11,
+                                ),
+                              ],
+                            ),
                           ),
                           Center(
                             child: Container(
@@ -305,6 +340,51 @@ class _RegisterState extends State<Register> {
                         ],
                       ),
                     ),
+                  ),
+                ),
+                SizedBox(
+                  height: MediaQuery.of(context).size.height * 0.05,
+                ),
+                const Text(
+                  'Already have an account?',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w500,
+                    fontSize: 11,
+                  ),
+                ),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      backgroundColor: const Color(0xff6F1C54),
+                      foregroundColor: Colors.white),
+                  onPressed: () async {
+                    widget.toggleView();
+                  },
+                  child: const Text(
+                    'LOGIN',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      fontFamily: 'Josefin Sans',
+                    ),
+                  ),
+                ),
+                Text(
+                  'Moodie',
+                  style: TextStyle(
+                    shadows: [
+                      Shadow(
+                          color: Colors.black.withOpacity(0.3),
+                          offset: const Offset(2, 1),
+                          blurRadius: 15),
+                    ],
+                    fontSize: 50,
+                    color: const Color(0xffCEB846),
+                    fontFamily: 'Leckerli One',
                   ),
                 ),
               ],

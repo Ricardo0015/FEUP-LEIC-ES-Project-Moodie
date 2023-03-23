@@ -110,7 +110,7 @@ class _LoginState extends State<Login> {
                 Container(
                   margin:
                       const EdgeInsets.symmetric(vertical: 10, horizontal: 50),
-                  height: MediaQuery.of(context).size.height * 0.45,
+                  height: MediaQuery.of(context).size.height * 0.35,
                   width: MediaQuery.of(context).size.width,
                   decoration: BoxDecoration(
                     color: const Color(0xff6F1C54),
@@ -147,7 +147,7 @@ class _LoginState extends State<Login> {
                           height: 5,
                         ),
                         SizedBox(
-                          height: 45,
+                          height: MediaQuery.of(context).size.height * 0.05,
                           child: TextFormField(
                             onChanged: (val) {
                               setState(() => email = val);
@@ -194,7 +194,7 @@ class _LoginState extends State<Login> {
                           height: 5,
                         ),
                         SizedBox(
-                          height: 45,
+                          height: MediaQuery.of(context).size.height * 0.05,
                           child: TextFormField(
                             onChanged: (val) {
                               setState(() => email = val);
