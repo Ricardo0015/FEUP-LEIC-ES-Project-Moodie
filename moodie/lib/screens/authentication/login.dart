@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:moodie/services/authService.dart';
+import 'package:moodie/screens/authentication/register.dart';
 
 /*
 class Login extends StatefulWidget {
@@ -58,7 +59,7 @@ class Login extends StatefulWidget {
   //final Function toggleView;
 
   const Login({Key? key /*, required this.toggleView*/
-      })
+  })
       : super(key: key);
 
   @override
@@ -81,11 +82,11 @@ class _LoginState extends State<Login> {
     return Container(
       decoration: const BoxDecoration(
           gradient: LinearGradient(colors: [
-        Color(0xff6F1C54),
-        Color(0xff6F1C54),
-        Color(0xff4A1D3A),
-        Color(0xff281E26),
-      ], begin: Alignment.topCenter, end: Alignment.bottomCenter)),
+            Color(0xff6F1C54),
+            Color(0xff6F1C54),
+            Color(0xff4A1D3A),
+            Color(0xff281E26),
+          ], begin: Alignment.topCenter, end: Alignment.bottomCenter)),
       child: SafeArea(
         child: Scaffold(
           backgroundColor: Colors.transparent,
@@ -111,8 +112,8 @@ class _LoginState extends State<Login> {
                 ),
                 Container(
                   margin:
-                      const EdgeInsets.symmetric(vertical: 10, horizontal: 50),
-                  height: MediaQuery.of(context).size.height * 0.35,
+                  const EdgeInsets.symmetric(vertical: 10, horizontal: 50),
+                  height: MediaQuery.of(context).size.height * 0.45,
                   width: MediaQuery.of(context).size.width,
                   decoration: BoxDecoration(
                     color: const Color(0xff6F1C54),
@@ -167,12 +168,12 @@ class _LoginState extends State<Login> {
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide:
-                                    const BorderSide(color: Colors.white),
+                                const BorderSide(color: Colors.white),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide:
-                                    const BorderSide(color: Color(0xffE3E3E3)),
+                                const BorderSide(color: Color(0xffE3E3E3)),
                               ),
                             ),
                           ),
@@ -215,12 +216,12 @@ class _LoginState extends State<Login> {
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                                 borderSide:
-                                    const BorderSide(color: Colors.white),
+                                const BorderSide(color: Colors.white),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                                 borderSide:
-                                    const BorderSide(color: Color(0xffE3E3E3)),
+                                const BorderSide(color: Color(0xffE3E3E3)),
                               ),
                             ),
                           ),
@@ -230,14 +231,14 @@ class _LoginState extends State<Login> {
                         ),
                         showErrorText
                             ? const Text(
-                                'Your username or password were incorrect.',
-                                style: TextStyle(
-                                  color: Color(0xffCEB846),
-                                  fontFamily: 'Inter',
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 10,
-                                ),
-                              )
+                          'Your username or password were incorrect.',
+                          style: TextStyle(
+                            color: Color(0xffCEB846),
+                            fontFamily: 'Inter',
+                            fontWeight: FontWeight.w400,
+                            fontSize: 10,
+                          ),
+                        )
                             : const SizedBox(),
                         const SizedBox(
                           height: 15,
@@ -284,6 +285,7 @@ class _LoginState extends State<Login> {
                       backgroundColor: const Color(0xff6F1C54),
                       foregroundColor: Colors.white),
                   onPressed: () {
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => const Register()));
                     setState(() {
                       showErrorText = !showErrorText;
                     });
