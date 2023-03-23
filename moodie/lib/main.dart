@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/screens/authentication/login.dart';
+import 'package:moodie/screens/profile.dart';
 
 import 'firebase_options.dart';
 
@@ -76,7 +77,7 @@ class Homepage extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                             builder: (context) =>
-                                const Login() /*TODO ProfileScreen*/),
+                                const Profile() /*TODO ProfileScreen*/),
                       );
                     },
                   ),
