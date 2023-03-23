@@ -1,16 +1,18 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/screens/authentication/login.dart';
+import 'package:moodie/services/firestoreFunctions.dart';
 
 import 'firebase_options.dart';
+
 
 Future<void> main() async {
   runApp(const MyApp());
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  var db = FirebaseFirestore.instance;
+  FirestoreService fss = FirestoreService();
+  fss.addMovieStub(1);
 }
 
 class Homepage extends StatelessWidget {
