@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:moodie/screens/authentication/login.dart';
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/services/firestoreFunctions.dart';
-
+import 'package:moodie/screens/authentication/wrapper.dart';
 import 'firebase_options.dart';
-
 
 Future<void> main() async {
   runApp(const MyApp());
@@ -81,7 +80,7 @@ class Homepage extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                             builder: (context) =>
-                                const Profile() /*TODO ProfileScreen*/),
+                                const AuthWrapper() /*TODO Add listener and rewire to Profile*/),
                       );
                     },
                   ),
