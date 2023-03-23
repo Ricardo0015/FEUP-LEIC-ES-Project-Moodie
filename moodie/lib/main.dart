@@ -11,8 +11,8 @@ Future<void> main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  FirestoreService fss = FirestoreService();
-  fss.addMovieStub(1);
+  final FirestoreService fss = FirestoreService();
+  fss.removeMovieStub(1);
 }
 
 class Homepage extends StatelessWidget {
