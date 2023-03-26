@@ -3,20 +3,17 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 class FirestoreService {
   final CollectionReference _dbMovies = FirebaseFirestore.instance.collection('movies');
 
-
-  void addMovieStub(int id){
+  void addMovieStub(String id){
     var movieStub = <String, dynamic>{
       "id": id,
     };
-    _dbMovies.add(movieStub);
+    _dbMovies.doc(id).set(movieStub).onError((error, stackTrace) => print("Couldn't add file. \n"));
 
     final movieDocRef = _dbMovies.doc("$id");
-    print("Fodasse");
     print("$movieDocRef");
   }
 
-  void removeMovieStub(int id_){
-    var docRef = _dbMovies.where('id', isEqualTo: 1);
-    print(docRef.get().toString());
+  void removeMovieStub(String id_){
+    _dbMovies.doc(id_).delete().onError((error, stackTrace) => print("Couldn't delete document. \n"));
   }
 }

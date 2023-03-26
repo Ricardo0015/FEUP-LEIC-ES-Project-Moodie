@@ -12,7 +12,7 @@ Future<void> main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   final FirestoreService fss = FirestoreService();
-  fss.removeMovieStub(1);
+  fss.addMovieStub("3");
 }
 
 class Homepage extends StatelessWidget {
