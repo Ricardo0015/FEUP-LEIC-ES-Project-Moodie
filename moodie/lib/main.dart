@@ -2,14 +2,18 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/screens/authentication/login.dart';
 import 'package:moodie/screens/profile.dart';
+import 'package:moodie/services/firestoreFunctions.dart';
 
 import 'firebase_options.dart';
+
 
 Future<void> main() async {
   runApp(const MyApp());
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  final FirestoreService fss = FirestoreService();
+  fss.addMovieStub("3");
 }
 
 class Homepage extends StatelessWidget {
