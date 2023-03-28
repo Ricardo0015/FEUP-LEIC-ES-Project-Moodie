@@ -1,22 +1,23 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:moodie/screens/authentication/login.dart';
-import 'package:moodie/screens/profile.dart';
-import 'package:moodie/services/firestoreFunctions.dart';
 import 'package:moodie/screens/authentication/wrapper.dart';
+import 'package:moodie/screens/profile.dart';
+import 'package:moodie/services/authService.dart';
+
 import 'firebase_options.dart';
 
 Future<void> main() async {
-  runApp(const MyApp());
+  WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  final FirestoreService fss = FirestoreService();
-  fss.addMovieStub("3");
+  runApp(const MyApp());
 }
 
 class Homepage extends StatelessWidget {
-  const Homepage({super.key});
+  Homepage({super.key});
+
+  final AuthService _auth = AuthService();
 
   @override
   Widget build(BuildContext context) {
@@ -79,8 +80,10 @@ class Homepage extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) =>
-                                const AuthWrapper() /*TODO Add listener and rewire to Profile*/),
+                          builder: (context) => _auth.isLoggedIn()
+                              ? const Profile()
+                              : const AuthWrapper(),
+                        ),
                       );
                     },
                   ),
@@ -121,8 +124,7 @@ class Homepage extends StatelessWidget {
                           () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(
-                              builder: (context) => const Homepage()),
+                          MaterialPageRoute(builder: (context) => Homepage()),
                         );
                       },
                     ),
@@ -135,8 +137,7 @@ class Homepage extends StatelessWidget {
                           () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(
-                              builder: (context) => const Homepage()),
+                          MaterialPageRoute(builder: (context) => Homepage()),
                         );
                       },
                     ),
@@ -274,7 +275,7 @@ class MyApp extends StatelessWidget {
 // is not restarted.
         primarySwatch: Colors.deepPurple,
       ),
-      home: const Homepage(),
+      home: Homepage(),
     );
   }
 }

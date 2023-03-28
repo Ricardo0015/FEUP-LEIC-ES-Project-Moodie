@@ -24,8 +24,6 @@ class _RegisterState extends State<Register> {
   //TextEditingController userNameController = TextEditingController();
   //TextEditingController passwordController = TextEditingController();
 
-  bool showErrorText = false;
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -313,18 +311,16 @@ class _RegisterState extends State<Register> {
                                 const SizedBox(
                                   height: 15,
                                 ),
-                                showErrorText
-                                    ? Text(
-                                        error,
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                          color: Color(0xffCEB846),
-                                          fontFamily: 'Inter',
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 10,
-                                        ),
-                                      )
-                                    : const SizedBox(),
+                                Text(
+                                  error,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: Color(0xffCEB846),
+                                    fontFamily: 'Inter',
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 10,
+                                  ),
+                                ),
                                 const SizedBox(
                                   height: 11,
                                 ),
@@ -342,9 +338,6 @@ class _RegisterState extends State<Register> {
                                   icon: const Icon(Icons.shortcut),
                                   color: Colors.white,
                                   onPressed: () async {
-                                    setState(() {
-                                      showErrorText = true;
-                                    });
                                     if (email.isEmpty ||
                                         username.isEmpty ||
                                         password.isEmpty ||

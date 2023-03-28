@@ -2,29 +2,39 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
+  late Stream<User?> _authStateChanges = _auth.authStateChanges();
+  User? _user;
 
-/*
-  User _createUser(User user) {
-    return user != null ? User(uid: uid)
+  bool isLoggedIn() {
+    if (_user != null) return true;
+    _authStateChanges.listen((User? user) {
+      _user = user;
+    });
+    print("Logged in?");
+    print(_user);
+    return _user != null;
   }
 
-  Stream<User?> get user {
-    return _auth.authStateChanges();
-  }*/
-
   //Email/Password Sign-In
-  Future<User?> loginEmailPassword(String email, String password) async {
+  dynamic logInEmailPassword(String email, String password) async {
     try {
-      UserCredential result = await _auth.signInWithEmailAndPassword(
+      UserCredential credential = await _auth.signInWithEmailAndPassword(
           email: email, password: password);
-      return result.user;
+      print("Logging in");
+      print(credential.user);
+      _user = credential.user;
+      return credential.user;
     } on FirebaseAuthException catch (e) {
-      if (e.code == 'user-not-found') {
-        print('No user found for that email.');
+      print("Firebase exception");
+      print(e.code);
+      if (e.code == 'invalid-email') {
+        return 'No user was found for the specified email';
       } else if (e.code == 'wrong-password') {
-        print('Wrong password provided for that user.');
+        return 'Wrong password provided for user';
       }
     } catch (e) {
+      print("Error!");
+      print(e);
       print(e.toString());
     }
     return null;
@@ -36,6 +46,7 @@ class AuthService {
     try {
       UserCredential credential = await _auth.createUserWithEmailAndPassword(
           email: email, password: password);
+      _user = credential.user;
       return credential.user;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
@@ -44,14 +55,16 @@ class AuthService {
         return 'An account with that email already exists';
       }
     } catch (e) {
-      print(e);
+      print(e.toString());
     }
     return null;
   }
 
 //Sign Out
-  Future signOut() async {
+  Future logOut() async {
     try {
+      print('Logging out');
+      _user = null;
       return await _auth.signOut();
     } catch (e) {
       print(e.toString());
