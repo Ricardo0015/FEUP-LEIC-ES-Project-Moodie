@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../../services/authService.dart';
@@ -13,12 +14,12 @@ class Register extends StatefulWidget {
 
 class _RegisterState extends State<Register> {
   final AuthService _auth = AuthService();
-  final _formKey = GlobalKey<FormState>();
 
   String email = '';
   String username = '';
   String password = '';
   String confirmPassword = '';
+  String error = '';
 
   //TextEditingController userNameController = TextEditingController();
   //TextEditingController passwordController = TextEditingController();
@@ -70,7 +71,6 @@ class _RegisterState extends State<Register> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 30.0),
                     child: Form(
-                      key: _formKey,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -104,10 +104,13 @@ class _RegisterState extends State<Register> {
                             child: TextFormField(
                               onChanged: (val) {
                                 setState(() => email = val);
+                                setState(() {
+                                  error = '';
+                                });
                               },
-                              obscureText: true,
                               //controller: userNameController,
                               decoration: InputDecoration(
+                                errorStyle: const TextStyle(height: 0.01),
                                 contentPadding: const EdgeInsets.all(0),
                                 prefixIcon: const Icon(
                                   Icons.email_outlined,
@@ -122,6 +125,11 @@ class _RegisterState extends State<Register> {
                                       const BorderSide(color: Colors.white),
                                 ),
                                 focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: const BorderSide(
+                                      color: Color(0xffE3E3E3)),
+                                ),
+                                errorBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
                                   borderSide: const BorderSide(
                                       color: Color(0xffE3E3E3)),
@@ -152,9 +160,13 @@ class _RegisterState extends State<Register> {
                             child: TextFormField(
                               onChanged: (val) {
                                 setState(() => username = val);
+                                setState(() {
+                                  error = '';
+                                });
                               },
                               //controller: userNameController,
                               decoration: InputDecoration(
+                                errorStyle: const TextStyle(height: 0),
                                 contentPadding: const EdgeInsets.all(0),
                                 prefixIcon: const Icon(
                                   Icons.person_outline,
@@ -169,6 +181,11 @@ class _RegisterState extends State<Register> {
                                       const BorderSide(color: Colors.white),
                                 ),
                                 focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: const BorderSide(
+                                      color: Color(0xffE3E3E3)),
+                                ),
+                                errorBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
                                   borderSide: const BorderSide(
                                       color: Color(0xffE3E3E3)),
@@ -199,10 +216,14 @@ class _RegisterState extends State<Register> {
                             child: TextFormField(
                               onChanged: (val) {
                                 setState(() => password = val);
+                                setState(() {
+                                  error = '';
+                                });
                               },
                               obscureText: true,
                               //controller: userNameController,
                               decoration: InputDecoration(
+                                errorStyle: const TextStyle(height: 0),
                                 contentPadding: const EdgeInsets.all(0),
                                 prefixIcon: const Icon(
                                   Icons.lock_outline,
@@ -217,6 +238,11 @@ class _RegisterState extends State<Register> {
                                       const BorderSide(color: Colors.white),
                                 ),
                                 focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: const BorderSide(
+                                      color: Color(0xffE3E3E3)),
+                                ),
+                                errorBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
                                   borderSide: const BorderSide(
                                       color: Color(0xffE3E3E3)),
@@ -247,10 +273,14 @@ class _RegisterState extends State<Register> {
                             child: TextFormField(
                               onChanged: (val) {
                                 setState(() => confirmPassword = val);
+                                setState(() {
+                                  error = '';
+                                });
                               },
                               obscureText: true,
                               //controller: userNameController,
                               decoration: InputDecoration(
+                                errorStyle: const TextStyle(height: 0),
                                 contentPadding: const EdgeInsets.all(0),
                                 prefixIcon: const Icon(
                                   Icons.lock_outline,
@@ -269,6 +299,11 @@ class _RegisterState extends State<Register> {
                                   borderSide: const BorderSide(
                                       color: Color(0xffE3E3E3)),
                                 ),
+                                errorBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: const BorderSide(
+                                      color: Color(0xffE3E3E3)),
+                                ),
                               ),
                             ),
                           ),
@@ -278,42 +313,18 @@ class _RegisterState extends State<Register> {
                                 const SizedBox(
                                   height: 15,
                                 ),
-                                showErrorText && password != confirmPassword
-                                    ? const Text(
-                                        'Passwords do not match ',
+                                showErrorText
+                                    ? Text(
+                                        error,
                                         textAlign: TextAlign.center,
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           color: Color(0xffCEB846),
                                           fontFamily: 'Inter',
                                           fontWeight: FontWeight.w400,
                                           fontSize: 10,
                                         ),
                                       )
-                                    : showErrorText && password == username
-                                        ? const Text(
-                                            'Username is already in use',
-                                            textAlign: TextAlign.center,
-                                            style: TextStyle(
-                                              color: Color(0xffCEB846),
-                                              fontFamily: 'Inter',
-                                              fontWeight: FontWeight.w400,
-                                              fontSize: 10,
-                                            ),
-                                          )
-                                        : showErrorText &&
-                                                password == confirmPassword &&
-                                                password.length < 8
-                                            ? const Text(
-                                                'Enter a password at least 8 characters long',
-                                                textAlign: TextAlign.center,
-                                                style: TextStyle(
-                                                  color: Color(0xffCEB846),
-                                                  fontFamily: 'Inter',
-                                                  fontWeight: FontWeight.w400,
-                                                  fontSize: 10,
-                                                ),
-                                              )
-                                            : const SizedBox(),
+                                    : const SizedBox(),
                                 const SizedBox(
                                   height: 11,
                                 ),
@@ -330,10 +341,43 @@ class _RegisterState extends State<Register> {
                               child: IconButton(
                                   icon: const Icon(Icons.shortcut),
                                   color: Colors.white,
-                                  onPressed: () {
+                                  onPressed: () async {
                                     setState(() {
-                                      showErrorText = !showErrorText;
+                                      showErrorText = true;
                                     });
+                                    if (email.isEmpty ||
+                                        username.isEmpty ||
+                                        password.isEmpty ||
+                                        confirmPassword.isEmpty) {
+                                      setState(() {
+                                        error = 'All the fields must be filled';
+                                      });
+                                    } else if (password != confirmPassword) {
+                                      setState(() {
+                                        error = 'Passwords don\'t match';
+                                      });
+                                    } else {
+                                      setState(() {
+                                        error = '';
+                                      });
+                                    }
+                                    if (error.isEmpty) {
+                                      dynamic result =
+                                          await _auth.registerEmailPassword(
+                                              email, password);
+
+                                      result ??=
+                                          'An error occurred. Please try again';
+                                      if (result is String) {
+                                        setState(() {
+                                          error = result;
+                                        });
+                                      } else if (result is User) {
+                                        if (context.mounted) {
+                                          Navigator.pop(context);
+                                        }
+                                      }
+                                    }
                                   }),
                             ),
                           ),

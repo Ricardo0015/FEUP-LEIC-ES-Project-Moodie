@@ -79,11 +79,11 @@ class _LoginState extends State<Login> {
     return Container(
       decoration: const BoxDecoration(
           gradient: LinearGradient(colors: [
-        Color(0xff6F1C54),
-        Color(0xff6F1C54),
-        Color(0xff4A1D3A),
-        Color(0xff281E26),
-      ], begin: Alignment.topCenter, end: Alignment.bottomCenter)),
+            Color(0xff6F1C54),
+            Color(0xff6F1C54),
+            Color(0xff4A1D3A),
+            Color(0xff281E26),
+          ], begin: Alignment.topCenter, end: Alignment.bottomCenter)),
       child: SafeArea(
         child: Scaffold(
           backgroundColor: Colors.transparent,
@@ -105,165 +105,189 @@ class _LoginState extends State<Login> {
             child: Column(
               children: [
                 SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.1,
+                  height: MediaQuery
+                      .of(context)
+                      .size
+                      .height * 0.1,
                 ),
                 Container(
                   margin:
-                      const EdgeInsets.symmetric(vertical: 10, horizontal: 50),
-                  height: MediaQuery.of(context).size.height * 0.35,
-                  width: MediaQuery.of(context).size.width,
+                  const EdgeInsets.symmetric(vertical: 10, horizontal: 50),
+                  height: MediaQuery
+                      .of(context)
+                      .size
+                      .height * 0.35,
+                  width: MediaQuery
+                      .of(context)
+                      .size
+                      .width,
                   decoration: BoxDecoration(
                     color: const Color(0xff6F1C54),
                     borderRadius: BorderRadius.circular(30.0),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 30.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Center(
-                          child: Text(
-                            'LOGIN',
-                            style: TextStyle(
-                                fontFamily: 'Josefin Sans',
-                                fontSize: 32,
-                                color: Color(0xffCEB846),
-                                fontWeight: FontWeight.bold),
-                          ),
-                        ),
-                        const Padding(
-                          padding: EdgeInsets.only(left: 18.0),
-                          child: Text(
-                            'username:',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w400,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 5,
-                        ),
-                        SizedBox(
-                          height: MediaQuery.of(context).size.height * 0.05,
-                          child: TextFormField(
-                            onChanged: (val) {
-                              setState(() => email = val);
-                            },
-                            //controller: userNameController,
-                            decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.all(0),
-                              prefixIcon: const Icon(
-                                Icons.person_outline,
-                                color: Color(0xff6F1C54),
-                              ),
-                              fillColor: Colors.white,
-                              filled: true,
-                              border: InputBorder.none,
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
-                                borderSide:
-                                    const BorderSide(color: Colors.white),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
-                                borderSide:
-                                    const BorderSide(color: Color(0xffE3E3E3)),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        const Padding(
-                          padding: EdgeInsets.only(left: 18.0),
-                          child: Text(
-                            'password:',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w400,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 5,
-                        ),
-                        SizedBox(
-                          height: MediaQuery.of(context).size.height * 0.05,
-                          child: TextFormField(
-                            onChanged: (val) {
-                              setState(() => email = val);
-                            },
-                            obscureText: true,
-                            //controller: userNameController,
-                            decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.all(0),
-                              prefixIcon: const Icon(
-                                Icons.lock_outline,
-                                color: Color(0xff6F1C54),
-                              ),
-                              fillColor: Colors.white,
-                              filled: true,
-                              border: InputBorder.none,
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
-                                borderSide:
-                                    const BorderSide(color: Colors.white),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
-                                borderSide:
-                                    const BorderSide(color: Color(0xffE3E3E3)),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 15,
-                        ),
-                        showErrorText
-                            ? const Text(
-                                'Your username or password were incorrect.',
-                                style: TextStyle(
+                  child: Form(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Center(
+                            child: Text(
+                              'LOGIN',
+                              style: TextStyle(
+                                  fontFamily: 'Josefin Sans',
+                                  fontSize: 32,
                                   color: Color(0xffCEB846),
-                                  fontFamily: 'Inter',
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 10,
-                                ),
-                              )
-                            : const SizedBox(),
-                        const SizedBox(
-                          height: 15,
-                        ),
-                        Center(
-                          child: Container(
-                            width: MediaQuery.of(context).size.width * 0.35,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: const Color(0xffCEB846),
-                            ),
-                            child: IconButton(
-                              icon: const Icon(Icons.shortcut),
-                              color: Colors.white,
-                              onPressed: () {
-                                setState(() {
-                                  showErrorText = !showErrorText;
-                                });
-                              },
+                                  fontWeight: FontWeight.bold),
                             ),
                           ),
-                        ),
-                      ],
+                          const Padding(
+                            padding: EdgeInsets.only(left: 18.0),
+                            child: Text(
+                              'username:',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w400,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          SizedBox(
+                            height: MediaQuery
+                                .of(context)
+                                .size
+                                .height * 0.05,
+                            child: TextFormField(
+                              onChanged: (val) {
+                                setState(() => email = val);
+                              },
+                              //controller: userNameController,
+                              decoration: InputDecoration(
+                                contentPadding: const EdgeInsets.all(0),
+                                prefixIcon: const Icon(
+                                  Icons.person_outline,
+                                  color: Color(0xff6F1C54),
+                                ),
+                                fillColor: Colors.white,
+                                filled: true,
+                                border: InputBorder.none,
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide:
+                                  const BorderSide(color: Colors.white),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: const BorderSide(
+                                      color: Color(0xffE3E3E3)),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.only(left: 18.0),
+                            child: Text(
+                              'password:',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w400,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          SizedBox(
+                            height: MediaQuery
+                                .of(context)
+                                .size
+                                .height * 0.05,
+                            child: TextFormField(
+                              onChanged: (val) {
+                                setState(() => email = val);
+                              },
+                              obscureText: true,
+                              //controller: userNameController,
+                              decoration: InputDecoration(
+                                errorStyle: TextStyle(height: 0),
+                                contentPadding: const EdgeInsets.all(0),
+                                prefixIcon: const Icon(
+                                  Icons.lock_outline,
+                                  color: Color(0xff6F1C54),
+                                ),
+                                fillColor: Colors.white,
+                                filled: true,
+                                border: InputBorder.none,
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide:
+                                  const BorderSide(color: Colors.white),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: const BorderSide(
+                                      color: Color(0xffE3E3E3)),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 15,
+                          ),
+                          showErrorText
+                              ? const Text(
+                            'Your username or password were incorrect.',
+                            style: TextStyle(
+                              color: Color(0xffCEB846),
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w400,
+                              fontSize: 10,
+                            ),
+                          )
+                              : const SizedBox(),
+                          const SizedBox(
+                            height: 15,
+                          ),
+                          Center(
+                            child: Container(
+                              width: MediaQuery
+                                  .of(context)
+                                  .size
+                                  .width * 0.35,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                color: const Color(0xffCEB846),
+                              ),
+                              child: IconButton(
+                                icon: const Icon(Icons.shortcut),
+                                color: Colors.white,
+                                onPressed: () async {
+                                 // if (_formKey.currentState!.validate()) {
+
+                                  //}
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
                 SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.10,
+                  height: MediaQuery
+                      .of(context)
+                      .size
+                      .height * 0.10,
                 ),
                 const Text(
                   'Don\'t have an account?',
