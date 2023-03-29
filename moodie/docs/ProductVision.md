@@ -2,7 +2,7 @@
 
 ### Vision Statement
 
-Our vision is to allow people to rate and search for movies and series according to their specific preferences.
+An app that that provides you with a way to match your preferences to a show, since the perfect movie must have the perfect mood.
 
 
 ### Main Features
