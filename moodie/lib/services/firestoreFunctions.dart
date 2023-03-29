@@ -16,7 +16,6 @@ class FirestoreService {
 
   //stub function, will be changed once the imdb API is integrated
   void removeMovieStub(String id_){
-    //Poggers
     _dbMovies.doc(id_).delete().onError((error, stackTrace) => print("Couldn't delete document. \n"));
   }
 }
