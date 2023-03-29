@@ -1,12 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/screens/authentication/wrapper.dart';
-<<<<<<< HEAD
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/services/authService.dart';
-=======
->>>>>>> a08e5b17a1a5f36f7aea590c98269a2c27cec8e6
-
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -83,15 +79,10 @@ class Homepage extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-<<<<<<< HEAD
                           builder: (context) => _auth.isLoggedIn()
                               ? const Profile()
                               : const AuthWrapper(),
                         ),
-=======
-                            builder: (context) =>
-                                const AuthWrapper() /*TODO ProfileScreen*/),
->>>>>>> a08e5b17a1a5f36f7aea590c98269a2c27cec8e6
                       );
                     },
                   ),
