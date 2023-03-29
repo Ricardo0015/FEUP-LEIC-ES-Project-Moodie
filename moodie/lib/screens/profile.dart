@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
 
-class Profile extends StatelessWidget {
+import '../services/authService.dart';
+
+class Profile extends StatefulWidget {
   const Profile({Key? key}) : super(key: key);
+
+  @override
+  State<Profile> createState() => _ProfileState();
+}
+
+class _ProfileState extends State<Profile> {
+  final AuthService _auth = AuthService();
 
   @override
   Widget build(BuildContext context) {
@@ -130,8 +139,13 @@ class Profile extends StatelessWidget {
                       fontSize: 18.0,
                     ),
                   ),
-                  onTap: () {
-                    Navigator.pop(context);
+                  onTap: () async {
+                    print('Tapped logout');
+                    await _auth.logOut();
+                    if (context.mounted) {
+                      int count = 0;
+                      Navigator.of(context).popUntil((_) => count++ >= 2);
+                    }
                   },
                 ),
               ],
