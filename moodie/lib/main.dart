@@ -12,8 +12,6 @@ Future<void> main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  final FirestoreService fss = FirestoreService();
-  fss.addMovieStub("3");
 }
 
 class Homepage extends StatelessWidget {
