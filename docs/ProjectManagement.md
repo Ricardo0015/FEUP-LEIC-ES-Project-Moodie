@@ -40,3 +40,10 @@ As positives, we furthered our knowledge, althought not the whole team is well v
 ![image](https://user-images.githubusercontent.com/93883163/228914974-f7fb705b-d214-40b1-af03-b38b49a85cee.png)
 
 
+## Retrospective Increment #2
+
+### Initial Board:
+
+![image](https://user-images.githubusercontent.com/93883163/228924454-3154ac03-f698-4ff3-b553-2659ba1cbb1a.png)
+
+
