@@ -8,7 +8,7 @@ class FirestoreService {
     var movieStub = <String, dynamic>{
       "id": id,
     };
-    _dbMovies.doc(id).set(movieStub).onError((error, stackTrace) => print("Couldn't add file. \n"));
+    _dbMovies.doc(id).set(movieStub).onError((error, stackTrace) => print("Couldn't add document. \n"));
 
     final movieDocRef = _dbMovies.doc("$id");
     print("$movieDocRef");
