@@ -42,19 +42,23 @@ class AuthService {
 
 //Email/Password Register
 
-  dynamic registerEmailPassword(String email, String password) async {
+  dynamic registerEmailPassword(
+      String username, String email, String password) async {
     try {
       UserCredential credential = await _auth.createUserWithEmailAndPassword(
           email: email, password: password);
+      await credential.user?.updateDisplayName(username);
       return credential.user;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
         return 'Enter a password at least 6 characters long';
       } else if (e.code == 'email-already-in-use') {
         return 'An account with that email already exists';
+      } else if (e.code == 'invalid-email') {
+        return 'Enter a valid email address';
       }
     } catch (e) {
-      print(e);
+      print(e.toString());
     }
     return null;
   }
