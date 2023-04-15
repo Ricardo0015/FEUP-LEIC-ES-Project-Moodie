@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../services/authService.dart';
+import '../services/auth_service.dart';
 
 class Profile extends StatefulWidget {
   const Profile({Key? key}) : super(key: key);

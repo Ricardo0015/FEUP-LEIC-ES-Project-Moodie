@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:moodie/services/authService.dart';
+import 'package:moodie/services/auth_service.dart';
 
 /*
 class Login extends StatefulWidget {

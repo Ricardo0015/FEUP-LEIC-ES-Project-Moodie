@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-import '../../services/authService.dart';
+import '../../services/auth_service.dart';
 
 class Register extends StatefulWidget {
   final Function toggleView;

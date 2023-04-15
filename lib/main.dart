@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:moodie/screens/authentication/wrapper.dart';
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/screens/search_results.dart';
-import 'package:moodie/services/authService.dart';
+import 'package:moodie/services/auth_service.dart';
 
 import 'firebase_options.dart';
 

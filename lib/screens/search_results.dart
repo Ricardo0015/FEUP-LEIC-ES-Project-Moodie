@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:moodie/screens/profile.dart';
 
-import '../services/authService.dart';
+import '../services/auth_service.dart';
 import 'authentication/wrapper.dart';
 
 class SearchResults extends StatefulWidget {
