@@ -6,9 +6,15 @@ import 'package:moodie/services/tmdb_service.dart';
 class SearchBar extends StatefulWidget {
   final AuthService auth;
   final TmdbService tmdb;
-  String initialValue = '';
+  final String initialValue;
+  final Function? newSearch;
 
-  SearchBar({Key? key, required this.auth, required this.tmdb, this.initialValue = ''})
+  const SearchBar(
+      {Key? key,
+      required this.auth,
+      required this.tmdb,
+      this.newSearch,
+      this.initialValue = ''})
       : super(key: key);
 
   @override
@@ -70,7 +76,11 @@ class _SearchBarState extends State<SearchBar> {
                 color: Color.fromRGBO(112, 29, 83, 1),
               ),
               onPressed: () {
-                Navigator.push(
+                if (widget.newSearch != null) {
+                  widget.newSearch!(_controller.text);
+                }
+                else {
+                  Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (context) => SearchResults(
@@ -78,6 +88,7 @@ class _SearchBarState extends State<SearchBar> {
                           tmdb: _tmdb,
                           queryInput: _controller.text)),
                 );
+                }
               },
             ),
           ),

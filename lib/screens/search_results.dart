@@ -27,13 +27,31 @@ class _SearchResultsState extends State<SearchResults> {
   bool _loading = true;
   late AuthService _auth;
   late TmdbService _tmdb;
+  late String _query;
+  final ScrollController _scrollController = ScrollController();
+
+  void _scrollUp() {
+    _scrollController.animateTo(_scrollController.position.minScrollExtent,
+        duration: const Duration(seconds: 2), curve: Curves.fastOutSlowIn);
+  }
+
+  void newSearch(String query) {
+    setState(() {
+      _query = query;
+    });
+    loadMovies();
+    _scrollUp();
+  }
 
   void loadMovies() async {
-    _listMovies = (await widget.tmdb.getMovie(widget.queryInput))['results'];
+    List result = (await widget.tmdb.getMovie(_query))['results'];
     setState(() {
+      _listMovies = result;
       _loading = false;
     });
-    print(_listMovies.toString());
+    _listMovies.forEach((element) {
+      print(element.toString());
+    });
   }
 
   @override
@@ -41,6 +59,7 @@ class _SearchResultsState extends State<SearchResults> {
     super.initState();
     _auth = widget.auth;
     _tmdb = widget.tmdb;
+    _query = widget.queryInput;
     loadMovies();
   }
 
@@ -61,17 +80,24 @@ class _SearchResultsState extends State<SearchResults> {
         ),
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          appBar: Header(auth: _auth),
+          appBar: Header(auth: _auth, includeBackButton: true),
           body: Column(
             children: [
-              SearchBar(auth: _auth, tmdb: _tmdb, initialValue: widget.queryInput),
+              SearchBar(
+                  auth: _auth,
+                  tmdb: _tmdb,
+                  initialValue: widget.queryInput,
+                  newSearch: newSearch),
               Expanded(
                 child: CupertinoScrollbar(
+                  controller: _scrollController,
                   child: ListView.builder(
+                    controller: _scrollController,
                     itemCount: 20,
                     itemBuilder: (BuildContext context, index) {
                       return Padding(
-                        padding: const EdgeInsets.fromLTRB(20.0, 8.0, 20.0, 8.0),
+                        padding:
+                            const EdgeInsets.fromLTRB(20.0, 8.0, 20.0, 8.0),
                         child: SizedBox(
                           height: MediaQuery.of(context).size.height * 0.2,
                           child: Card(
@@ -85,14 +111,20 @@ class _SearchResultsState extends State<SearchResults> {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   SizedBox(
-                                    height: MediaQuery.of(context).size.height * 0.2,
+                                    height: MediaQuery.of(context).size.height *
+                                        0.2,
                                     child: ClipRRect(
                                       borderRadius: const BorderRadius.only(
                                           topLeft: Radius.circular(10.0),
                                           bottomLeft: Radius.circular(10.0)),
-                                      child: Image.network(
-                                          'https://image.tmdb.org/t/p/w500${_listMovies[index]['poster_path']}',
-                                          fit: BoxFit.fitHeight),
+                                      child: _listMovies[index]
+                                                  ['poster_path'] ==
+                                              null
+                                          ? Image.asset(
+                                              'assets/images/noPreview.jpg')
+                                          : Image.network(
+                                              'https://image.tmdb.org/t/p/w500${_listMovies[index]['poster_path']}',
+                                              fit: BoxFit.fitHeight),
                                     ),
                                   ),
                                   Expanded(
@@ -101,8 +133,8 @@ class _SearchResultsState extends State<SearchResults> {
                                       child: Column(
                                         children: [
                                           Padding(
-                                            padding:
-                                                const EdgeInsets.only(bottom: 8.0),
+                                            padding: const EdgeInsets.only(
+                                                bottom: 8.0),
                                             child: Text(
                                               '${_listMovies[index]['title']}',
                                               softWrap: true,
@@ -110,7 +142,8 @@ class _SearchResultsState extends State<SearchResults> {
                                                 fontFamily: 'Josefin Sans',
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 20,
-                                                color: Color.fromRGBO(112, 29, 83, 1),
+                                                color: Color.fromRGBO(
+                                                    112, 29, 83, 1),
                                               ),
                                             ),
                                           ),

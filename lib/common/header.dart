@@ -7,9 +7,10 @@ import '../services/auth_service.dart';
 class Header extends StatelessWidget implements PreferredSizeWidget {
   final AuthService auth;
   final double height = 90;
+  final bool includeBackButton;
 
-   const Header({Key? key, required this.auth}) : super(key: key);
-
+  const Header({Key? key, required this.auth, this.includeBackButton = false})
+      : super(key: key);
 
   @override
   Size get preferredSize => Size.fromHeight(height);
@@ -25,13 +26,21 @@ class Header extends StatelessWidget implements PreferredSizeWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            const Icon(
-              Icons.more_horiz,
-              color: Colors.white,
-              size: 40,
-              semanticLabel:
-                  'Three horizontal dots, indicating more options available',
-            ),
+            includeBackButton
+                ? IconButton(
+                    color: Colors.white,
+                    icon: const Icon(Icons.arrow_back_ios_new),
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                  )
+                : IconButton(
+                    color: Colors.white,
+                    icon: const Icon(Icons.more_horiz),
+                    onPressed: () {
+                      //TODO: Options (?)
+                    },
+                  ),
             Text(
               'Moodie',
               style: TextStyle(
