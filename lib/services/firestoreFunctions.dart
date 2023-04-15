@@ -1,7 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../models/comment.dart';
+
 class FirestoreService {
   final CollectionReference _dbMovies = FirebaseFirestore.instance.collection('movies');
+  final CollectionReference _dbComments = FirebaseFirestore.instance.collection('comments');
 
   //stub function, will be changed once the imdb API is integrated
   void addMovieStub(String id){
@@ -17,5 +20,24 @@ class FirestoreService {
   //stub function, will be changed once the imdb API is integrated
   void removeMovieStub(String id_){
     _dbMovies.doc(id_).delete().onError((error, stackTrace) => print("Couldn't delete document. \n"));
+  }
+
+  void addComment(String comment, int mood1, int mood2, int mood3, int mood4, int mood5, String movieID, String userID){
+    final data ={"comment": comment, "mood1": mood1, "mood2": mood2, "mood3": mood3, "mood4": mood4, "mood5": mood5, "movieID": movieID, "userID": userID};
+    _dbComments.add(data);
+  }
+
+  List<Comment> getComments(String movieID){
+    List<Comment> commentList = [];
+    _dbComments.where("movieID", isEqualTo: movieID).get().then(
+        (querySnapshot) {
+          for(var docSnapshot in querySnapshot.docs){
+            var data = docSnapshot.data() as Map<String, dynamic>;
+            commentList.add(Comment(docSnapshot.id, data.values.elementAt(0), data.values.elementAt(1), data.values.elementAt(2), data.values.elementAt(3), data.values.elementAt(4), data.values.elementAt(5), data.values.elementAt(6), data.values.elementAt(7)));
+          }
+        },
+      onError: (e) => print("Error completing: $e"),
+    );
+    return commentList;
   }
 }
