@@ -13,7 +13,7 @@ class Comment{
     this.userID = userID;
   }
 
-  void printComment(){
-    
+  void printCommentInfo(){
+    print('$id \n $comment \n $movieID \n $userID \n');
   }
 }

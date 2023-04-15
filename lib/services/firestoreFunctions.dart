@@ -40,4 +40,18 @@ class FirestoreService {
     );
     return commentList;
   }
+
+  List<Comment> getAllComments(){
+    List<Comment> commentList = [];
+    _dbComments.get().then(
+          (querySnapshot) {
+        for(var docSnapshot in querySnapshot.docs){
+          var data = docSnapshot.data() as Map<String, dynamic>;
+          commentList.add(Comment(docSnapshot.id, data.values.elementAt(0), data.values.elementAt(1), data.values.elementAt(2), data.values.elementAt(3), data.values.elementAt(4), data.values.elementAt(5), data.values.elementAt(6), data.values.elementAt(7)));
+        }
+      },
+      onError: (e) => print("Error completing: $e"),
+    );
+    return commentList;
+  }
 }

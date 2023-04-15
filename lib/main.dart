@@ -1,9 +1,12 @@
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/screens/authentication/wrapper.dart';
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/services/authService.dart';
+import 'package:moodie/services/firestoreFunctions.dart';
 import 'firebase_options.dart';
+import 'models/comment.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
