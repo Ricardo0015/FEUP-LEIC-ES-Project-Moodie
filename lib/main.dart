@@ -170,6 +170,6 @@ class MyApp extends StatelessWidget {
 // is not restarted.
           primarySwatch: Colors.deepPurple,
         ),
-        home: SearchResults(auth: AuthService(), tmdb: TmdbService(), queryInput: "Last"));
+        home: Homepage());
   }
 }
