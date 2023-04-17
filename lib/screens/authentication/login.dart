@@ -77,6 +77,7 @@ class _LoginState extends State<Login> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: const Key("loginScreen"),
       decoration: const BoxDecoration(
           gradient: LinearGradient(colors: [
         Color(0xff6F1C54),
@@ -150,6 +151,7 @@ class _LoginState extends State<Login> {
                           SizedBox(
                             height: MediaQuery.of(context).size.height * 0.05,
                             child: TextFormField(
+                              key: const Key("emailField"),
                               onChanged: (val) {
                                 setState(() => email = val);
                                 setState(() {
@@ -200,6 +202,7 @@ class _LoginState extends State<Login> {
                           SizedBox(
                             height: MediaQuery.of(context).size.height * 0.05,
                             child: TextFormField(
+                              key: const Key("passwordField"),
                               onChanged: (val) {
                                 setState(() => password = val);
                                 setState(() {
@@ -209,7 +212,7 @@ class _LoginState extends State<Login> {
                               obscureText: true,
                               //controller: userNameController,
                               decoration: InputDecoration(
-                                errorStyle: TextStyle(height: 0),
+                                errorStyle: const TextStyle(height: 0),
                                 contentPadding: const EdgeInsets.all(0),
                                 prefixIcon: const Icon(
                                   Icons.lock_outline,
@@ -264,6 +267,7 @@ class _LoginState extends State<Login> {
                                 color: const Color(0xffCEB846),
                               ),
                               child: IconButton(
+                                key: const Key("submitLoginButton"),
                                 icon: const Icon(Icons.shortcut),
                                 color: Colors.white,
                                 onPressed: () async {

@@ -23,6 +23,7 @@ class Homepage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: const Key("Homepage"),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -73,6 +74,7 @@ class Homepage extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: IconButton(
+                    key: const Key("loginButton"),
                     iconSize: 20,
                     padding: EdgeInsets.zero,
                     icon: Image.asset('./assets/images/avatar.png'),
@@ -275,7 +277,7 @@ class MyApp extends StatelessWidget {
 // is not restarted.
         primarySwatch: Colors.deepPurple,
       ),
-      home: const SearchResults()
+      home: Homepage()
     );
   }
 }
