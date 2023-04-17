@@ -22,8 +22,8 @@ class FirestoreService {
     _dbMovies.doc(id_).delete().onError((error, stackTrace) => print("Couldn't delete document. \n"));
   }
 
-  void addComment(String comment, int mood1, int mood2, int mood3, int mood4, int mood5, String movieID, String userID){
-    final data ={"comment": comment, "mood1": mood1, "mood2": mood2, "mood3": mood3, "mood4": mood4, "mood5": mood5, "movieID": movieID, "userID": userID};
+  void addComment(String comment, String movieID, String userID){
+    final data ={"comment": comment, "movieID": movieID, "userID": userID};
     _dbComments.add(data);
   }
 
@@ -33,15 +33,10 @@ class FirestoreService {
         (querySnapshot) {
           for(var docSnapshot in querySnapshot.docs){
             var comment = docSnapshot.get('comment');
-            var mood1 = docSnapshot.get('mood1');
-            var mood2 = docSnapshot.get('mood2');
-            var mood3 = docSnapshot.get('mood3');
-            var mood4 = docSnapshot.get('mood4');
-            var mood5 = docSnapshot.get('mood5');
             var movieID = docSnapshot.get('movieID');
             var userID = docSnapshot.get('userID');
             var id = docSnapshot.id;
-            commentList.add(Comment(id, comment, mood1, mood2, mood3, mood4, mood5, movieID, userID));
+            commentList.add(Comment(id, comment, movieID, userID));
           }
         },
       onError: (e) => print("Error completing: $e"),
@@ -55,15 +50,10 @@ class FirestoreService {
           (querySnapshot) {
         for(var docSnapshot in querySnapshot.docs){
           var comment = docSnapshot.get('comment');
-          var mood1 = docSnapshot.get('mood1');
-          var mood2 = docSnapshot.get('mood2');
-          var mood3 = docSnapshot.get('mood3');
-          var mood4 = docSnapshot.get('mood4');
-          var mood5 = docSnapshot.get('mood5');
           var movieID = docSnapshot.get('movieID');
           var userID = docSnapshot.get('userID');
           var id = docSnapshot.id;
-          commentList.add(Comment(id, comment, mood1, mood2, mood3, mood4, mood5, movieID, userID));
+          commentList.add(Comment(id, comment, movieID, userID));
         }
       },
       onError: (e) => print("Error completing: $e"),
