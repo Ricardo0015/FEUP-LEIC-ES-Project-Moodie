@@ -2,7 +2,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/screens/authentication/wrapper.dart';
 import 'package:moodie/screens/profile.dart';
-import 'package:moodie/services/authService.dart';
+import 'package:moodie/screens/search_results.dart';
+import 'package:moodie/services/auth_service.dart';
+
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -32,7 +34,6 @@ class Homepage extends StatelessWidget {
       ),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        //extendBodyBehindAppBar: true,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
@@ -274,7 +275,7 @@ class MyApp extends StatelessWidget {
 // is not restarted.
         primarySwatch: Colors.deepPurple,
       ),
-      home: Homepage(),
+      home: const SearchResults()
     );
   }
 }
