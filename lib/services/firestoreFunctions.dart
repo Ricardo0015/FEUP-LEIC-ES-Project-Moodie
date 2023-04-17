@@ -32,8 +32,16 @@ class FirestoreService {
     _dbComments.where("movieID", isEqualTo: movieID).get().then(
         (querySnapshot) {
           for(var docSnapshot in querySnapshot.docs){
-            var data = docSnapshot.data() as Map<String, dynamic>;
-            commentList.add(Comment(docSnapshot.id, data.values.elementAt(0), data.values.elementAt(1), data.values.elementAt(2), data.values.elementAt(3), data.values.elementAt(4), data.values.elementAt(5), data.values.elementAt(6), data.values.elementAt(7)));
+            var comment = docSnapshot.get('comment');
+            var mood1 = docSnapshot.get('mood1');
+            var mood2 = docSnapshot.get('mood2');
+            var mood3 = docSnapshot.get('mood3');
+            var mood4 = docSnapshot.get('mood4');
+            var mood5 = docSnapshot.get('mood5');
+            var movieID = docSnapshot.get('movieID');
+            var userID = docSnapshot.get('userID');
+            var id = docSnapshot.id;
+            commentList.add(Comment(id, comment, mood1, mood2, mood3, mood4, mood5, movieID, userID));
           }
         },
       onError: (e) => print("Error completing: $e"),
@@ -46,8 +54,16 @@ class FirestoreService {
     _dbComments.get().then(
           (querySnapshot) {
         for(var docSnapshot in querySnapshot.docs){
-          var data = docSnapshot.data() as Map<String, dynamic>;
-          commentList.add(Comment(docSnapshot.id, data.values.elementAt(0), data.values.elementAt(1), data.values.elementAt(2), data.values.elementAt(3), data.values.elementAt(4), data.values.elementAt(5), data.values.elementAt(6), data.values.elementAt(7)));
+          var comment = docSnapshot.get('comment');
+          var mood1 = docSnapshot.get('mood1');
+          var mood2 = docSnapshot.get('mood2');
+          var mood3 = docSnapshot.get('mood3');
+          var mood4 = docSnapshot.get('mood4');
+          var mood5 = docSnapshot.get('mood5');
+          var movieID = docSnapshot.get('movieID');
+          var userID = docSnapshot.get('userID');
+          var id = docSnapshot.id;
+          commentList.add(Comment(id, comment, mood1, mood2, mood3, mood4, mood5, movieID, userID));
         }
       },
       onError: (e) => print("Error completing: $e"),

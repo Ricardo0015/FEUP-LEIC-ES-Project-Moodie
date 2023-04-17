@@ -26,8 +26,7 @@ class Homepage extends StatelessWidget {
   Widget build(BuildContext context) {
     var commentList = fss.getAllComments();
     for(Comment comment in commentList){
-      String text = comment.comment;
-      debugPrint('$text \n');
+      comment.printCommentInfo();
     }
     return Container(
       decoration: const BoxDecoration(
