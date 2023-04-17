@@ -24,10 +24,7 @@ class Homepage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var commentList = fss.getAllComments();
-    for(Comment comment in commentList){
-      comment.printCommentInfo();
-    }
+  fss.getAllComments();
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(

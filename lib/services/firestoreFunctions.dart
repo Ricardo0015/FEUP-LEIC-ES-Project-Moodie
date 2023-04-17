@@ -44,20 +44,26 @@ class FirestoreService {
     return commentList;
   }
 
-  List<Comment> getAllComments(){
+  void getAllComments(){
     List<Comment> commentList = [];
     _dbComments.get().then(
           (querySnapshot) {
-        for(var docSnapshot in querySnapshot.docs){
-          var comment = docSnapshot.get('comment');
-          var movieID = docSnapshot.get('movieID');
-          var userID = docSnapshot.get('userID');
-          var id = docSnapshot.id;
-          commentList.add(Comment(id, comment, movieID, userID));
-        }
+            print("Successfully completed");
+            for(var docSnapshot in querySnapshot.docs) {
+              var comment = docSnapshot.get('comment');
+              print('$comment \n');
+              var movieID = docSnapshot.get('movieID');
+              print('Movie ID => $movieID \n');
+              var userID = docSnapshot.get('userID');
+              print('User ID => $userID \n');
+              var id = docSnapshot.id;
+              print('ID => $id \n');
+
+              commentList.add(Comment(id, comment, movieID, userID));
+              print('List Length => ${commentList.length}');
+            }
       },
       onError: (e) => print("Error completing: $e"),
     );
-    return commentList;
   }
 }
