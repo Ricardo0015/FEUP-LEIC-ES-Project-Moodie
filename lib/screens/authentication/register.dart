@@ -357,7 +357,7 @@ class _RegisterState extends State<Register> {
                                     if (error.isEmpty) {
                                       dynamic result =
                                           await _auth.registerEmailPassword(
-                                              email, password);
+                                              username, email, password);
 
                                       result ??=
                                           'An error occurred. Please try again';
