@@ -1,9 +1,10 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:moodie/screens/authentication/wrapper.dart';
-import 'package:moodie/screens/profile.dart';
+import 'package:moodie/common/header.dart';
+import 'package:moodie/common/search_bar.dart';
 import 'package:moodie/screens/search_results.dart';
 import 'package:moodie/services/auth_service.dart';
+import 'package:moodie/services/tmdb_service.dart';
 
 import 'firebase_options.dart';
 
@@ -19,6 +20,7 @@ class Homepage extends StatelessWidget {
   Homepage({super.key});
 
   final AuthService _auth = AuthService();
+  final TmdbService _tmdb = TmdbService();
 
   @override
   Widget build(BuildContext context) {
@@ -35,118 +37,10 @@ class Homepage extends StatelessWidget {
       ),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          centerTitle: true,
-          toolbarHeight: 90,
-          flexibleSpace: SafeArea(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                const Icon(
-                  Icons.more_horiz,
-                  color: Colors.white,
-                  size: 40,
-                  semanticLabel:
-                      'Three horizontal dots, indicating more options available',
-                ),
-                Text(
-                  'Moodie',
-                  style: TextStyle(
-                      shadows: [
-                        Shadow(
-                            color: Colors.black.withOpacity(0.3),
-                            offset: const Offset(2, 1),
-                            blurRadius: 15),
-                      ],
-                      color: const Color.fromRGBO(207, 184, 66, 1),
-                      fontFamily: 'Leckerli One',
-                      fontSize: 64,
-                      fontWeight: FontWeight.normal,
-                      height: 1),
-                ),
-                Container(
-                  height: 40,
-                  width: 40,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: Colors.white, width: 3.0),
-                    shape: BoxShape.circle,
-                  ),
-                  child: IconButton(
-                    key: const Key("loginButton"),
-                    iconSize: 20,
-                    padding: EdgeInsets.zero,
-                    icon: Image.asset('./assets/images/avatar.png'),
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => _auth.isLoggedIn()
-                              ? const Profile()
-                              : const AuthWrapper(),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
+        appBar: Header(auth: _auth),
         body: Column(
           children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20.0, 0.0, 20.0, 10.0),
-              child: SizedBox(
-                height: 40,
-                child: TextField(
-                  /*TODO controller:,*/
-                  decoration: InputDecoration(
-                    contentPadding: const EdgeInsets.only(top: 5.0),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                      borderSide: const BorderSide(
-                        width: 0,
-                        style: BorderStyle.none,
-                      ),
-                    ),
-                    filled: true,
-                    fillColor: Colors.white,
-                    hintText: 'Search',
-                    hintStyle: const TextStyle(
-                      color: Color.fromRGBO(112, 29, 83, 1),
-                    ),
-                    suffixIcon: IconButton(
-                      icon: const Icon(
-                        Icons.close,
-                        color: Color.fromRGBO(112, 29, 83, 1),
-                      ),
-                      onPressed: /*TODO: Search screen (https://flutterassets.com/search-bar-in-flutter/)*/
-                          () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => Homepage()),
-                        );
-                      },
-                    ),
-                    prefixIcon: IconButton(
-                      icon: const Icon(
-                        Icons.search,
-                        color: Color.fromRGBO(112, 29, 83, 1),
-                      ),
-                      onPressed: /*TODO: Search screen (https://flutterassets.com/search-bar-in-flutter/)*/
-                          () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => Homepage()),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            SearchBar(auth:_auth, tmdb: _tmdb),
             Padding(
               padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 5.0),
               child: Container(
@@ -264,8 +158,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Moodie',
-      theme: ThemeData(
+        title: 'Moodie',
+        theme: ThemeData(
 // This is the theme of your application.
 //
 // Try running your application with "flutter run". You'll see the
