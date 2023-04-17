@@ -20,9 +20,15 @@ class Homepage extends StatelessWidget {
   Homepage({super.key});
 
   final AuthService _auth = AuthService();
+  final FirestoreService fss = FirestoreService();
 
   @override
   Widget build(BuildContext context) {
+    var commentList = fss.getAllComments();
+    for(Comment comment in commentList){
+      String text = comment.comment;
+      debugPrint('$text \n');
+    }
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
