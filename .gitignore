@@ -5,3 +5,5 @@
 .flutter-plugins-dependencies
 /android/.idea
 *.iml
+/moodie
+
