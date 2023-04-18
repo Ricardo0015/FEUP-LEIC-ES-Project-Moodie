@@ -24,11 +24,13 @@ class SearchResults extends StatefulWidget {
 
 class _SearchResultsState extends State<SearchResults> {
   List _listMovies = [];
+  int _numMovies = 20;
   bool _loading = true;
   late AuthService _auth;
   late TmdbService _tmdb;
   late String _query;
   final ScrollController _scrollController = ScrollController();
+
 
   void _scrollUp() {
     _scrollController.animateTo(_scrollController.position.minScrollExtent,
@@ -48,6 +50,7 @@ class _SearchResultsState extends State<SearchResults> {
     setState(() {
       _listMovies = result;
       _loading = false;
+      _numMovies = 20 < _listMovies.length ? 20 : _listMovies.length;
     });
     _listMovies.forEach((element) {
       print(element.toString());
@@ -93,7 +96,7 @@ class _SearchResultsState extends State<SearchResults> {
                   controller: _scrollController,
                   child: ListView.builder(
                     controller: _scrollController,
-                    itemCount: 20,
+                    itemCount: _numMovies,
                     itemBuilder: (BuildContext context, index) {
                       return Padding(
                         padding:
