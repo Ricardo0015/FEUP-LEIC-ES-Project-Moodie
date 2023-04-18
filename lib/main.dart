@@ -78,7 +78,7 @@ class Homepage extends StatelessWidget {
                         ),
                         child: Container(
                           padding:
-                          const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(30.0),
                             color: const Color.fromRGBO(207, 185, 66, 1),
@@ -109,7 +109,7 @@ class Homepage extends StatelessWidget {
                         ),
                         child: Container(
                           padding:
-                          const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(30.0),
                             color: const Color.fromRGBO(207, 185, 66, 1),
@@ -171,7 +171,6 @@ class MyApp extends StatelessWidget {
 // is not restarted.
           primarySwatch: Colors.deepPurple,
         ),
-        home: Homepage()
-    );
+        home: Homepage());
   }
 }

@@ -4,10 +4,6 @@
 .flutter-plugins
 .flutter-plugins-dependencies
 /android/.idea
-<<<<<<< HEAD
-*.iml
-=======
 *.iml
 /moodie
-pubspec.lock
->>>>>>> 00961b499e6cf39150d443d7b40474569dc79e26
+

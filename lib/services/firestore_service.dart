@@ -3,9 +3,9 @@ import 'package:moodie/models/comment.dart';
 
 class FirestoreService {
   final CollectionReference _dbMovies =
-  FirebaseFirestore.instance.collection('movies');
+      FirebaseFirestore.instance.collection('movies');
   final CollectionReference _dbComments =
-  FirebaseFirestore.instance.collection('comments');
+      FirebaseFirestore.instance.collection('comments');
 
   void addMovie(int movieId) {
     Map movieStub = <String, dynamic>{
@@ -34,7 +34,7 @@ class FirestoreService {
   List<Comment> getMovieComments(int movieId) {
     List<Comment> commentList = [];
     _dbComments.where("movieID", isEqualTo: movieId).get().then(
-          (querySnapshot) {
+      (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs) {
           String comment = docSnapshot.get('comment');
           int movieID = docSnapshot.get('movieID');
@@ -51,7 +51,7 @@ class FirestoreService {
   void getAllComments() {
     List<Comment> commentList = [];
     _dbComments.get().then(
-          (querySnapshot) {
+      (querySnapshot) {
         print("Successfully completed");
         for (var docSnapshot in querySnapshot.docs) {
           String comment = docSnapshot.get('comment');
