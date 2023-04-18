@@ -28,9 +28,11 @@ class AuthService {
       print("Firebase exception");
       print(e.code);
       if (e.code == 'invalid-email') {
-        return 'No user was found for the specified email';
+        return 'Enter a valid email address';
       } else if (e.code == 'wrong-password') {
         return 'Wrong password provided for user';
+      } else if (e.code == 'user-not-found') {
+        return 'No user was found for the specified email';
       }
     } catch (e) {
       print("Error!");

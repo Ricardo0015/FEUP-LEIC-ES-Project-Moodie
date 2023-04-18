@@ -25,6 +25,7 @@ class Homepage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: const Key("Homepage"),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -168,8 +169,9 @@ class MyApp extends StatelessWidget {
 // or simply save your changes to "hot reload" in a Flutter IDE).
 // Notice that the counter didn't reset back to zero; the application
 // is not restarted.
-          primarySwatch: Colors.deepPurple,
-        ),
-        home: Homepage());
+        primarySwatch: Colors.deepPurple,
+      ),
+      home: Homepage()
+    );
   }
 }
