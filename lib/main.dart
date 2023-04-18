@@ -24,7 +24,6 @@ class Homepage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-  fss.getAllComments();
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(

@@ -22,20 +22,20 @@ class FirestoreService {
     _dbMovies.doc(id_).delete().onError((error, stackTrace) => print("Couldn't delete document. \n"));
   }
 
-  void addComment(String comment, String movieID, String userID){
+  void addComment(String comment, int movieID, String userID){
     final data ={"comment": comment, "movieID": movieID, "userID": userID};
     _dbComments.add(data);
   }
 
-  List<Comment> getComments(String movieID){
+  List<Comment> getMovieComments(String movieID){
     List<Comment> commentList = [];
     _dbComments.where("movieID", isEqualTo: movieID).get().then(
         (querySnapshot) {
           for(var docSnapshot in querySnapshot.docs){
-            var comment = docSnapshot.get('comment');
-            var movieID = docSnapshot.get('movieID');
-            var userID = docSnapshot.get('userID');
-            var id = docSnapshot.id;
+            String comment = docSnapshot.get('comment');
+            int movieID = docSnapshot.get('movieID');
+            String userID = docSnapshot.get('userID');
+            String id = docSnapshot.id;
             commentList.add(Comment(id, comment, movieID, userID));
           }
         },
@@ -50,13 +50,13 @@ class FirestoreService {
           (querySnapshot) {
             print("Successfully completed");
             for(var docSnapshot in querySnapshot.docs) {
-              var comment = docSnapshot.get('comment');
+              String comment = docSnapshot.get('comment');
               print('$comment \n');
-              var movieID = docSnapshot.get('movieID');
+              int movieID = docSnapshot.get('movieID');
               print('Movie ID => $movieID \n');
-              var userID = docSnapshot.get('userID');
+              String userID = docSnapshot.get('userID');
               print('User ID => $userID \n');
-              var id = docSnapshot.id;
+              String id = docSnapshot.id;
               print('ID => $id \n');
 
               commentList.add(Comment(id, comment, movieID, userID));
