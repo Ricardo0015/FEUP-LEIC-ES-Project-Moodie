@@ -48,7 +48,7 @@ class FirestoreService {
     return commentList;
   }
 
-  void getAllComments() {
+  List<Comment> getAllComments() {
     List<Comment> commentList = [];
     _dbComments.get().then(
       (querySnapshot) {
@@ -69,5 +69,6 @@ class FirestoreService {
       },
       onError: (e) => print("Error completing: $e"),
     );
+    return commentList;
   }
 }
