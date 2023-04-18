@@ -29,19 +29,19 @@ class Header extends StatelessWidget implements PreferredSizeWidget {
           children: [
             includeBackButton
                 ? IconButton(
-                    color: Colors.white,
-                    icon: const Icon(Icons.arrow_back_ios_new),
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                  )
+              color: Colors.white,
+              icon: const Icon(Icons.arrow_back_ios_new),
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            )
                 : IconButton(
-                    color: Colors.white,
-                    icon: const Icon(Icons.more_horiz),
-                    onPressed: () {
-                      //TODO: Options (?)
-                    },
-                  ),
+              color: Colors.white,
+              icon: const Icon(Icons.more_horiz),
+              onPressed: () {
+                //TODO: Options (?)
+              },
+            ),
             Text(
               'Moodie',
               style: TextStyle(

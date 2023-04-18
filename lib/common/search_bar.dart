@@ -13,11 +13,11 @@ class SearchBar extends StatefulWidget {
 
   const SearchBar(
       {Key? key,
-      required this.auth,
-      required this.tmdb,
-      required this.fss,
-      this.newSearch,
-      this.initialValue = ''})
+        required this.auth,
+        required this.tmdb,
+        required this.fss,
+        this.newSearch,
+        this.initialValue = ''})
       : super(key: key);
 
   @override
