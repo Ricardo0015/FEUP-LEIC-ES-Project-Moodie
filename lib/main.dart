@@ -20,7 +20,7 @@ class Homepage extends StatelessWidget {
 
   final AuthService _auth = AuthService();
   final TmdbService _tmdb = TmdbService();
-  final FirestoreService fss = FirestoreService();
+  final FirestoreService _fss = FirestoreService();
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +40,7 @@ class Homepage extends StatelessWidget {
         appBar: Header(auth: _auth),
         body: Column(
           children: <Widget>[
-            SearchBar(auth:_auth, tmdb: _tmdb),
+            SearchBar(auth: _auth, tmdb: _tmdb, fss: _fss),
             Padding(
               padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 5.0),
               child: Container(

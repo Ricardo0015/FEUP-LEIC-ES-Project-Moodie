@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:moodie/screens/search_results.dart';
 import 'package:moodie/services/auth_service.dart';
+import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 
 class SearchBar extends StatefulWidget {
   final AuthService auth;
   final TmdbService tmdb;
+  final FirestoreService fss;
   final String initialValue;
   final Function? newSearch;
 
@@ -13,6 +15,7 @@ class SearchBar extends StatefulWidget {
       {Key? key,
       required this.auth,
       required this.tmdb,
+      required this.fss,
       this.newSearch,
       this.initialValue = ''})
       : super(key: key);
@@ -25,12 +28,14 @@ class _SearchBarState extends State<SearchBar> {
   final TextEditingController _controller = TextEditingController();
   late AuthService _auth;
   late TmdbService _tmdb;
+  late FirestoreService _fss;
 
   @override
   void initState() {
     super.initState();
     _auth = widget.auth;
     _tmdb = widget.tmdb;
+    _fss = widget.fss;
     _controller.text = widget.initialValue;
   }
 
@@ -78,16 +83,16 @@ class _SearchBarState extends State<SearchBar> {
               onPressed: () {
                 if (widget.newSearch != null) {
                   widget.newSearch!(_controller.text);
-                }
-                else {
+                } else {
                   Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => SearchResults(
-                          auth: _auth,
-                          tmdb: _tmdb,
-                          queryInput: _controller.text)),
-                );
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => SearchResults(
+                            auth: _auth,
+                            tmdb: _tmdb,
+                            fss: _fss,
+                            queryInput: _controller.text)),
+                  );
                 }
               },
             ),
