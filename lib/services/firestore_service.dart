@@ -7,19 +7,19 @@ class FirestoreService {
   final CollectionReference _dbComments =
       FirebaseFirestore.instance.collection('comments');
 
-  void addMovie(int id) {
+  void addMovie(int movieId) {
     Map movieStub = <String, dynamic>{
-      "id": id,
+      "id": movieId,
     };
 
     _dbMovies.add(movieStub);
 
-    final movieDocRef = _dbMovies.doc("$id");
+    final movieDocRef = _dbMovies.doc("$movieId");
     print("$movieDocRef");
   }
 
-  void removeMovie(int id) {
-    _dbMovies.where('movieID' == id).get().then((querySnapshot) {
+  void removeMovie(int movieId) {
+    _dbMovies.where('movieID', isEqualTo: movieId).get().then((querySnapshot) {
       for (var docSnapshot in querySnapshot.docs) {
         _dbMovies.doc(docSnapshot.id).delete();
       }
@@ -31,9 +31,9 @@ class FirestoreService {
     _dbComments.add(data);
   }
 
-  List<Comment> getMovieComments(int movieID) {
+  List<Comment> getMovieComments(int movieId) {
     List<Comment> commentList = [];
-    _dbComments.where("movieID", isEqualTo: movieID).get().then(
+    _dbComments.where("movieID", isEqualTo: movieId).get().then(
       (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs) {
           String comment = docSnapshot.get('comment');
