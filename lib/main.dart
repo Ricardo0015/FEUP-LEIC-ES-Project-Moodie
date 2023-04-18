@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:moodie/common/header.dart';
 import 'package:moodie/common/search_bar.dart';
 import 'package:moodie/screens/search_results.dart';
+import 'package:moodie/screens/write_comment.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 
@@ -37,7 +38,7 @@ class Homepage extends StatelessWidget {
       ),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: Header(auth: _auth),
+        appBar: Header(auth: _auth, includeBackButton: false),
         body: Column(
           children: <Widget>[
             SearchBar(auth:_auth, tmdb: _tmdb),
@@ -171,7 +172,7 @@ class MyApp extends StatelessWidget {
 // is not restarted.
         primarySwatch: Colors.deepPurple,
       ),
-      home: Homepage()
+      home: WriteComment(auth: AuthService(), movieId: 1),
     );
   }
 }

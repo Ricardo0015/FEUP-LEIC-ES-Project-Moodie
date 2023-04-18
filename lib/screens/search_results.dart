@@ -83,7 +83,7 @@ class _SearchResultsState extends State<SearchResults> {
         ),
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          appBar: Header(auth: _auth, includeBackButton: true),
+          appBar: Header(auth: _auth),
           body: Column(
             children: [
               SearchBar(

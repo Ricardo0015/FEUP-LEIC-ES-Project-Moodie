@@ -268,7 +268,7 @@ class _LoginState extends State<Login> {
                               ),
                               child: IconButton(
                                 key: const Key("submitLoginButton"),
-                                icon: const Icon(Icons.shortcut),
+                                icon: const Icon(Icons.check_rounded),
                                 color: Colors.white,
                                 onPressed: () async {
                                   if (email.isEmpty || password.isEmpty) {
