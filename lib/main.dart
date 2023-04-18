@@ -41,7 +41,7 @@ class Homepage extends StatelessWidget {
         appBar: Header(auth: _auth, includeBackButton: false),
         body: Column(
           children: <Widget>[
-            SearchBar(auth:_auth, tmdb: _tmdb),
+            SearchBar(auth: _auth, tmdb: _tmdb),
             Padding(
               padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 5.0),
               child: Container(
@@ -170,9 +170,8 @@ class MyApp extends StatelessWidget {
 // or simply save your changes to "hot reload" in a Flutter IDE).
 // Notice that the counter didn't reset back to zero; the application
 // is not restarted.
-        primarySwatch: Colors.deepPurple,
-      ),
-      home: WriteComment(auth: AuthService(), movieId: 1, ffs: FirestoreService(),),
-    );
+          primarySwatch: Colors.deepPurple,
+        ),
+        home: Homepage());
   }
 }
