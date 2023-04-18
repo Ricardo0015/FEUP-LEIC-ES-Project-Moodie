@@ -5,4 +5,3 @@
 .flutter-plugins-dependencies
 /android/.idea
 *.iml
-pubspec.lock
