@@ -2,11 +2,10 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/common/header.dart';
 import 'package:moodie/common/search_bar.dart';
-import 'package:moodie/screens/search_results.dart';
 import 'package:moodie/screens/write_comment.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
-
+import 'package:moodie/services/firestore_service.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -22,6 +21,7 @@ class Homepage extends StatelessWidget {
 
   final AuthService _auth = AuthService();
   final TmdbService _tmdb = TmdbService();
+  final FirestoreService fss = FirestoreService();
 
   @override
   Widget build(BuildContext context) {
@@ -172,7 +172,7 @@ class MyApp extends StatelessWidget {
 // is not restarted.
         primarySwatch: Colors.deepPurple,
       ),
-      home: WriteComment(auth: AuthService(), movieId: 1),
+      home: WriteComment(auth: AuthService(), movieId: 1, ffs: FirestoreService(),),
     );
   }
 }
