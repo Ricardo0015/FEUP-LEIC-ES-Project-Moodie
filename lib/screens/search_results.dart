@@ -2,20 +2,23 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/common/header.dart';
 import 'package:moodie/common/search_bar.dart';
+import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
-
+import 'package:moodie/screens/movie.dart';
 import '../services/auth_service.dart';
 
 class SearchResults extends StatefulWidget {
   final String queryInput;
   final AuthService auth;
   final TmdbService tmdb;
+  final FirestoreService fss;
 
   const SearchResults(
       {Key? key,
-      required this.auth,
-      required this.tmdb,
-      required this.queryInput})
+        required this.auth,
+        required this.tmdb,
+        required this.fss,
+        required this.queryInput})
       : super(key: key);
 
   @override
@@ -24,9 +27,11 @@ class SearchResults extends StatefulWidget {
 
 class _SearchResultsState extends State<SearchResults> {
   List _listMovies = [];
+  int _numMovies = 20;
   bool _loading = true;
   late AuthService _auth;
   late TmdbService _tmdb;
+  late FirestoreService _fss;
   late String _query;
   final ScrollController _scrollController = ScrollController();
 
@@ -48,6 +53,7 @@ class _SearchResultsState extends State<SearchResults> {
     setState(() {
       _listMovies = result;
       _loading = false;
+      _numMovies = 20 < _listMovies.length ? 20 : _listMovies.length;
     });
     _listMovies.forEach((element) {
       print(element.toString());
@@ -59,6 +65,7 @@ class _SearchResultsState extends State<SearchResults> {
     super.initState();
     _auth = widget.auth;
     _tmdb = widget.tmdb;
+    _fss = widget.fss;
     _query = widget.queryInput;
     loadMovies();
   }
@@ -86,6 +93,7 @@ class _SearchResultsState extends State<SearchResults> {
               SearchBar(
                   auth: _auth,
                   tmdb: _tmdb,
+                  fss: _fss,
                   initialValue: widget.queryInput,
                   newSearch: newSearch),
               Expanded(
@@ -93,11 +101,11 @@ class _SearchResultsState extends State<SearchResults> {
                   controller: _scrollController,
                   child: ListView.builder(
                     controller: _scrollController,
-                    itemCount: 20,
+                    itemCount: _numMovies,
                     itemBuilder: (BuildContext context, index) {
                       return Padding(
                         padding:
-                            const EdgeInsets.fromLTRB(20.0, 8.0, 20.0, 8.0),
+                        const EdgeInsets.fromLTRB(20.0, 8.0, 20.0, 8.0),
                         child: SizedBox(
                           height: MediaQuery.of(context).size.height * 0.2,
                           child: Card(
@@ -106,6 +114,17 @@ class _SearchResultsState extends State<SearchResults> {
                               borderRadius: BorderRadius.circular(10.0),
                             ),
                             child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => Movie(
+                                          id: _listMovies[index]['id'],
+                                          tmdb: _tmdb,
+                                          auth: _auth,
+                                          fss: _fss)),
+                                );
+                              },
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -118,13 +137,13 @@ class _SearchResultsState extends State<SearchResults> {
                                           topLeft: Radius.circular(10.0),
                                           bottomLeft: Radius.circular(10.0)),
                                       child: _listMovies[index]
-                                                  ['poster_path'] ==
-                                              null
+                                      ['poster_path'] ==
+                                          null
                                           ? Image.asset(
-                                              'assets/images/noPreview.jpg')
+                                          'assets/images/noPreview.jpg')
                                           : Image.network(
-                                              'https://image.tmdb.org/t/p/w500${_listMovies[index]['poster_path']}',
-                                              fit: BoxFit.fitHeight),
+                                          'https://image.tmdb.org/t/p/w500${_listMovies[index]['poster_path']}',
+                                          fit: BoxFit.fitHeight),
                                     ),
                                   ),
                                   Expanded(

@@ -2,10 +2,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/common/header.dart';
 import 'package:moodie/common/search_bar.dart';
-import 'package:moodie/screens/search_results.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
-
+import 'package:moodie/services/firestore_service.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -21,6 +20,7 @@ class Homepage extends StatelessWidget {
 
   final AuthService _auth = AuthService();
   final TmdbService _tmdb = TmdbService();
+  final FirestoreService _fss = FirestoreService();
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +40,7 @@ class Homepage extends StatelessWidget {
         appBar: Header(auth: _auth),
         body: Column(
           children: <Widget>[
-            SearchBar(auth:_auth, tmdb: _tmdb),
+            SearchBar(auth: _auth, tmdb: _tmdb, fss: _fss),
             Padding(
               padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 5.0),
               child: Container(
@@ -78,7 +78,7 @@ class Homepage extends StatelessWidget {
                         ),
                         child: Container(
                           padding:
-                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                          const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(30.0),
                             color: const Color.fromRGBO(207, 185, 66, 1),
@@ -109,7 +109,7 @@ class Homepage extends StatelessWidget {
                         ),
                         child: Container(
                           padding:
-                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                          const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(30.0),
                             color: const Color.fromRGBO(207, 185, 66, 1),
@@ -169,9 +169,9 @@ class MyApp extends StatelessWidget {
 // or simply save your changes to "hot reload" in a Flutter IDE).
 // Notice that the counter didn't reset back to zero; the application
 // is not restarted.
-        primarySwatch: Colors.deepPurple,
-      ),
-      home: Homepage()
+          primarySwatch: Colors.deepPurple,
+        ),
+        home: Homepage()
     );
   }
 }

@@ -36,10 +36,10 @@ void main() {
     });
   });
 
-  group('Login', () {
+  group('Login', ()
+  {
     testWidgets(
         'Connecting to account', (WidgetTester tester) async {
-
       // Verify that the initial state is correct
       expect(find.text('Email'), findsOneWidget);
       expect(find.text('Password'), findsOneWidget);
@@ -58,22 +58,22 @@ void main() {
     testWidgets(
         'entering invalid email/password redirects to unsuccessful login page', (
         WidgetTester tester) async {
-        expect(find.text('Email'), findsOneWidget);
-        expect(find.text('Password'), findsOneWidget);
+      expect(find.text('Email'), findsOneWidget);
+      expect(find.text('Password'), findsOneWidget);
 
       // Enter an invalid username and password
-        await tester.enterText(find.byKey(Key('emailField')), 'email@email.com');
-        await tester.enterText(find.byKey(Key('passwordField')), 'testpassword');
+      await tester.enterText(find.byKey(Key('emailField')), 'email@email.com');
+      await tester.enterText(find.byKey(Key('passwordField')), 'testpassword');
 
       // Submit the login form
-        await tester.tap(find.byKey(Key("submitLoginButton")));
-        await tester.pump();
-        expect(find.text('email@emai.com'), findsOneWidget);
-        expect(find.text('testpassword'), findsOneWidget);
+      await tester.tap(find.byKey(Key("submitLoginButton")));
+      await tester.pump();
+      expect(find.text('email@emai.com'), findsOneWidget);
+      expect(find.text('testpassword'), findsOneWidget);
 
       // Verify that we're now on the unsuccessful login page
-        expect(find.text('An error occurred. Please try again'), findsOneWidget);
-        expect(find.text('All the fields must be filled'), findsOneWidget);
+      expect(find.text('An error occurred. Please try again'), findsOneWidget);
+      expect(find.text('All the fields must be filled'), findsOneWidget);
     });
   });
 }
