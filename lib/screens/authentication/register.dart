@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-import '../../services/authService.dart';
+import '../../services/auth_service.dart';
 
 class Register extends StatefulWidget {
   final Function toggleView;
@@ -357,7 +357,7 @@ class _RegisterState extends State<Register> {
                                     if (error.isEmpty) {
                                       dynamic result =
                                           await _auth.registerEmailPassword(
-                                              email, password);
+                                              username, email, password);
 
                                       result ??=
                                           'An error occurred. Please try again';

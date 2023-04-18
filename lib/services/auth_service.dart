@@ -28,9 +28,11 @@ class AuthService {
       print("Firebase exception");
       print(e.code);
       if (e.code == 'invalid-email') {
-        return 'No user was found for the specified email';
+        return 'Enter a valid email address';
       } else if (e.code == 'wrong-password') {
         return 'Wrong password provided for user';
+      } else if (e.code == 'user-not-found') {
+        return 'No user was found for the specified email';
       }
     } catch (e) {
       print("Error!");
@@ -42,19 +44,23 @@ class AuthService {
 
 //Email/Password Register
 
-  dynamic registerEmailPassword(String email, String password) async {
+  dynamic registerEmailPassword(
+      String username, String email, String password) async {
     try {
       UserCredential credential = await _auth.createUserWithEmailAndPassword(
           email: email, password: password);
+      await credential.user?.updateDisplayName(username);
       return credential.user;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
         return 'Enter a password at least 6 characters long';
       } else if (e.code == 'email-already-in-use') {
         return 'An account with that email already exists';
+      } else if (e.code == 'invalid-email') {
+        return 'Enter a valid email address';
       }
     } catch (e) {
-      print(e);
+      print(e.toString());
     }
     return null;
   }
