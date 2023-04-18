@@ -35,7 +35,7 @@ class _MovieState extends State<Movie> {
 
   void loadMovies() async {
     Map result = (await _tmdb.getMovieDetails(_id));
-    List result2 = _fss.getMovieComments(_id);
+    List result2 = await _fss.getMovieComments(_id);
     /*
     print("Id do filme:");
     print(_id);

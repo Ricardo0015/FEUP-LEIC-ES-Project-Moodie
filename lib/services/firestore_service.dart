@@ -18,8 +18,8 @@ class FirestoreService {
     print("$movieDocRef");
   }
 
-  void removeMovie(int movieId) {
-    _dbMovies.where('movieID', isEqualTo: movieId).get().then((querySnapshot) {
+  void removeMovie(int movieId) async {
+    await _dbMovies.where('movieID', isEqualTo: movieId).get().then((querySnapshot) {
       for (var docSnapshot in querySnapshot.docs) {
         _dbMovies.doc(docSnapshot.id).delete();
       }
@@ -31,9 +31,9 @@ class FirestoreService {
     _dbComments.add(data);
   }
 
-  List<Comment> getMovieComments(int movieId) {
+  Future<List<Comment>> getMovieComments(int movieId) async {
     List<Comment> commentList = [];
-    _dbComments.where("movieID", isEqualTo: movieId).get().then(
+    await _dbComments.where("movieID", isEqualTo: movieId).get().then(
       (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs) {
           String comment = docSnapshot.get('comment');
@@ -48,9 +48,9 @@ class FirestoreService {
     return commentList;
   }
 
-  void getAllComments() {
+  Future<List<Comment>> getAllComments() async {
     List<Comment> commentList = [];
-    _dbComments.get().then(
+    await _dbComments.get().then(
       (querySnapshot) {
         print("Successfully completed");
         for (var docSnapshot in querySnapshot.docs) {
@@ -69,5 +69,6 @@ class FirestoreService {
       },
       onError: (e) => print("Error completing: $e"),
     );
+    return commentList;
   }
 }
