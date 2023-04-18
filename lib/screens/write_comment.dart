@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/services/auth_service.dart';
+import 'package:moodie/services/firestore_service.dart';
 
 class WriteComment extends StatefulWidget {
+  final FirestoreService ffs;
   final AuthService auth;
   final int movieId;
 
-  const WriteComment({Key? key, required this.auth, required this.movieId})
+  const WriteComment(
+      {Key? key, required this.auth, required this.movieId, required this.ffs})
       : super(key: key);
 
   @override
@@ -16,6 +19,7 @@ class WriteComment extends StatefulWidget {
 class _WriteCommentState extends State<WriteComment> {
   late AuthService _auth;
   late int _movieId;
+  late FirestoreService _ffs;
   String _comment = '';
   String _errorMessage = '';
 
@@ -23,6 +27,7 @@ class _WriteCommentState extends State<WriteComment> {
   void initState() {
     _auth = widget.auth;
     _movieId = widget.movieId;
+    _ffs = widget.ffs;
     super.initState();
   }
 
@@ -97,6 +102,9 @@ class _WriteCommentState extends State<WriteComment> {
                       ),
                       onChanged: (val) {
                         setState(() => _comment = val);
+                        setState(() {
+                          _errorMessage = '';
+                        });
                       },
                       decoration: InputDecoration(
                         errorStyle: const TextStyle(height: 0),
@@ -140,13 +148,26 @@ class _WriteCommentState extends State<WriteComment> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10.0),
                         ),
-                        backgroundColor:
-                        const Color.fromRGBO(146, 56, 114, 1),
+                        backgroundColor: const Color.fromRGBO(146, 56, 114, 1),
                       ),
                       child: const Icon(Icons.check_rounded),
                       onPressed: () {
-                        Navigator.pop(context);
+                        if (_comment.isEmpty) {
+                          setState(() {
+                            _errorMessage = 'All the fields must be filled';
+                          });
+                        } else {}
                       },
+                    ),
+                  ),
+                  Text(
+                    _errorMessage,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Color(0xffCEB846),
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w400,
+                      fontSize: 10,
                     ),
                   ),
                 ],
