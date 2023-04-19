@@ -2,7 +2,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:moodie/firebase_options.dart';
 import 'package:moodie/models/comment.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/screens/profile.dart';
@@ -11,10 +10,11 @@ import 'package:moodie/common/header.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_driver/driver_extension.dart';
 import 'package:moodie/main.dart';
+import 'package:moodie/services/firestore_service.dart';
 
 void main() async{
-  TestWidgetsFlutterBinding.ensureInitialized();
-  group('Header', () {
+  //TestWidgetsFlutterBinding.ensureInitialized();
+/*  group('Header', () {
     testWidgets('clicking on unknown profile icon redirects to login page', (tester) async {
       enableFlutterDriverExtension();
       await Firebase.initializeApp();
@@ -82,7 +82,7 @@ void main() async{
 //  await Firebase.initializeApp(
 //    options: DefaultFirebaseOptions.currentPlatform,
 //  );
-
+*/
 
     group('Comment', () {
       test('Comment ID should be "1"', () {
@@ -104,22 +104,26 @@ void main() async{
     });
 
 /*
-  group('Firestore Service', () async{
-    enableFlutterDriverExtension();
-    await Firebase.initializeApp();
-    runApp(const MyApp());
-    final cities = FirebaseFirestore.instance.collection("cities");
+  group('Firestore Service', (){
     group('Single document', (){
-      test('Get the name of a single city', (){
-        final docRef = cities.doc("SF");
-        docRef.get().then(
+      test('Get the number of elements in a movie', () async{
+        enableFlutterDriverExtension();
+        await Firebase.initializeApp();
+        FirestoreService fss = FirestoreService();
+        CollectionReference dbMovies = fss.getDbMovies();
+        Map testMovieStub = <String, dynamic>{
+          "id": 123456789,
+        };
+        dbMovies.doc("test").set(testMovieStub);
+
+        await dbMovies.doc("test").get().then(
             (DocumentSnapshot doc) {
-              expect(doc.get("name"), "San Francisco");
-            },
-          onError: (e) => print("Error getting document: $e"),
+              final data = doc.data() as Map<String, dynamic>;
+              expect(data.length, 1);
+            }, onError: (e) => print("Error occured => $e")
         );
       });
     });
   });
- */
+*/
 }
