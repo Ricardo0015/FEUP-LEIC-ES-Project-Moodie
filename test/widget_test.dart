@@ -1,24 +1,27 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:moodie/firebase_options.dart';
 import 'package:moodie/models/comment.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/screens/authentication/login.dart';
 import 'package:moodie/common/header.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:moodie/firebase_options.dart';
 import 'package:flutter_driver/driver_extension.dart';
 import 'package:moodie/main.dart';
 
-void main() {
-  WidgetsFlutterBinding.ensureInitialized();
+void main() async{
+  TestWidgetsFlutterBinding.ensureInitialized();
   group('Header', () {
-    testWidgets('clicking on unknown profile icon redirects to login page', (WidgetTester tester) async {
+    testWidgets('clicking on unknown profile icon redirects to login page', (tester) async {
       enableFlutterDriverExtension();
       await Firebase.initializeApp();
       runApp(const MyApp());
       final auth = AuthService();
-      await tester.pumpWidget(Header(auth: auth));
+      final header = Header(auth: auth);
+      await tester.pumpWidget(header);
       await tester.tap(find.byType(Image));
       // Verify that we're on the home page and not logged in
       expect(find.byType(Profile), findsOneWidget);
@@ -40,8 +43,8 @@ void main() {
     testWidgets(
         'Connecting to account', (WidgetTester tester) async {
       // Verify that the initial state is correct
-      expect(find.text('Email'), findsOneWidget);
-      expect(find.text('Password'), findsOneWidget);
+      expect(find.text('email'), findsOneWidget);
+      expect(find.text('password'), findsOneWidget);
 
       // Enter text in the email and password fields
       await tester.enterText(find.byKey(Key('emailField')), 'test@example.com');
@@ -57,8 +60,8 @@ void main() {
     testWidgets(
         'entering invalid email/password redirects to unsuccessful login page', (
         WidgetTester tester) async {
-      expect(find.text('Email'), findsOneWidget);
-      expect(find.text('Password'), findsOneWidget);
+      expect(find.text('email'), findsOneWidget);
+      expect(find.text('password'), findsOneWidget);
 
       // Enter an invalid username and password
       await tester.enterText(find.byKey(Key('emailField')), 'email@email.com');
@@ -76,12 +79,10 @@ void main() {
     });
   });
 
-    /*
-  WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-   */
+//  await Firebase.initializeApp(
+//    options: DefaultFirebaseOptions.currentPlatform,
+//  );
+
 
     group('Comment', () {
       test('Comment ID should be "1"', () {
@@ -102,8 +103,11 @@ void main() {
       });
     });
 
-    /*
-  group('Firestore Service', (){
+/*
+  group('Firestore Service', () async{
+    enableFlutterDriverExtension();
+    await Firebase.initializeApp();
+    runApp(const MyApp());
     final cities = FirebaseFirestore.instance.collection("cities");
     group('Single document', (){
       test('Get the name of a single city', (){
@@ -117,5 +121,5 @@ void main() {
       });
     });
   });
-   */
+ */
 }
