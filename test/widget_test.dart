@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:moodie/models/comment.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/screens/authentication/login.dart';
@@ -8,8 +9,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:moodie/firebase_options.dart';
 import 'package:flutter_driver/driver_extension.dart';
 import 'package:moodie/main.dart';
-import 'package:integration_test/integration_test.dart';
-import 'package:integration_test/integration_test_driver.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -76,4 +75,47 @@ void main() {
       expect(find.text('All the fields must be filled'), findsOneWidget);
     });
   });
+
+    /*
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+   */
+
+    group('Comment', () {
+      test('Comment ID should be "1"', () {
+        var comment = Comment("1", "Very good", 7, "40");
+        expect(comment.getID(), "1");
+      });
+      test('Comment text should be "Very good"', (){
+        var comment = Comment("1", "Very good", 7, "40");
+        expect(comment.getComment(), "Very good");
+      });
+      test('Comment movieID should be 7"', (){
+        var comment = Comment("1", "Very good", 7, "40");
+        expect(comment.getMovieID(), 7);
+      });
+      test('Comment userID should be "40"', (){
+        var comment = Comment("1", "Very good", 7, "40");
+        expect(comment.getUserID(), "40");
+      });
+    });
+
+    /*
+  group('Firestore Service', (){
+    final cities = FirebaseFirestore.instance.collection("cities");
+    group('Single document', (){
+      test('Get the name of a single city', (){
+        final docRef = cities.doc("SF");
+        docRef.get().then(
+            (DocumentSnapshot doc) {
+              expect(doc.get("name"), "San Francisco");
+            },
+          onError: (e) => print("Error getting document: $e"),
+        );
+      });
+    });
+  });
+   */
 }
