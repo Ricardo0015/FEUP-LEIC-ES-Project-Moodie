@@ -15,6 +15,10 @@ class AuthService {
     return _user != null;
   }
 
+  String? getCurrentUid(){
+    return _user?.uid;
+  }
+
   //Email/Password Sign-In
   dynamic logInEmailPassword(String email, String password) async {
     try {

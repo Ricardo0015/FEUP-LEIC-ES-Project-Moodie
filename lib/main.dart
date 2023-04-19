@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/common/header.dart';
 import 'package:moodie/common/search_bar.dart';
+import 'package:moodie/screens/write_comment.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/services/firestore_service.dart';
@@ -37,7 +38,7 @@ class Homepage extends StatelessWidget {
       ),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: Header(auth: _auth),
+        appBar: Header(auth: _auth, includeBackButton: false),
         body: Column(
           children: <Widget>[
             SearchBar(auth: _auth, tmdb: _tmdb, fss: _fss),
@@ -169,9 +170,8 @@ class MyApp extends StatelessWidget {
 // or simply save your changes to "hot reload" in a Flutter IDE).
 // Notice that the counter didn't reset back to zero; the application
 // is not restarted.
-        primarySwatch: Colors.deepPurple,
-      ),
-      home: Homepage()
-    );
+          primarySwatch: Colors.deepPurple,
+        ),
+        home: Homepage());
   }
 }

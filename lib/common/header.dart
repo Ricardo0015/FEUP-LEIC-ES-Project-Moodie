@@ -9,7 +9,7 @@ class Header extends StatelessWidget implements PreferredSizeWidget {
   final double height = 90;
   final bool includeBackButton;
 
-  const Header({Key? key, required this.auth, this.includeBackButton = false})
+  const Header({Key? key, required this.auth, this.includeBackButton = true})
       : super(key: key);
 
   @override
