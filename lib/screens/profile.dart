@@ -163,7 +163,9 @@ class _ProfileState extends State<Profile> {
                     ),
                     color: Colors.white,
                   ),
-                  child: SingleChildScrollView(
+                  child: CustomScrollView(slivers: [
+                    SliverFillRemaining(
+                    hasScrollBody: false,
                     child: Column(
                       children: [
                         Container(
@@ -301,7 +303,7 @@ class _ProfileState extends State<Profile> {
                         ),
                       ],
                     ),
-                  )),
+                  )])),
             ),
             Container(
               height: 160,

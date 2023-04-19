@@ -7,9 +7,10 @@ class WriteComment extends StatefulWidget {
   final FirestoreService ffs;
   final AuthService auth;
   final int movieId;
+  final Function reloadComments;
 
   const WriteComment(
-      {Key? key, required this.auth, required this.movieId, required this.ffs})
+      {Key? key, required this.auth, required this.movieId, required this.ffs, required this.reloadComments})
       : super(key: key);
 
   @override
@@ -22,12 +23,14 @@ class _WriteCommentState extends State<WriteComment> {
   late FirestoreService _ffs;
   String _comment = '';
   String _errorMessage = '';
+  late Function _reloadComments;
 
   @override
   void initState() {
     _auth = widget.auth;
     _movieId = widget.movieId;
     _ffs = widget.ffs;
+    _reloadComments = widget.reloadComments;
     super.initState();
   }
 
@@ -191,6 +194,8 @@ class _WriteCommentState extends State<WriteComment> {
                         } else {
                           _ffs.addComment(_comment, _movieId, _auth.getCurrentUid()!);
                           print(_ffs.getMovieComments(_movieId).toString());
+                          _reloadComments();
+                          Navigator.pop(context);
                         }
                       },
                     ),
