@@ -355,16 +355,37 @@ class _MovieState extends State<Movie> {
                                     color: Colors.white,
                                     icon: const Icon(Icons.shortcut),
                                     onPressed: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => WriteComment(
-                                                  ffs: _fss,
-                                                  auth: _auth,
-                                                  movieId: _id,
-                                                  reloadComments: loadComments,
-                                                )),
-                                      );
+                                      if (_auth.isLoggedIn()) {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  WriteComment(
+                                                    ffs: _fss,
+                                                    auth: _auth,
+                                                    movieId: _id,
+                                                    reloadComments:
+                                                        loadComments,
+                                                  )),
+                                        );
+                                      } else {
+                                        showDialog<String>(
+                                          context: context,
+                                          builder: (BuildContext context) =>
+                                              AlertDialog(
+                                            title: const Text('Log In'),
+                                            content: const Text(
+                                                'Only logged in users can leave a comment!'),
+                                            actions: <Widget>[
+                                              TextButton(
+                                                onPressed: () => Navigator.pop(
+                                                    context, 'OK'),
+                                                child: const Text('OK'),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                      }
                                     },
                                   ),
                                 ),
