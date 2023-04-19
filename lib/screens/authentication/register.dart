@@ -335,7 +335,7 @@ class _RegisterState extends State<Register> {
                                 color: const Color(0xffCEB846),
                               ),
                               child: IconButton(
-                                  icon: const Icon(Icons.shortcut),
+                                  icon: const Icon(Icons.check_rounded),
                                   color: Colors.white,
                                   onPressed: () async {
                                     if (email.isEmpty ||

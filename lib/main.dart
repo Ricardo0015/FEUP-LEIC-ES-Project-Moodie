@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/common/header.dart';
 import 'package:moodie/common/search_bar.dart';
+import 'package:moodie/screens/write_comment.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/services/firestore_service.dart';
@@ -37,7 +38,7 @@ class Homepage extends StatelessWidget {
       ),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: Header(auth: _auth),
+        appBar: Header(auth: _auth, includeBackButton: false),
         body: Column(
           children: <Widget>[
             SearchBar(auth: _auth, tmdb: _tmdb, fss: _fss),
@@ -78,7 +79,7 @@ class Homepage extends StatelessWidget {
                         ),
                         child: Container(
                           padding:
-                          const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(30.0),
                             color: const Color.fromRGBO(207, 185, 66, 1),
@@ -109,7 +110,7 @@ class Homepage extends StatelessWidget {
                         ),
                         child: Container(
                           padding:
-                          const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(30.0),
                             color: const Color.fromRGBO(207, 185, 66, 1),
@@ -171,7 +172,6 @@ class MyApp extends StatelessWidget {
 // is not restarted.
           primarySwatch: Colors.deepPurple,
         ),
-        home: Homepage()
-    );
+        home: Homepage());
   }
 }

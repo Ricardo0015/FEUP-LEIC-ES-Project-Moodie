@@ -15,10 +15,10 @@ class SearchResults extends StatefulWidget {
 
   const SearchResults(
       {Key? key,
-        required this.auth,
-        required this.tmdb,
-        required this.fss,
-        required this.queryInput})
+      required this.auth,
+      required this.tmdb,
+      required this.fss,
+      required this.queryInput})
       : super(key: key);
 
   @override
@@ -87,7 +87,7 @@ class _SearchResultsState extends State<SearchResults> {
         ),
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          appBar: Header(auth: _auth, includeBackButton: true),
+          appBar: Header(auth: _auth),
           body: Column(
             children: [
               SearchBar(
@@ -105,7 +105,7 @@ class _SearchResultsState extends State<SearchResults> {
                     itemBuilder: (BuildContext context, index) {
                       return Padding(
                         padding:
-                        const EdgeInsets.fromLTRB(20.0, 8.0, 20.0, 8.0),
+                            const EdgeInsets.fromLTRB(20.0, 8.0, 20.0, 8.0),
                         child: SizedBox(
                           height: MediaQuery.of(context).size.height * 0.2,
                           child: Card(
@@ -137,13 +137,13 @@ class _SearchResultsState extends State<SearchResults> {
                                           topLeft: Radius.circular(10.0),
                                           bottomLeft: Radius.circular(10.0)),
                                       child: _listMovies[index]
-                                      ['poster_path'] ==
-                                          null
+                                                  ['poster_path'] ==
+                                              null
                                           ? Image.asset(
-                                          'assets/images/noPreview.jpg')
+                                              'assets/images/noPreview.jpg')
                                           : Image.network(
-                                          'https://image.tmdb.org/t/p/w500${_listMovies[index]['poster_path']}',
-                                          fit: BoxFit.fitHeight),
+                                              'https://image.tmdb.org/t/p/w500${_listMovies[index]['poster_path']}',
+                                              fit: BoxFit.fitHeight),
                                     ),
                                   ),
                                   Expanded(
