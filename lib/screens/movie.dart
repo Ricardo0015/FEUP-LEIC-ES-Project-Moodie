@@ -35,7 +35,7 @@ class _MovieState extends State<Movie> {
 
   void loadMovies() async {
     Map result = (await _tmdb.getMovieDetails(_id));
-    List result2 = await _fss.getMovieComments(_id);
+    List result2 = (await _fss.getComments(_id));
     /*
     print("Id do filme:");
     print(_id);
@@ -291,74 +291,77 @@ class _MovieState extends State<Movie> {
                             child: Padding(
                               padding:
                               const EdgeInsets.only(top: 20, bottom: 10),
-                              child: Row(
-                                mainAxisAlignment:
-                                MainAxisAlignment.spaceEvenly,
-                                children: [
-                                  Builder(
-                                    builder: (context) => SizedBox(
-                                      height: 50,
-                                      width: 50,
-                                      child: IconButton(
-                                        iconSize: 30,
-                                        padding: EdgeInsets.zero,
-                                        icon: Image.asset(
-                                            './assets/images/avatar.png'),
-                                        onPressed: () {
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                              _auth.isLoggedIn()
-                                                  ? const Profile()
-                                                  : const AuthWrapper(),
+                              child: InkWell(
+                                child: Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    Builder(
+                                      builder: (context) => SizedBox(
+                                        height: 50,
+                                        width: 50,
+                                        child: IconButton(
+                                          iconSize: 30,
+                                          padding: EdgeInsets.zero,
+                                          icon: Image.asset(
+                                              './assets/images/avatar.png'),
+                                          onPressed: () {
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) =>
+                                                _auth.isLoggedIn()
+                                                    ? const Profile()
+                                                    : const AuthWrapper(),
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: 40,
+                                      width: 230,
+                                      child: TextField(
+                                        decoration: InputDecoration(
+                                          contentPadding:
+                                          const EdgeInsets.only(left: 10.0),
+                                          border: OutlineInputBorder(
+                                            borderRadius:
+                                            BorderRadius.circular(10.0),
+                                            borderSide: const BorderSide(
+                                              width: 0,
+                                              style: BorderStyle.none,
                                             ),
-                                          );
+                                          ),
+                                          filled: true,
+                                          fillColor: const Color(0xff923872),
+                                          hintText: 'Write a comment',
+                                          hintStyle: const TextStyle(
+                                            fontFamily: 'Josefin Sans',
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 16,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    Container(
+                                      height: 40,
+                                      width: 40,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(10),
+                                        color: const Color(0xff923872),
+                                      ),
+                                      child: IconButton(
+                                        color: Colors.white,
+                                        icon: const Icon(Icons.shortcut),
+                                        onPressed: () {
                                         },
                                       ),
                                     ),
-                                  ),
-                                  SizedBox(
-                                    height: 40,
-                                    width: 230,
-                                    child: TextField(
-                                      decoration: InputDecoration(
-                                        contentPadding:
-                                        const EdgeInsets.only(left: 10.0),
-                                        border: OutlineInputBorder(
-                                          borderRadius:
-                                          BorderRadius.circular(10.0),
-                                          borderSide: const BorderSide(
-                                            width: 0,
-                                            style: BorderStyle.none,
-                                          ),
-                                        ),
-                                        filled: true,
-                                        fillColor: const Color(0xff923872),
-                                        hintText: 'Write a comment',
-                                        hintStyle: const TextStyle(
-                                          fontFamily: 'Josefin Sans',
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 16,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  Container(
-                                    height: 40,
-                                    width: 40,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10),
-                                      color: const Color(0xff923872),
-                                    ),
-                                    child: IconButton(
-                                      color: Colors.white,
-                                      icon: const Icon(Icons.shortcut),
-                                      onPressed: () {},
-                                    ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             )),
                         Expanded(
@@ -445,7 +448,7 @@ class _MovieState extends State<Movie> {
                                                             scrollDirection:
                                                             Axis.vertical,
                                                             child: Text(
-                                                              '${_listComments[index]['comment']}',
+                                                              '${_listComments[index]}',
                                                               softWrap: true,
                                                               style: const TextStyle(
                                                                 fontFamily:
