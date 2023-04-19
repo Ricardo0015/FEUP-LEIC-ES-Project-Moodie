@@ -11,6 +11,11 @@ class Comment{
     this.userID = userID;
   }
 
+  String getID(){return id;}
+  String getComment(){return comment;}
+  int getMovieID(){return movieID;}
+  String getUserID(){return userID;}
+
   void printCommentInfo(){
     print('$id \n $comment \n $movieID \n $userID \n');
   }

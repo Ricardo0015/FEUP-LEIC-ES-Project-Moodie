@@ -7,6 +7,9 @@ class FirestoreService {
   final CollectionReference _dbComments =
       FirebaseFirestore.instance.collection('comments');
 
+  CollectionReference getDbMovies(){return _dbMovies;}
+  CollectionReference getDbComments(){return _dbComments;}
+
   void addMovie(int movieId) {
     Map movieStub = <String, dynamic>{
       "id": movieId,
