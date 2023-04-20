@@ -11,20 +11,12 @@ class Comment{
     this._userID = userID;
   }
 
-  String getID(){return id;}
-  String getComment(){return comment;}
-  int getMovieID(){return movieID;}
-  String getUserID(){return userID;}
+  String getID(){return _id;}
+  String getComment(){return _comment;}
+  int getMovieID(){return _movieID;}
+  String getUserID(){return _userID;}
 
   void printCommentInfo(){
-    print('$id \n $_comment \n $_movieID \n $_userID \n');
+    print('$_id \n $_comment \n $_movieID \n $_userID \n');
   }
-
-  String get userID => _userID;
-
-  int get movieID => _movieID;
-
-  String getComment(){return _comment;}
-
-  String get id => _id;
 }
