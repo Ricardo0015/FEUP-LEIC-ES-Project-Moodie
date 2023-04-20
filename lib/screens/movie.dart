@@ -36,7 +36,7 @@ class _MovieState extends State<Movie> {
 
   void loadComments() async {
     Map result = (await _tmdb.getMovieDetails(_id));
-    List result2 = (await _fss.getComments(_id));
+    List result2 = (await _fss.getMovieComments(_id));
     /*
     print("Id do filme:");
     print(_id);
@@ -478,7 +478,7 @@ class _MovieState extends State<Movie> {
                                                             scrollDirection:
                                                                 Axis.vertical,
                                                             child: Text(
-                                                              '${_listComments[index]}',
+                                                              '${_listComments[index].getComment()}',
                                                               softWrap: true,
                                                               style:
                                                                   const TextStyle(
