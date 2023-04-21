@@ -1,22 +1,22 @@
 class Comment{
-  late String id;
-  late String comment;
-  late int movieID;
-  late String userID;
+  late String _id;
+  late String _comment;
+  late int _movieID;
+  late String _userID;
 
   Comment(String id, String comment, int movieID, String userID) {
-    this.id = id;
-    this.comment = comment;
-    this.movieID = movieID;
-    this.userID = userID;
+    this._id = id;
+    this._comment = comment;
+    this._movieID = movieID;
+    this._userID = userID;
   }
 
-  String getID(){return id;}
-  String getComment(){return comment;}
-  int getMovieID(){return movieID;}
-  String getUserID(){return userID;}
+  String getID(){return _id;}
+  String getComment(){return _comment;}
+  int getMovieID(){return _movieID;}
+  String getUserID(){return _userID;}
 
   void printCommentInfo(){
-    print('$id \n $comment \n $movieID \n $userID \n');
+    print('$_id \n $_comment \n $_movieID \n $_userID \n');
   }
 }
