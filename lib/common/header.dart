@@ -65,6 +65,7 @@ class Header extends StatelessWidget implements PreferredSizeWidget {
                 shape: BoxShape.circle,
               ),
               child: IconButton(
+                key: const Key("loginButton"),
                 iconSize: 20,
                 padding: EdgeInsets.zero,
                 icon: Image.asset('./assets/images/avatar.png'),
