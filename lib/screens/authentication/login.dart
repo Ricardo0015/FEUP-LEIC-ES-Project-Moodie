@@ -57,22 +57,26 @@ class _LoginState extends State<Login> {
 
 class Login extends StatefulWidget {
   final Function toggleView;
+  final AuthService auth;
 
-  const Login({Key? key, required this.toggleView}) : super(key: key);
+  const Login({Key? key, required this.toggleView, required this.auth}) : super(key: key);
 
   @override
   State<Login> createState() => _LoginState();
 }
 
 class _LoginState extends State<Login> {
-  final AuthService _auth = AuthService();
+  late AuthService _auth;
 
   String email = '';
   String password = '';
   String error = '';
 
-  //TextEditingController userNameController = TextEditingController();
-  //TextEditingController passwordController = TextEditingController();
+  @override
+  void initState() {
+    super.initState();
+    _auth = widget.auth;
+  }
 
   @override
   Widget build(BuildContext context) {

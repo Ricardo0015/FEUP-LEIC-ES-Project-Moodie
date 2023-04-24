@@ -5,12 +5,12 @@ import '../screens/profile.dart';
 import '../services/auth_service.dart';
 
 class Header extends StatelessWidget implements PreferredSizeWidget {
-  final AuthService auth;
+  final AuthService _auth;
   final double height = 90;
   final bool includeBackButton;
 
-  const Header({Key? key, required this.auth, this.includeBackButton = true})
-      : super(key: key);
+  const Header({Key? key, required AuthService auth, this.includeBackButton = true})
+      : _auth = auth, super(key: key);
 
   @override
   Size get preferredSize => Size.fromHeight(height);
@@ -73,9 +73,9 @@ class Header extends StatelessWidget implements PreferredSizeWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => auth.isLoggedIn()
+                      builder: (context) => _auth.isLoggedIn()
                           ? const Profile()
-                          : const AuthWrapper(),
+                          : const AuthWrapper(auth: _auth),
                     ),
                   );
                 },
