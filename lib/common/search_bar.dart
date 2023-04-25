@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:moodie/screens/search_results.dart';
-import 'package:moodie/services/auth_service.dart';
+import 'package:moodie/services/authentication/auth_service.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:moodie/screens/profile.dart';
-import 'package:moodie/services/auth_service.dart';
+import 'package:moodie/services/authentication/auth_service.dart';
 import 'package:moodie/services/firestore_service.dart';
 
 class WriteComment extends StatefulWidget {

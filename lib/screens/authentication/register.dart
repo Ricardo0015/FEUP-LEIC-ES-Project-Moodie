@@ -1,32 +1,26 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:tmdb_api/tmdb_api.dart';
 
-import '../../services/auth_service.dart';
+import '../../services/authentication/auth_service.dart';
 
 class Register extends StatefulWidget {
   final Function toggleView;
-  final AuthService auth;
 
-  const Register({Key? key, required this.toggleView, required this.auth}) : super(key: key);
+  const Register({Key? key, required this.toggleView}) : super(key: key);
 
   @override
   State<Register> createState() => _RegisterState();
 }
 
 class _RegisterState extends State<Register> {
-  late AuthService _auth;
+  final AuthService _auth = AuthService();
 
   String email = '';
   String username = '';
   String password = '';
   String confirmPassword = '';
   String error = '';
-
-  @override
-  void initState() {
-    super.initState();
-    _auth = widget.auth;
-  }
 
   @override
   Widget build(BuildContext context) {

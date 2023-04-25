@@ -5,7 +5,7 @@ import 'package:moodie/common/search_bar.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/screens/movie.dart';
-import '../services/auth_service.dart';
+import '../services/authentication/auth_service.dart';
 
 class SearchResults extends StatefulWidget {
   final String queryInput;
@@ -87,7 +87,7 @@ class _SearchResultsState extends State<SearchResults> {
         ),
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          appBar: Header(auth: _auth),
+          appBar: const Header(),
           body: Column(
             children: [
               SearchBar(

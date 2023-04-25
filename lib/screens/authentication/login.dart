@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:moodie/services/auth_service.dart';
+import 'package:moodie/services/authentication/auth_service.dart';
+import 'package:tmdb_api/tmdb_api.dart';
 
 /*
 class Login extends StatefulWidget {
@@ -57,26 +58,19 @@ class _LoginState extends State<Login> {
 
 class Login extends StatefulWidget {
   final Function toggleView;
-  final AuthService auth;
 
-  const Login({Key? key, required this.toggleView, required this.auth}) : super(key: key);
+  const Login({Key? key, required this.toggleView}) : super(key: key);
 
   @override
   State<Login> createState() => _LoginState();
 }
 
 class _LoginState extends State<Login> {
-  late AuthService _auth;
+  final AuthService _auth = AuthService();
 
   String email = '';
   String password = '';
   String error = '';
-
-  @override
-  void initState() {
-    super.initState();
-    _auth = widget.auth;
-  }
 
   @override
   Widget build(BuildContext context) {

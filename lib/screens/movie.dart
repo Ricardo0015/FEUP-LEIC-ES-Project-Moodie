@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:moodie/screens/authentication/wrapper.dart';
+import 'package:moodie/services/authentication/profile_login_wrapper.dart';
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/screens/write_comment.dart';
-import 'package:moodie/services/auth_service.dart';
+import 'package:moodie/services/authentication/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/services/firestore_service.dart';
 
@@ -119,9 +119,7 @@ class _MovieState extends State<Movie> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => _auth.isLoggedIn()
-                                  ? const Profile()
-                                  : const AuthWrapper(),
+                              builder: (context) => const ProfileLoginWrapper(),
                             ),
                           );
                         },
@@ -307,10 +305,7 @@ class _MovieState extends State<Movie> {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                            builder: (context) =>
-                                                _auth.isLoggedIn()
-                                                    ? const Profile()
-                                                    : const AuthWrapper(),
+                                            builder: (context) => const ProfileLoginWrapper(),
                                           ),
                                         );
                                       },
@@ -435,7 +430,7 @@ class _MovieState extends State<Movie> {
                                                             builder: (context) => _auth
                                                                     .isLoggedIn()
                                                                 ? const Profile()
-                                                                : const AuthWrapper(),
+                                                                : const ProfileLoginWrapper(),
                                                           ),
                                                         );
                                                       },
