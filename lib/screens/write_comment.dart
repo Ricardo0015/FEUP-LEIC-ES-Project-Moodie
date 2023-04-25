@@ -210,7 +210,7 @@ class _WriteCommentState extends State<WriteComment> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 15,),
+                  const SizedBox(height: 20,),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: Container(color: const Color(0xff923872),
