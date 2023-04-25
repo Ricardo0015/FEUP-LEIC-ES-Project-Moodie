@@ -1,7 +1,9 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/common/header.dart';
 import 'package:moodie/common/search_bar.dart';
+import 'package:moodie/screens/movie.dart';
 import 'package:moodie/screens/write_comment.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
@@ -16,139 +18,168 @@ Future<void> main() async {
   runApp(const MyApp());
 }
 
-class Homepage extends StatelessWidget {
-  Homepage({super.key});
+class Homepage extends StatefulWidget {
+  const Homepage({Key? key}) : super(key: key);
 
+  @override
+  State<Homepage> createState() => _HomepageState();
+}
+
+class _HomepageState extends State<Homepage> {
   final AuthService _auth = AuthService();
   final TmdbService _tmdb = TmdbService();
   final FirestoreService _fss = FirestoreService();
+  List _listMovies = [];
+  bool _loading = true;
+
+  void loadMovies() async {
+    List result = (await _tmdb.getTrendingMovies())['results'];
+    setState(() {
+      _listMovies = result;
+      _loading = false;
+    });
+    _listMovies.forEach((element) {
+      print(element.toString());
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    loadMovies();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      key: const Key("Homepage"),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color.fromRGBO(112, 29, 83, 1),
-              Color.fromRGBO(30, 30, 30, 1)
-            ]),
-      ),
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: Header(auth: _auth, includeBackButton: false),
-        body: Column(
-          children: <Widget>[
-            SearchBar(auth: _auth, tmdb: _tmdb, fss: _fss),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 5.0),
-              child: Container(
-                alignment: Alignment.center,
-                padding: const EdgeInsets.all(20.0),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30.0),
-                  color: const Color.fromRGBO(112, 29, 83, 1),
-                ),
-                child: Column(
-                  children: [
-                    const Padding(
-                      padding: EdgeInsets.only(top: 15.0, bottom: 15.0),
-                      child: Text(
-                        'SUGGESTED MOVIES',
-                        style: TextStyle(
-                          fontFamily: 'Josefin Sans',
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                          fontSize: 24,
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 15.0, bottom: 15.0),
-                      child: Container(
-                        alignment: const Alignment(1.1, 1.0),
-                        height: MediaQuery.of(context).size.height * 0.2,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10.0),
-                          image: const DecorationImage(
-                            image: AssetImage('assets/images/mazeRunner.jpeg'),
-                            fit: BoxFit.fill,
-                          ),
-                        ),
-                        child: Container(
-                          padding:
-                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(30.0),
-                            color: const Color.fromRGBO(207, 185, 66, 1),
-                          ),
-                          child: const Text(
-                            'The Maze Runner',
-                            style: TextStyle(
-                              fontFamily: 'Josefin Sans',
-                              fontWeight: FontWeight.bold,
-                              fontSize: 12,
-                              color: Color.fromRGBO(112, 29, 83, 1),
-                            ),
+    if (_loading) {
+      return const CircularProgressIndicator();
+    } else {
+      return Container(
+        key: const Key("Homepage"),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color.fromRGBO(112, 29, 83, 1),
+                Color.fromRGBO(30, 30, 30, 1)
+              ]),
+        ),
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: Header(auth: _auth, includeBackButton: false),
+          body: Column(
+            children: <Widget>[
+              SearchBar(auth: _auth, tmdb: _tmdb, fss: _fss),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 5.0),
+                child: Container(
+                  alignment: Alignment.center,
+                  height: MediaQuery.of(context).size.height * 0.7,
+                  padding: const EdgeInsets.all(20.0),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30.0),
+                    color: const Color.fromRGBO(112, 29, 83, 1),
+                  ),
+                  child: Column(
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.only(top: 15.0, bottom: 15.0),
+                        child: Text(
+                          'TRENDING MOVIES',
+                          style: TextStyle(
+                            fontFamily: 'Josefin Sans',
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                            fontSize: 24,
                           ),
                         ),
                       ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 15.0, bottom: 15.0),
-                      child: Container(
-                        alignment: const Alignment(1.1, 1.0),
-                        height: MediaQuery.of(context).size.height * 0.2,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10.0),
-                          image: const DecorationImage(
-                            image: AssetImage('assets/images/mazeRunner.jpeg'),
-                            fit: BoxFit.fill,
-                          ),
-                        ),
-                        child: Container(
-                          padding:
-                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(30.0),
-                            color: const Color.fromRGBO(207, 185, 66, 1),
-                          ),
-                          child: const Text(
-                            'The Maze Runner',
-                            style: TextStyle(
-                              fontFamily: 'Josefin Sans',
-                              fontWeight: FontWeight.bold,
-                              fontSize: 12,
-                              color: Color.fromRGBO(112, 29, 83, 1),
-                            ),
+                      Expanded(
+                        child: CupertinoScrollbar(
+                          child: ListView.builder(
+                            itemCount: 10,
+                            itemBuilder: (BuildContext context, index) {
+                              return InkWell(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => Movie(
+                                            id: _listMovies[index]['id'],
+                                            tmdb: _tmdb,
+                                            auth: _auth,
+                                            fss: _fss)),
+                                  );
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      top: 15.0, bottom: 15.0),
+                                  child: Container(
+                                    alignment: const Alignment(1.0, 1.1),
+                                    height:
+                                        MediaQuery.of(context).size.height * 0.2,
+                                    decoration: BoxDecoration(
+                                      borderRadius: const BorderRadius.only(topLeft: Radius.circular(10.0), topRight: Radius.circular(10.0), bottomLeft: Radius.circular(10.0), bottomRight: Radius.circular(5.0)),
+                                      image: DecorationImage(
+                                        image: _listMovies[index]['backdrop_path'] ==
+                                                null
+                                            ? const AssetImage(
+                                                    'assets/images/noPreview.jpg')
+                                                as ImageProvider<Object>
+                                            : NetworkImage(
+                                                'https://image.tmdb.org/t/p/w500${_listMovies[index]['backdrop_path']}'),
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                    child: Container(
+                                      padding: const EdgeInsets.fromLTRB(
+                                          10.0, 5.0, 10.0, 5.0),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(30.0),
+                                        color:
+                                            const Color.fromRGBO(207, 185, 66, 1),
+                                      ),
+                                      child: Text(
+                                        '${_listMovies[index]['title']}',
+                                        style: const TextStyle(
+                                          fontFamily: 'Josefin Sans',
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 12,
+                                          color: Color.fromRGBO(112, 29, 83, 1),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const Expanded(
-              child: Align(
-                alignment: Alignment.center,
-                child: Text(
-                  '©2LEIC13T2',
-                  style: TextStyle(
-                    color: Color.fromRGBO(207, 185, 66, 1),
-                    fontFamily: 'Josefin Sans',
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
+                    ],
                   ),
                 ),
               ),
-            ),
-          ],
+              const Expanded(
+                child: Align(
+                  alignment: Alignment.center,
+                  child: Text(
+                    '©2LEIC13T2',
+                    style: TextStyle(
+                      color: Color.fromRGBO(207, 185, 66, 1),
+                      fontFamily: 'Josefin Sans',
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    }
   }
 }
 
@@ -172,6 +203,6 @@ class MyApp extends StatelessWidget {
 // is not restarted.
           primarySwatch: Colors.deepPurple,
         ),
-        home: Homepage());
+        home: const Homepage());
   }
 }
