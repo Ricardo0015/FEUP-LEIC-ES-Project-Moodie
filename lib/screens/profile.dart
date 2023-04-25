@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:moodie/models/comment.dart';
+import 'package:moodie/screens/movie.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 
@@ -245,53 +246,65 @@ class _ProfileState extends State<Profile> {
                               child: ListView.builder(
                                 itemCount: _listMovieComments.length,
                                 itemBuilder: (BuildContext context, index) {
-                                  return Padding(
-                                    padding: const EdgeInsets.only(
-                                        top: 15.0, bottom: 15.0),
-                                    child: Container(
-                                      clipBehavior: Clip.hardEdge,
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              0.2,
-                                      decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(10.0),
-                                        image: DecorationImage(
-                                          image: _listMovieComments[index]
-                                                      ['backdrop_path'] ==
-                                                  null
-                                              ? const AssetImage(
-                                                      'assets/images/noPreview.jpg')
-                                                  as ImageProvider<Object>
-                                              : NetworkImage(
-                                                  _tmdb.buildBackdropUrl(
-                                                      _listMovieComments[index]
-                                                          ['backdrop_path'])),
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
-                                      child: Align(
-                                        alignment: Alignment.bottomCenter,
-                                        child: Container(
-                                          padding: const EdgeInsets.fromLTRB(
-                                              10.0, 5.0, 10.0, 5.0),
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(10.0),
-                                            color: const Color.fromRGBO(
-                                                207, 185, 66, 1),
+                                  return InkWell(
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) => Movie(
+                                                id: _listMovieComments[index]['id'],
+                                                tmdb: _tmdb,
+                                                fss: _fss)),
+                                      );
+                                    },
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 15.0, bottom: 15.0),
+                                      child: Container(
+                                        clipBehavior: Clip.hardEdge,
+                                        height:
+                                            MediaQuery.of(context).size.height *
+                                                0.2,
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(10.0),
+                                          image: DecorationImage(
+                                            image: _listMovieComments[index]
+                                                        ['backdrop_path'] ==
+                                                    null
+                                                ? const AssetImage(
+                                                        'assets/images/noPreview.jpg')
+                                                    as ImageProvider<Object>
+                                                : NetworkImage(
+                                                    _tmdb.buildBackdropUrl(
+                                                        _listMovieComments[index]
+                                                            ['backdrop_path'])),
+                                            fit: BoxFit.cover,
                                           ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 15.0, right: 15.0),
-                                            child: Text(
-                                              _listMovieComments[index]
-                                                  ['title'],
-                                              style: const TextStyle(
-                                                fontFamily: 'Josefin Sans',
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 24,
-                                                color: Colors.white,
+                                        ),
+                                        child: Align(
+                                          alignment: Alignment.bottomCenter,
+                                          child: Container(
+                                            padding: const EdgeInsets.fromLTRB(
+                                                10.0, 5.0, 10.0, 5.0),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(10.0),
+                                              color: const Color.fromRGBO(
+                                                  207, 185, 66, 1),
+                                            ),
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(
+                                                  left: 15.0, right: 15.0),
+                                              child: Text(
+                                                _listMovieComments[index]
+                                                    ['title'],
+                                                style: const TextStyle(
+                                                  fontFamily: 'Josefin Sans',
+                                                  fontWeight: FontWeight.bold,
+                                                  fontSize: 24,
+                                                  color: Colors.white,
+                                                ),
                                               ),
                                             ),
                                           ),
