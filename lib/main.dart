@@ -20,7 +20,6 @@ Future<void> main() async {
 class Homepage extends StatelessWidget {
   Homepage({super.key});
 
-  final AuthService _auth = AuthService();
   final TmdbService _tmdb = TmdbService();
   final FirestoreService _fss = FirestoreService();
 
@@ -42,7 +41,7 @@ class Homepage extends StatelessWidget {
         appBar: const Header(includeBackButton: false),
         body: Column(
           children: <Widget>[
-            SearchBar(auth: _auth, tmdb: _tmdb, fss: _fss),
+            SearchBar(tmdb: _tmdb, fss: _fss),
             Padding(
               padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 5.0),
               child: Container(

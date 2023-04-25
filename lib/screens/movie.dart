@@ -8,7 +8,6 @@ import 'package:moodie/services/firestore_service.dart';
 
 class Movie extends StatefulWidget {
   final int id;
-  final AuthService auth;
   final TmdbService tmdb;
   final FirestoreService fss;
 
@@ -16,7 +15,6 @@ class Movie extends StatefulWidget {
     super.key,
     required this.id,
     required this.tmdb,
-    required this.auth,
     required this.fss,
   });
 
@@ -31,18 +29,12 @@ class _MovieState extends State<Movie> {
   bool _loading = true;
   late int _id;
   late TmdbService _tmdb;
-  late AuthService _auth;
+  final AuthService _auth = AuthService();
   late FirestoreService _fss;
 
   void loadComments() async {
     Map result = (await _tmdb.getMovieDetails(_id));
     List result2 = (await _fss.getMovieComments(_id));
-    /*
-    print("Id do filme:");
-    print(_id);
-    print("Número de comentários:");
-    print (_fss.getMovieComments(_id).length);
-    */
 
     setState(() {
       _info = result;
@@ -50,7 +42,7 @@ class _MovieState extends State<Movie> {
       _loading = false;
       _numComments = 5 < _listComments.length ? 5 : _listComments.length;
     });
-    //_fss.getAllComments();
+
     _listComments.forEach((element) {
       print(element.toString());
     });
@@ -59,7 +51,6 @@ class _MovieState extends State<Movie> {
   @override
   void initState() {
     super.initState();
-    _auth = widget.auth;
     _tmdb = widget.tmdb;
     _fss = widget.fss;
     _id = widget.id;
@@ -357,7 +348,6 @@ class _MovieState extends State<Movie> {
                                               builder: (context) =>
                                                   WriteComment(
                                                     ffs: _fss,
-                                                    auth: _auth,
                                                     movieId: _id,
                                                     reloadComments:
                                                         loadComments,

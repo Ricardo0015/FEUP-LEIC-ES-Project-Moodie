@@ -5,12 +5,11 @@ import 'package:moodie/services/firestore_service.dart';
 
 class WriteComment extends StatefulWidget {
   final FirestoreService ffs;
-  final AuthService auth;
   final int movieId;
   final Function reloadComments;
 
   const WriteComment(
-      {Key? key, required this.auth, required this.movieId, required this.ffs, required this.reloadComments})
+      {Key? key, required this.movieId, required this.ffs, required this.reloadComments})
       : super(key: key);
 
   @override
@@ -18,7 +17,7 @@ class WriteComment extends StatefulWidget {
 }
 
 class _WriteCommentState extends State<WriteComment> {
-  late AuthService _auth;
+  final AuthService _auth = AuthService();
   late int _movieId;
   late FirestoreService _ffs;
   String _comment = '';
@@ -27,7 +26,6 @@ class _WriteCommentState extends State<WriteComment> {
 
   @override
   void initState() {
-    _auth = widget.auth;
     _movieId = widget.movieId;
     _ffs = widget.ffs;
     _reloadComments = widget.reloadComments;

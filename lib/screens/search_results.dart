@@ -5,17 +5,14 @@ import 'package:moodie/common/search_bar.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/screens/movie.dart';
-import '../services/authentication/auth_service.dart';
 
 class SearchResults extends StatefulWidget {
   final String queryInput;
-  final AuthService auth;
   final TmdbService tmdb;
   final FirestoreService fss;
 
   const SearchResults(
       {Key? key,
-      required this.auth,
       required this.tmdb,
       required this.fss,
       required this.queryInput})
@@ -29,7 +26,6 @@ class _SearchResultsState extends State<SearchResults> {
   List _listMovies = [];
   int _numMovies = 20;
   bool _loading = true;
-  late AuthService _auth;
   late TmdbService _tmdb;
   late FirestoreService _fss;
   late String _query;
@@ -63,7 +59,6 @@ class _SearchResultsState extends State<SearchResults> {
   @override
   void initState() {
     super.initState();
-    _auth = widget.auth;
     _tmdb = widget.tmdb;
     _fss = widget.fss;
     _query = widget.queryInput;
@@ -91,7 +86,6 @@ class _SearchResultsState extends State<SearchResults> {
           body: Column(
             children: [
               SearchBar(
-                  auth: _auth,
                   tmdb: _tmdb,
                   fss: _fss,
                   initialValue: widget.queryInput,
@@ -121,7 +115,6 @@ class _SearchResultsState extends State<SearchResults> {
                                       builder: (context) => Movie(
                                           id: _listMovies[index]['id'],
                                           tmdb: _tmdb,
-                                          auth: _auth,
                                           fss: _fss)),
                                 );
                               },
