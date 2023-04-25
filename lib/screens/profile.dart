@@ -25,7 +25,6 @@ class _ProfileState extends State<Profile> {
         (await _fss.getUserComments(_auth.getCurrentUid()!));
     List movies = [];
 
-
     //Remove duplicate movies
     final ids = <dynamic>{};
     comments.retainWhere((c) => ids.add(c.getMovieID()));
@@ -35,13 +34,11 @@ class _ProfileState extends State<Profile> {
       print(movie);
       movies.add(movie);
     }
-    ;
 
     setState(() {
       _listMovieComments = movies;
       _loading = false;
     });
-    print("Done loading!\n");
     for (var element in _listMovieComments) {
       print(element.toString());
     }
@@ -90,6 +87,7 @@ class _ProfileState extends State<Profile> {
                   color: Colors.white,
                 ),
                 textAlign: TextAlign.center,
+                softWrap: true,
               ),
               actions: [
                 Builder(
@@ -113,6 +111,9 @@ class _ProfileState extends State<Profile> {
                     child: DrawerHeader(
                       decoration: BoxDecoration(
                         color: Color(0xff6F1C54),
+                        borderRadius: BorderRadius.only(
+                            bottomRight: Radius.circular(10.0),
+                            bottomLeft: Radius.circular(10.0)),
                       ),
                       child: Padding(
                         padding: EdgeInsets.all(10),
@@ -131,6 +132,7 @@ class _ProfileState extends State<Profile> {
                   ListTile(
                     leading: const Icon(
                       Icons.person,
+                      color: Color.fromRGBO(112, 29, 83, 1),
                     ),
                     title: const Text(
                       'Change username',
@@ -146,6 +148,7 @@ class _ProfileState extends State<Profile> {
                   ListTile(
                     leading: const Icon(
                       Icons.email,
+                      color: Color.fromRGBO(112, 29, 83, 1),
                     ),
                     title: const Text(
                       'Change email',
@@ -161,6 +164,7 @@ class _ProfileState extends State<Profile> {
                   ListTile(
                     leading: const Icon(
                       Icons.key,
+                      color: Color.fromRGBO(112, 29, 83, 1),
                     ),
                     title: const Text(
                       'Change password',
@@ -173,10 +177,11 @@ class _ProfileState extends State<Profile> {
                       Navigator.pop(context);
                     },
                   ),
-                  const Divider(color: Colors.black),
+                   const Divider(color: Color.fromRGBO(112, 29, 83, 1), thickness: 1,),
                   ListTile(
                     leading: const Icon(
                       Icons.logout,
+                      color: Color.fromRGBO(112, 29, 83, 1),
                     ),
                     title: const Text(
                       'Log out',
@@ -244,7 +249,7 @@ class _ProfileState extends State<Profile> {
                                     padding: const EdgeInsets.only(
                                         top: 15.0, bottom: 15.0),
                                     child: Container(
-                                      alignment: const Alignment(0, 1.15),
+                                      clipBehavior: Clip.hardEdge,
                                       height:
                                           MediaQuery.of(context).size.height *
                                               0.2,
@@ -265,25 +270,29 @@ class _ProfileState extends State<Profile> {
                                           fit: BoxFit.cover,
                                         ),
                                       ),
-                                      child: Container(
-                                        padding: const EdgeInsets.fromLTRB(
-                                            10.0, 5.0, 10.0, 5.0),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10.0),
-                                          color: const Color.fromRGBO(
-                                              207, 185, 66, 1),
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                              left: 15.0, right: 15.0),
-                                          child: Text(
-                                            _listMovieComments[index]['title'],
-                                            style: const TextStyle(
-                                              fontFamily: 'Josefin Sans',
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 24,
-                                              color: Colors.white,
+                                      child: Align(
+                                        alignment: Alignment.bottomCenter,
+                                        child: Container(
+                                          padding: const EdgeInsets.fromLTRB(
+                                              10.0, 5.0, 10.0, 5.0),
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(10.0),
+                                            color: const Color.fromRGBO(
+                                                207, 185, 66, 1),
+                                          ),
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(
+                                                left: 15.0, right: 15.0),
+                                            child: Text(
+                                              _listMovieComments[index]
+                                                  ['title'],
+                                              style: const TextStyle(
+                                                fontFamily: 'Josefin Sans',
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 24,
+                                                color: Colors.white,
+                                              ),
                                             ),
                                           ),
                                         ),
