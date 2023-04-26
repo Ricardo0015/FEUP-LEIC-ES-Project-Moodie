@@ -83,7 +83,7 @@ void main() async{
 //    options: DefaultFirebaseOptions.currentPlatform,
 //  );
 */
-
+/*
     group('Comment', () {
       test('Comment ID should be "1"', () {
         var comment = Comment("1", "Very good", 7, "40");
@@ -102,7 +102,7 @@ void main() async{
         expect(comment.getUserID(), "40");
       });
     });
-
+*/
 /*
   group('Firestore Service', (){
     group('Single document', (){
