@@ -1,7 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:tmdb_api/tmdb_api.dart';
 
-import '../../services/auth_service.dart';
+import '../../services/authentication/auth_service.dart';
 
 class Register extends StatefulWidget {
   final Function toggleView;
@@ -20,9 +21,6 @@ class _RegisterState extends State<Register> {
   String password = '';
   String confirmPassword = '';
   String error = '';
-
-  //TextEditingController userNameController = TextEditingController();
-  //TextEditingController passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {

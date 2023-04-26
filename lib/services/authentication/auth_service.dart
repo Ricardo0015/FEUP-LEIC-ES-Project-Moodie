@@ -2,21 +2,30 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  late final Stream<User?> _authStateChanges = _auth.authStateChanges();
-  User? _user;
 
-  bool isLoggedIn() {
-    if (_user != null) return true;
-    _authStateChanges.listen((User? user) {
-      _user = user;
-    });
-    print("Logged in?");
-    print(_user);
-    return _user != null;
+  //Auth Change user stream
+  Stream<User?> get user {
+    return _auth.authStateChanges();
   }
 
-  String? getCurrentUid(){
-    return _user?.uid;
+  bool isLoggedIn() {
+    return _auth.currentUser != null;
+  }
+
+  User? getCurrentUser() {
+    return _auth.currentUser;
+  }
+
+  String? getCurrentUid() {
+    return _auth.currentUser?.uid;
+  }
+
+  String? getCurrentDisplayName() {
+    String? result;
+    user.listen((User? user) {
+      result = user?.displayName;
+    });
+    return result;
   }
 
   //Email/Password Sign-In
@@ -26,7 +35,6 @@ class AuthService {
           email: email, password: password);
       print("Logging in");
       print(credential.user);
-      _user = credential.user;
       return credential.user;
     } on FirebaseAuthException catch (e) {
       print("Firebase exception");
@@ -73,7 +81,6 @@ class AuthService {
   Future logOut() async {
     try {
       print('Logging out');
-      _user = null;
       return await _auth.signOut();
     } catch (e) {
       print(e.toString());

@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:moodie/services/auth_service.dart';
+import 'package:moodie/services/authentication/auth_service.dart';
+import 'package:tmdb_api/tmdb_api.dart';
 
 /*
 class Login extends StatefulWidget {
@@ -70,9 +71,6 @@ class _LoginState extends State<Login> {
   String email = '';
   String password = '';
   String error = '';
-
-  //TextEditingController userNameController = TextEditingController();
-  //TextEditingController passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
