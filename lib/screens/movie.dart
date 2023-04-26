@@ -3,6 +3,7 @@ import 'package:moodie/models/comment.dart';
 import 'package:moodie/models/mood_rating.dart';
 import 'package:moodie/screens/authentication/wrapper.dart';
 import 'package:moodie/screens/profile.dart';
+import 'package:moodie/screens/view_comment.dart';
 import 'package:moodie/screens/write_comment.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
@@ -448,59 +449,76 @@ class _MovieState extends State<Movie> {
                                                     ),
                                                   ),
                                                 ),
-                                                Container(
-                                                  padding:
-                                                      const EdgeInsets.fromLTRB(
-                                                          10.0, 5.0, 10.0, 5.0),
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            20.0),
-                                                    color:
-                                                        const Color(0xff6F1C54),
-                                                  ),
-                                                  child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              15),
-                                                      child: Container(
-                                                        width: MediaQuery.of(
-                                                                    context)
-                                                                .size
-                                                                .width *
-                                                            0.6,
-                                                        constraints:
-                                                            BoxConstraints(
-                                                          maxHeight:
-                                                              MediaQuery.of(
-                                                                          context)
-                                                                      .size
-                                                                      .height *
-                                                                  0.1,
-                                                        ),
-                                                        child: Expanded(
-                                                          child:
-                                                              SingleChildScrollView(
-                                                            scrollDirection:
-                                                                Axis.vertical,
-                                                            child: Text(
-                                                              '${_listComments[index].getComment()}',
-                                                              softWrap: true,
-                                                              style:
-                                                                  const TextStyle(
-                                                                fontFamily:
-                                                                    'Josefin Sans',
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .bold,
-                                                                fontSize: 20,
-                                                                color: Colors
-                                                                    .white,
+                                                InkWell(
+                                                  onTap: () {
+                                                    Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              ViewComment(
+                                                                  comment:
+                                                                      _listComments[
+                                                                          index],
+                                                                  ffs: _fss,
+                                                                  movieId:
+                                                                      widget.id,
+                                                                  reloadComments:
+                                                                      loadComments)),
+                                                    );
+                                                  },
+                                                  child: Container(
+                                                    padding: const EdgeInsets
+                                                            .fromLTRB(
+                                                        10.0, 5.0, 10.0, 5.0),
+                                                    decoration: BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              20.0),
+                                                      color: const Color(
+                                                          0xff6F1C54),
+                                                    ),
+                                                    child: Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(15),
+                                                        child: Container(
+                                                          width: MediaQuery.of(
+                                                                      context)
+                                                                  .size
+                                                                  .width *
+                                                              0.6,
+                                                          constraints:
+                                                              BoxConstraints(
+                                                            maxHeight: MediaQuery.of(
+                                                                        context)
+                                                                    .size
+                                                                    .height *
+                                                                0.1,
+                                                          ),
+                                                          child: Expanded(
+                                                            child:
+                                                                SingleChildScrollView(
+                                                              scrollDirection:
+                                                                  Axis.vertical,
+                                                              child: Text(
+                                                                '${_listComments[index].getComment()}',
+                                                                softWrap: true,
+                                                                style:
+                                                                    const TextStyle(
+                                                                  fontFamily:
+                                                                      'Josefin Sans',
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .bold,
+                                                                  fontSize: 20,
+                                                                  color: Colors
+                                                                      .white,
+                                                                ),
                                                               ),
                                                             ),
                                                           ),
-                                                        ),
-                                                      )),
+                                                        )),
+                                                  ),
                                                 ),
                                               ]),
                                         ),
