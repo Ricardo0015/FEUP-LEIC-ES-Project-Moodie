@@ -214,8 +214,8 @@ class _WriteCommentState extends State<WriteComment> {
                             thumbColor: Color(0xffC34141),
                             activeTrackColor: Color(0xffE51F1F),
                             thumbShape:
-                            RoundSliderThumbShape(enabledThumbRadius: 21),
-                            trackHeight: 40,
+                            RoundSliderThumbShape(enabledThumbRadius: 20),
+                            trackHeight: 35,
                             trackShape: RoundedRectSliderTrackShape(),
                           ),
                           child: Stack(
