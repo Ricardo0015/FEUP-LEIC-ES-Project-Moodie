@@ -103,6 +103,33 @@ class FirestoreService {
     return commentList;
   }
 
+  Future<List<Comment>> getUserComments(String uID) async {
+    List<Comment> commentList = [];
+    await _dbComments.where("userID", isEqualTo: uID).get().then(
+          (querySnapshot) {
+        for (var docSnapshot in querySnapshot.docs) {
+          List<MoodRating> moodRatings = [];
+          Map<String, dynamic> values = docSnapshot.data() as Map<String, dynamic>;
+          String comment = values['comment'];
+          values.remove('comment');
+          int movieId = values['movieID'];
+          values.remove('movieID');
+          String userId = values['userID'];
+          values.remove('userID');
+
+          for(var moodRating in values.entries){
+            Mood mood = Mood(moodRating.key, 0, 0 ,0);
+            MoodRating currentMoodRating = MoodRating(mood, docSnapshot.id, moodRating.value);
+            moodRatings.add(currentMoodRating);
+          }
+
+          commentList.add(Comment(docSnapshot.id, comment, moodRatings, movieId, userId));
+        }
+      },
+      onError: (e) => print("Error completing: $e"),
+    );
+    return commentList;
+  }
 
 /*  Future<List<Comment>> getAllComments() async {
     List<Comment> commentList = [];
