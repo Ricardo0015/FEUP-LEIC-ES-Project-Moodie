@@ -245,9 +245,9 @@ class _CommentState extends State<Comment> {
                       Expanded(
                         child: SliderTheme(
                           data: const SliderThemeData(
-                            inactiveTrackColor: Color(0xff8D2929),
-                            thumbColor: Color(0xffC34141),
-                            activeTrackColor: Color(0xffE51F1F),
+                            disabledInactiveTrackColor: Color(0xff8D2929),
+                            disabledThumbColor: Color(0xffC34141),
+                            disabledActiveTrackColor: Color(0xffE51F1F),
                             thumbShape:
                             RoundSliderThumbShape(enabledThumbRadius: 21),
                             trackHeight: 40,
@@ -281,9 +281,9 @@ class _CommentState extends State<Comment> {
                       Expanded(
                         child: SliderTheme(
                           data: const SliderThemeData(
-                            inactiveTrackColor: Color(0xffAF9300),
-                            thumbColor: Color(0xffCFB942),
-                            activeTrackColor: Color(0xffEFE614),
+                            disabledInactiveTrackColor: Color(0xffAF9300),
+                            disabledThumbColor: Color(0xffCFB942),
+                            disabledActiveTrackColor: Color(0xffEFE614),
                             thumbShape:
                             RoundSliderThumbShape(enabledThumbRadius: 21),
                             trackHeight: 40,
@@ -317,9 +317,9 @@ class _CommentState extends State<Comment> {
                       Expanded(
                         child: SliderTheme(
                           data: const SliderThemeData(
-                            inactiveTrackColor: Color(0xff0D0B83),
-                            thumbColor: Color(0xff3578A8),
-                            activeTrackColor: Color(0xff1914E9),
+                            disabledInactiveTrackColor: Color(0xff0D0B83),
+                            disabledThumbColor: Color(0xff3578A8),
+                            disabledActiveTrackColor: Color(0xff1914E9),
                             thumbShape:
                             RoundSliderThumbShape(enabledThumbRadius: 21),
                             trackHeight: 40,
@@ -353,9 +353,9 @@ class _CommentState extends State<Comment> {
                       Expanded(
                         child: SliderTheme(
                           data: const SliderThemeData(
-                            inactiveTrackColor: Color(0xff96157A),
-                            thumbColor: Color(0xffB02091),
-                            activeTrackColor: Color(0xffEE13BE),
+                            disabledInactiveTrackColor: Color(0xff96157A),
+                            disabledThumbColor: Color(0xffB02091),
+                            disabledActiveTrackColor: Color(0xffEE13BE),
                             thumbShape:
                             RoundSliderThumbShape(enabledThumbRadius: 21),
                             trackHeight: 40,
@@ -389,9 +389,9 @@ class _CommentState extends State<Comment> {
                       Expanded(
                         child: SliderTheme(
                           data: const SliderThemeData(
-                            inactiveTrackColor: Color(0xff632C50),
-                            thumbColor: Color(0xff8A548D),
-                            activeTrackColor: Color(0xff946B97),
+                            disabledInactiveTrackColor: Color(0xff632C50),
+                            disabledThumbColor: Color(0xff8A548D),
+                            disabledActiveTrackColor: Color(0xff946B97),
                             thumbShape:
                             RoundSliderThumbShape(enabledThumbRadius: 21),
                             trackHeight: 40,
