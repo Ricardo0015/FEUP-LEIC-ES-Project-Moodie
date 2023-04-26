@@ -192,7 +192,7 @@ class _WriteCommentState extends State<WriteComment> {
                             _errorMessage = 'Enter a valid comment';
                           });
                         } else {
-                          //_ffs.addComment(_comment, _movieId, _auth.getCurrentUid()!);
+                          _ffs.addComment(_comment, _movieId, _auth.getCurrentUid()!, []);
                           print(_ffs.getMovieComments(_movieId).toString());
                           _reloadComments();
                           Navigator.pop(context);
