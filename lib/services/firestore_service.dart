@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:moodie/models/comment.dart';
+import 'package:moodie/models/mood_rating.dart';
+import 'package:moodie/models/mood.dart';
 
 class FirestoreService {
   final CollectionReference _dbMovies =
@@ -7,31 +9,70 @@ class FirestoreService {
   final CollectionReference _dbComments =
       FirebaseFirestore.instance.collection('comments');
 
-  CollectionReference getDbMovies(){return _dbMovies;}
-  CollectionReference getDbComments(){return _dbComments;}
+  CollectionReference getDbMovies() {
+    return _dbMovies;
+  }
 
-  void addMovie(int movieId) {
+  CollectionReference getDbComments() {
+    return _dbComments;
+  }
+
+  void addMovie(int movieId, List<String> moods) {
     Map movieStub = <String, dynamic>{
       "id": movieId,
     };
-
+    for (var m in moods) {
+      movieStub[m] = 0;
+    }
     _dbMovies.add(movieStub);
-
-    final movieDocRef = _dbMovies.doc("$movieId");
-    print("$movieDocRef");
   }
 
   void removeMovie(int movieId) async {
-    await _dbMovies.where('movieID', isEqualTo: movieId).get().then((querySnapshot) {
+    await _dbMovies
+        .where('movieID', isEqualTo: movieId)
+        .get()
+        .then((querySnapshot) {
       for (var docSnapshot in querySnapshot.docs) {
         _dbMovies.doc(docSnapshot.id).delete();
       }
     });
   }
 
-  void addComment(String comment, int movieID, String userID) {
+  void addComment(String comment, int movieID, String userID,
+      List<MoodRating> moodRatings) async {
     final data = {"comment": comment, "movieID": movieID, "userID": userID};
+    for (var m in moodRatings) {
+      data[m.getMood().getMoodName()] = m.getRating();
+    }
     _dbComments.add(data);
+
+    final docRef = _dbMovies.doc(movieID.toString());
+    await docRef.get().then(
+      (DocumentSnapshot doc) {
+        for (var m in moodRatings) {
+          _dbMovies.doc(movieID.toString()).set({
+            m.getMood().getMoodName(): doc.get(m.getMood().getMoodName()) + m.getRating(),
+          });
+        }
+      },
+      onError: (e) => print("Error completing: $e"),
+    );
+  }
+
+  void deleteComment(Comment comment) {
+    _dbComments.doc(comment.getID()).delete();
+
+    final docRef = _dbMovies.doc(comment.getMovieID().toString());
+    docRef.get().then(
+      (DocumentSnapshot doc) {
+        for (var m in comment.getMoods()) {
+          _dbMovies.doc(comment.getMovieID().toString()).set({
+            m.getMood().getMoodName(): doc.get(m.getMood().getMoodName()) - m.getRating(),
+          });
+        }
+      },
+      onError: (e) => print("Error completing: $e"),
+    );
   }
 
   Future<List<Comment>> getMovieComments(int movieId) async {
@@ -39,11 +80,22 @@ class FirestoreService {
     await _dbComments.where("movieID", isEqualTo: movieId).get().then(
       (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs) {
-          String comment = docSnapshot.get('comment');
-          int movieID = docSnapshot.get('movieID');
-          String userID = docSnapshot.get('userID');
-          String id = docSnapshot.id;
-          commentList.add(Comment(id, comment, movieID, userID));
+          List<MoodRating> moodRatings = [];
+          Map<String, dynamic> values = docSnapshot.data() as Map<String, dynamic>;
+          String comment = values['comment'];
+          values.remove('comment');
+          int movieId = values['movieID'];
+          values.remove('movieID');
+          String userId = values['userID'];
+          values.remove('userID');
+
+          for(var moodRating in values.entries){
+            Mood mood = Mood(moodRating.key, 0, 0 ,0);
+            MoodRating currentMoodRating = MoodRating(mood, moodRating.value);
+            moodRatings.add(currentMoodRating);
+          }
+
+          commentList.add(Comment(docSnapshot.id, comment, moodRatings, movieId, userId));
         }
       },
       onError: (e) => print("Error completing: $e"),
@@ -51,7 +103,7 @@ class FirestoreService {
     return commentList;
   }
 
-  Future<List<Comment>> getAllComments() async {
+/*  Future<List<Comment>> getAllComments() async {
     List<Comment> commentList = [];
     await _dbComments.get().then(
       (querySnapshot) {
@@ -74,4 +126,5 @@ class FirestoreService {
     );
     return commentList;
   }
+  */
 }

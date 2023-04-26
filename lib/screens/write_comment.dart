@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:moodie/models/mood.dart';
+import 'package:moodie/models/mood_rating.dart';
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/services/firestore_service.dart';
@@ -11,10 +13,10 @@ class WriteComment extends StatefulWidget {
 
   const WriteComment(
       {Key? key,
-        required this.auth,
-        required this.movieId,
-        required this.ffs,
-        required this.reloadComments})
+      required this.auth,
+      required this.movieId,
+      required this.ffs,
+      required this.reloadComments})
       : super(key: key);
 
   @override
@@ -28,8 +30,44 @@ class _WriteCommentState extends State<WriteComment> {
   String _comment = '';
   String _errorMessage = '';
   late Function _reloadComments;
-  List<double> _moodRatings = [0, 0, 0, 0, 0];
-  List<String> _moods = ["Gorey", "Funny", "Steamy", "Sad", "Heartwarming"];
+
+  late List<Mood> _moods;
+  late List<MoodRating> _moodRatings;
+
+  void createMoods() {
+    List<Mood> newMoods = [];
+    List<MoodRating> newRatings = [];
+
+    Mood currentMood = Mood("Funny", 0xffAF9300, 0xffCFB942, 0xffEFE614);
+    MoodRating currentRating = MoodRating(currentMood, 0);
+    newMoods.add(currentMood);
+    newRatings.add(currentRating);
+
+    currentMood = Mood("Gorey", 0xff8D2929, 0xffC34141, 0xffE51F1F);
+    currentRating = MoodRating(currentMood, 0);
+    newMoods.add(currentMood);
+    newRatings.add(currentRating);
+
+    currentMood = Mood("Sad", 0xff0D0B83, 0xff3578A8, 0xff1914E9);
+    currentRating = MoodRating(currentMood, 0);
+    newMoods.add(currentMood);
+    newRatings.add(currentRating);
+
+    currentMood = Mood("Steamy", 0xff96157A, 0xffB02091, 0xffEE13BE);
+    currentRating = MoodRating(currentMood, 0);
+    newMoods.add(currentMood);
+    newRatings.add(currentRating);
+
+    currentMood = Mood("Heartwarming", 0xff632C50, 0xff8A548D, 0xff946B97);
+    currentRating = MoodRating(currentMood, 0);
+    newMoods.add(currentMood);
+    newRatings.add(currentRating);
+
+    setState(() {
+      _moods = newMoods;
+      _moodRatings = newRatings;
+    });
+  }
 
   @override
   void initState() {
@@ -37,6 +75,7 @@ class _WriteCommentState extends State<WriteComment> {
     _movieId = widget.movieId;
     _ffs = widget.ffs;
     _reloadComments = widget.reloadComments;
+    createMoods();
     super.initState();
   }
 
@@ -89,7 +128,7 @@ class _WriteCommentState extends State<WriteComment> {
                                 borderRadius: BorderRadius.circular(10.0),
                               ),
                               backgroundColor:
-                              const Color.fromRGBO(146, 56, 114, 1),
+                                  const Color.fromRGBO(146, 56, 114, 1),
                             ),
                             child: const Icon(Icons.arrow_back_ios_new),
                             onPressed: () {
@@ -141,12 +180,12 @@ class _WriteCommentState extends State<WriteComment> {
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                                 borderSide:
-                                const BorderSide(color: Colors.transparent),
+                                    const BorderSide(color: Colors.transparent),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                                 borderSide:
-                                const BorderSide(color: Colors.transparent),
+                                    const BorderSide(color: Colors.transparent),
                               ),
                             ),
                           ),
@@ -177,7 +216,7 @@ class _WriteCommentState extends State<WriteComment> {
                             borderRadius: BorderRadius.circular(10.0),
                           ),
                           backgroundColor:
-                          const Color.fromRGBO(146, 56, 114, 1),
+                              const Color.fromRGBO(146, 56, 114, 1),
                         ),
                         child: const Icon(Icons.check_rounded),
                         onPressed: () {
@@ -187,7 +226,7 @@ class _WriteCommentState extends State<WriteComment> {
                             });
                           } else {
                             _ffs.addComment(
-                                _comment, _movieId, _auth.getCurrentUid()!);
+                                _comment, _movieId, _auth.getCurrentUid()!, _moodRatings);
                             print(_ffs.getMovieComments(_movieId).toString());
                             _reloadComments();
                             Navigator.pop(context);
@@ -209,26 +248,29 @@ class _WriteCommentState extends State<WriteComment> {
                       itemCount: 5,
                       itemBuilder: (BuildContext context, index) {
                         return SliderTheme(
-                          data: const SliderThemeData(
-                            inactiveTrackColor: Color(0xff8D2929),
-                            thumbColor: Color(0xffC34141),
-                            activeTrackColor: Color(0xffE51F1F),
+                          data: SliderThemeData(
+                            inactiveTrackColor:
+                                Color(_moods[index].getDarkColor()),
+                            thumbColor: Color(_moods[index].getMediumColor()),
+                            activeTrackColor:
+                                Color(_moods[index].getLightColor()),
                             thumbShape:
-                            RoundSliderThumbShape(enabledThumbRadius: 20),
-                            trackHeight: 35,
-                            trackShape: RoundedRectSliderTrackShape(),
+                                const RoundSliderThumbShape(enabledThumbRadius: 21),
+                            trackHeight: 40,
+                            trackShape: const RoundedRectSliderTrackShape(),
                           ),
                           child: Stack(
                             alignment: Alignment.center,
                             children: [
                               Slider(
-                                  value: _moodRatings[index],
+                                  value: _moodRatings[index].getRating(),
                                   min: 0,
                                   max: 100,
-                                  onChanged: (newRating) =>
-                                      setState(() => _moodRatings[index] = newRating)),
+                                  onChanged: (newRating) => setState(() =>
+                                      _moodRatings[index]
+                                          .setRating(newRating))),
                               Text(
-                                _moods[index],
+                                _moods[index].getMoodName(),
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontFamily: 'Josefin Sans',

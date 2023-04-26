@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:moodie/models/comment.dart';
+import 'package:moodie/models/mood_rating.dart';
 import 'package:moodie/screens/authentication/wrapper.dart';
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/screens/write_comment.dart';
@@ -25,7 +27,7 @@ class Movie extends StatefulWidget {
 }
 
 class _MovieState extends State<Movie> {
-  List _listComments = [];
+  List<Comment> _listComments = [];
   int _numComments = 5;
   Map _info = {};
   bool _loading = true;
@@ -36,7 +38,7 @@ class _MovieState extends State<Movie> {
 
   void loadComments() async {
     Map result = (await _tmdb.getMovieDetails(_id));
-    List result2 = (await _fss.getMovieComments(_id));
+    List<Comment> result2 = (await _fss.getMovieComments(_id));
     /*
     print("Id do filme:");
     print(_id);
@@ -51,9 +53,13 @@ class _MovieState extends State<Movie> {
       _numComments = 5 < _listComments.length ? 5 : _listComments.length;
     });
     //_fss.getAllComments();
-    _listComments.forEach((element) {
-      print(element.toString());
-    });
+    for (Comment c in _listComments) {
+      c.printCommentInfo();
+      for (MoodRating m in c.getMoods()) {
+        print(m.getMood().getMoodName() + ' ');
+        print(m.getRating());
+      }
+    }
   }
 
   @override
