@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:moodie/models/comment.dart';
+import 'package:moodie/screens/movie.dart';
+import 'package:moodie/services/firestore_service.dart';
+import 'package:moodie/services/tmdb_service.dart';
 
 import '../services/authentication/auth_service.dart';
 
@@ -11,320 +15,333 @@ class Profile extends StatefulWidget {
 
 class _ProfileState extends State<Profile> {
   final AuthService _auth = AuthService();
+  final FirestoreService _fss = FirestoreService();
+  final TmdbService _tmdb = TmdbService();
+
+  List _listMovieComments = [];
+  bool _loading = true;
+
+  void loadMovieComments() async {
+    List<Comment> comments =
+        (await _fss.getUserComments(_auth.getCurrentUid()!));
+    List movies = [];
+
+    //Remove duplicate movies
+    final ids = <dynamic>{};
+    comments.retainWhere((c) => ids.add(c.getMovieID()));
+
+    for (var c in comments) {
+      Map movie = await _tmdb.getMovieDetails(c.getMovieID());
+      print(movie);
+      movies.add(movie);
+    }
+
+    setState(() {
+      _listMovieComments = movies;
+      _loading = false;
+    });
+    for (var element in _listMovieComments) {
+      print(element.toString());
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    loadMovieComments();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-        decoration: const BoxDecoration(
-            gradient: LinearGradient(colors: [
-          Color(0xff6F1C54),
-          Color(0xff6F1C54),
-          Color(0xff4A1D3A),
-          Color(0xff281E26),
-        ], begin: Alignment.topCenter, end: Alignment.bottomCenter)),
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: AppBar(
+    if (_loading) {
+      return const CircularProgressIndicator();
+    } else {
+      return Container(
+          decoration: const BoxDecoration(
+              gradient: LinearGradient(colors: [
+            Color(0xff6F1C54),
+            Color(0xff6F1C54),
+            Color(0xff4A1D3A),
+            Color(0xff281E26),
+          ], begin: Alignment.topCenter, end: Alignment.bottomCenter)),
+          child: Scaffold(
             backgroundColor: Colors.transparent,
-            elevation: 0,
-            centerTitle: true,
-            toolbarHeight: 70,
-            leading: IconButton(
-              color: const Color(0xffCEB846),
-              icon: const Icon(Icons.arrow_back_ios_new),
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            ),
-            title: const Text(
-              'John Arbuckle',
-              style: TextStyle(
-                fontFamily: 'Josefin Sans',
-                fontSize: 40.0,
-                color: Colors.white,
+            appBar: AppBar(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              centerTitle: true,
+              toolbarHeight: 70,
+              leading: IconButton(
+                color: const Color(0xffCEB846),
+                icon: const Icon(Icons.arrow_back_ios_new),
+                onPressed: () {
+                  Navigator.pop(context);
+                },
               ),
-              textAlign: TextAlign.center,
-            ),
-            actions: [
-              Builder(
-                builder: (context) => IconButton(
-                  icon: const Icon(Icons.settings),
-                  iconSize: 40.0,
+              title: Text(
+                _auth.getCurrentDisplayName() == null
+                    ? "No Name"
+                    : _auth.getCurrentDisplayName()!,
+                style: const TextStyle(
+                  fontFamily: 'Josefin Sans',
+                  fontSize: 40.0,
                   color: Colors.white,
-                  onPressed: () => Scaffold.of(context).openEndDrawer(),
-                  tooltip:
-                      MaterialLocalizations.of(context).openAppDrawerTooltip,
                 ),
+                textAlign: TextAlign.center,
+                softWrap: true,
               ),
-            ],
-          ),
-          endDrawer: Drawer(
-            child: ListView(
-              padding: EdgeInsets.zero,
-              children: [
-                const SizedBox(
-                  height: 115.0,
-                  child: DrawerHeader(
-                    decoration: BoxDecoration(
-                      color: Color(0xff6F1C54),
-                    ),
-                    child: Padding(
-                      padding: EdgeInsets.all(10),
-                      child: Text(
-                        'Settings',
-                        style: TextStyle(
-                          fontFamily: 'Josefin Sans',
-                          fontSize: 30.0,
-                          color: Colors.white,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
+              actions: [
+                Builder(
+                  builder: (context) => IconButton(
+                    icon: const Icon(Icons.settings),
+                    iconSize: 40.0,
+                    color: Colors.white,
+                    onPressed: () => Scaffold.of(context).openEndDrawer(),
+                    tooltip:
+                        MaterialLocalizations.of(context).openAppDrawerTooltip,
                   ),
-                ),
-                ListTile(
-                  leading: const Icon(
-                    Icons.person,
-                  ),
-                  title: const Text(
-                    'Change username',
-                    style: TextStyle(
-                      fontFamily: 'Josefin Sans',
-                      fontSize: 18.0,
-                    ),
-                  ),
-                  onTap: () {
-                    Navigator.pop(context);
-                  },
-                ),
-                ListTile(
-                  leading: const Icon(
-                    Icons.email,
-                  ),
-                  title: const Text(
-                    'Change email',
-                    style: TextStyle(
-                      fontFamily: 'Josefin Sans',
-                      fontSize: 18.0,
-                    ),
-                  ),
-                  onTap: () {
-                    Navigator.pop(context);
-                  },
-                ),
-                ListTile(
-                  leading: const Icon(
-                    Icons.key,
-                  ),
-                  title: const Text(
-                    'Change password',
-                    style: TextStyle(
-                      fontFamily: 'Josefin Sans',
-                      fontSize: 18.0,
-                    ),
-                  ),
-                  onTap: () {
-                    Navigator.pop(context);
-                  },
-                ),
-                const Divider(color: Colors.black),
-                ListTile(
-                  leading: const Icon(
-                    Icons.logout,
-                  ),
-                  title: const Text(
-                    'Log out',
-                    style: TextStyle(
-                      fontFamily: 'Josefin Sans',
-                      fontSize: 18.0,
-                    ),
-                  ),
-                  onTap: () async {
-                    print('Tapped logout');
-                    await _auth.logOut();
-                    if (context.mounted) {
-                      int count = 0;
-                      Navigator.of(context).popUntil((_) => count++ >= 2);
-                    }
-                  },
                 ),
               ],
             ),
-          ),
-          body: Stack(alignment: AlignmentDirectional.topCenter, children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(30.0, 130.0, 30.0, 0.0),
-              child: Container(
-                  padding: const EdgeInsets.all(20.0),
-                  decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(20.0),
-                      topRight: Radius.circular(20.0),
+            endDrawer: Drawer(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  const SizedBox(
+                    height: 115.0,
+                    child: DrawerHeader(
+                      decoration: BoxDecoration(
+                        color: Color(0xff6F1C54),
+                        borderRadius: BorderRadius.only(
+                            bottomRight: Radius.circular(10.0),
+                            bottomLeft: Radius.circular(10.0)),
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.all(10),
+                        child: Text(
+                          'Settings',
+                          style: TextStyle(
+                            fontFamily: 'Josefin Sans',
+                            fontSize: 30.0,
+                            color: Colors.white,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
                     ),
-                    color: Colors.white,
                   ),
-                  child: CustomScrollView(slivers: [
-                    SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Column(
-                      children: [
-                        Container(
-                            decoration: const BoxDecoration(
-                              border: Border(
-                                bottom: BorderSide(
-                                  color: Color(0xff6F1C54),
-                                  width: 2.5,
-                                ),
-                              ),
-                            ),
-                            child: const Padding(
-                              padding:
-                                  EdgeInsets.fromLTRB(40.0, 20.0, 40.0, 10.0),
-                              child: Text(
-                                'Your comments',
-                                style: TextStyle(
-                                  fontFamily: 'Josefin Sans',
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black,
-                                  fontSize: 30,
-                                ),
-                              ),
-                            )),
-                        Padding(
-                          padding:
-                              const EdgeInsets.only(top: 15.0, bottom: 15.0),
-                          child: Container(
-                            alignment: const Alignment(0, 1.15),
-                            height: MediaQuery.of(context).size.height * 0.2,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10.0),
-                              image: const DecorationImage(
-                                image:
-                                    AssetImage('assets/images/mazeRunner.jpeg'),
-                                fit: BoxFit.fill,
-                              ),
-                            ),
-                            child: Container(
-                              padding: const EdgeInsets.fromLTRB(
-                                  10.0, 5.0, 10.0, 5.0),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10.0),
-                                color: const Color.fromRGBO(207, 185, 66, 1),
-                              ),
-                              child: const Padding(
-                                padding:
-                                    EdgeInsets.only(left: 15.0, right: 15.0),
-                                child: Text(
-                                  'The Maze Runner',
-                                  style: TextStyle(
-                                    fontFamily: 'Josefin Sans',
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 24,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding:
-                              const EdgeInsets.only(top: 15.0, bottom: 15.0),
-                          child: Container(
-                            alignment: const Alignment(0, 1.15),
-                            height: MediaQuery.of(context).size.height * 0.2,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10.0),
-                              image: const DecorationImage(
-                                image:
-                                    AssetImage('assets/images/mazeRunner.jpeg'),
-                                fit: BoxFit.fill,
-                              ),
-                            ),
-                            child: Container(
-                              padding: const EdgeInsets.fromLTRB(
-                                  10.0, 5.0, 10.0, 5.0),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10.0),
-                                color: const Color.fromRGBO(207, 185, 66, 1),
-                              ),
-                              child: const Padding(
-                                padding:
-                                    EdgeInsets.only(left: 15.0, right: 15.0),
-                                child: Text(
-                                  'The Maze Runner',
-                                  style: TextStyle(
-                                    fontFamily: 'Josefin Sans',
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 24,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding:
-                              const EdgeInsets.only(top: 15.0, bottom: 15.0),
-                          child: Container(
-                            alignment: const Alignment(0, 1.15),
-                            height: MediaQuery.of(context).size.height * 0.2,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10.0),
-                              image: const DecorationImage(
-                                image:
-                                    AssetImage('assets/images/mazeRunner.jpeg'),
-                                fit: BoxFit.fill,
-                              ),
-                            ),
-                            child: Container(
-                              padding: const EdgeInsets.fromLTRB(
-                                  10.0, 5.0, 10.0, 5.0),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10.0),
-                                color: const Color.fromRGBO(207, 185, 66, 1),
-                              ),
-                              child: const Padding(
-                                padding:
-                                    EdgeInsets.only(left: 15.0, right: 15.0),
-                                child: Text(
-                                  'The Maze Runner',
-                                  style: TextStyle(
-                                    fontFamily: 'Josefin Sans',
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 24,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+                  ListTile(
+                    leading: const Icon(
+                      Icons.person,
+                      color: Color.fromRGBO(112, 29, 83, 1),
                     ),
-                  )])),
-            ),
-            Container(
-              height: 160,
-              width: 160,
-              decoration: BoxDecoration(
-                border: Border.all(color: const Color(0xff6F1C54), width: 15.0),
-                shape: BoxShape.circle,
+                    title: const Text(
+                      'Change username',
+                      style: TextStyle(
+                        fontFamily: 'Josefin Sans',
+                        fontSize: 18.0,
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(
+                      Icons.email,
+                      color: Color.fromRGBO(112, 29, 83, 1),
+                    ),
+                    title: const Text(
+                      'Change email',
+                      style: TextStyle(
+                        fontFamily: 'Josefin Sans',
+                        fontSize: 18.0,
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(
+                      Icons.key,
+                      color: Color.fromRGBO(112, 29, 83, 1),
+                    ),
+                    title: const Text(
+                      'Change password',
+                      style: TextStyle(
+                        fontFamily: 'Josefin Sans',
+                        fontSize: 18.0,
+                      ),
+                    ),
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                   const Divider(color: Color.fromRGBO(112, 29, 83, 1), thickness: 1,),
+                  ListTile(
+                    leading: const Icon(
+                      Icons.logout,
+                      color: Color.fromRGBO(112, 29, 83, 1),
+                    ),
+                    title: const Text(
+                      'Log out',
+                      style: TextStyle(
+                        fontFamily: 'Josefin Sans',
+                        fontSize: 18.0,
+                      ),
+                    ),
+                    onTap: () async {
+                      print('Tapped logout');
+                      await _auth.logOut();
+                      if (context.mounted) {
+                        int count = 0;
+                        Navigator.of(context).popUntil((_) => count++ >= 2);
+                      }
+                    },
+                  ),
+                ],
               ),
-              child: Container(
+            ),
+            body: Stack(alignment: AlignmentDirectional.topCenter, children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(30.0, 130.0, 30.0, 0.0),
+                child: Container(
+                    height: MediaQuery.of(context).size.height * 0.9,
+                    padding: const EdgeInsets.all(20.0),
+                    decoration: const BoxDecoration(
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(20.0),
+                        topRight: Radius.circular(20.0),
+                      ),
+                      color: Colors.white,
+                    ),
+                    child: CustomScrollView(slivers: [
+                      SliverFillRemaining(
+                        child: Column(
+                          children: [
+                            Container(
+                                decoration: const BoxDecoration(
+                                  border: Border(
+                                    bottom: BorderSide(
+                                      color: Color(0xff6F1C54),
+                                      width: 2.5,
+                                    ),
+                                  ),
+                                ),
+                                child: const Padding(
+                                  padding: EdgeInsets.fromLTRB(
+                                      40.0, 20.0, 40.0, 10.0),
+                                  child: Text(
+                                    'Your comments',
+                                    style: TextStyle(
+                                      fontFamily: 'Josefin Sans',
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.black,
+                                      fontSize: 30,
+                                    ),
+                                  ),
+                                )),
+                            Expanded(
+                              child: ListView.builder(
+                                itemCount: _listMovieComments.length,
+                                itemBuilder: (BuildContext context, index) {
+                                  return InkWell(
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) => Movie(
+                                                id: _listMovieComments[index]['id'],
+                                                tmdb: _tmdb,
+                                                fss: _fss)),
+                                      );
+                                    },
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 15.0, bottom: 15.0),
+                                      child: Container(
+                                        clipBehavior: Clip.hardEdge,
+                                        height:
+                                            MediaQuery.of(context).size.height *
+                                                0.2,
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(10.0),
+                                          image: DecorationImage(
+                                            image: _listMovieComments[index]
+                                                        ['backdrop_path'] ==
+                                                    null
+                                                ? const AssetImage(
+                                                        'assets/images/noPreview.jpg')
+                                                    as ImageProvider<Object>
+                                                : NetworkImage(
+                                                    _tmdb.buildBackdropUrl(
+                                                        _listMovieComments[index]
+                                                            ['backdrop_path'])),
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                        child: Align(
+                                          alignment: Alignment.bottomCenter,
+                                          child: Container(
+                                            padding: const EdgeInsets.fromLTRB(
+                                                10.0, 5.0, 10.0, 5.0),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(10.0),
+                                              color: const Color.fromRGBO(
+                                                  207, 185, 66, 1),
+                                            ),
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(
+                                                  left: 15.0, right: 15.0),
+                                              child: Text(
+                                                _listMovieComments[index]
+                                                    ['title'],
+                                                style: const TextStyle(
+                                                  fontFamily: 'Josefin Sans',
+                                                  fontWeight: FontWeight.bold,
+                                                  fontSize: 24,
+                                                  color: Colors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    ])),
+              ),
+              Container(
                 height: 160,
                 width: 160,
                 decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white, width: 5.0),
+                  border:
+                      Border.all(color: const Color(0xff6F1C54), width: 15.0),
                   shape: BoxShape.circle,
                 ),
-                child: const Image(
-                  image: AssetImage('./assets/images/avatar.png'),
+                child: Container(
+                  height: 160,
+                  width: 160,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.white, width: 5.0),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Image(
+                    image: AssetImage('./assets/images/avatar.png'),
+                  ),
                 ),
-              ),
-            )
-          ]),
-        ));
+              )
+            ]),
+          ));
+    }
   }
 }

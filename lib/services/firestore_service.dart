@@ -103,6 +103,7 @@ class FirestoreService {
     return commentList;
   }
 
+
 /*  Future<List<Comment>> getAllComments() async {
     List<Comment> commentList = [];
     await _dbComments.get().then(

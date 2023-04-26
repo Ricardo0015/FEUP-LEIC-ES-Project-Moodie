@@ -21,11 +21,7 @@ class AuthService {
   }
 
   String? getCurrentDisplayName() {
-    String? result;
-    user.listen((User? user) {
-      result = user?.displayName;
-    });
-    return result;
+    return _auth.currentUser?.displayName;
   }
 
   //Email/Password Sign-In
