@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:moodie/common/header.dart';
 import 'package:moodie/common/search_bar.dart';
 import 'package:moodie/screens/write_comment.dart';
+import 'package:moodie/models/comment.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/services/firestore_service.dart';
