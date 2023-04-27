@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:moodie/models/comment.dart';
 import 'package:moodie/models/mood_rating.dart';
-import 'package:moodie/screens/authentication/wrapper.dart';
+import 'package:moodie/services/authentication/profile_login_wrapper.dart';
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/screens/view_comment.dart';
 import 'package:moodie/screens/write_comment.dart';
-import 'package:moodie/services/auth_service.dart';
+import 'package:moodie/services/authentication/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/services/firestore_service.dart';
 
 class Movie extends StatefulWidget {
   final int id;
-  final AuthService auth;
   final TmdbService tmdb;
   final FirestoreService fss;
 
@@ -19,7 +18,6 @@ class Movie extends StatefulWidget {
     super.key,
     required this.id,
     required this.tmdb,
-    required this.auth,
     required this.fss,
   });
 
@@ -34,7 +32,7 @@ class _MovieState extends State<Movie> {
   bool _loading = true;
   late int _id;
   late TmdbService _tmdb;
-  late AuthService _auth;
+  final AuthService _auth = AuthService();
   late FirestoreService _fss;
 
   void loadComments() async {
@@ -60,7 +58,6 @@ class _MovieState extends State<Movie> {
   @override
   void initState() {
     super.initState();
-    _auth = widget.auth;
     _tmdb = widget.tmdb;
     _fss = widget.fss;
     _id = widget.id;
@@ -120,9 +117,7 @@ class _MovieState extends State<Movie> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => _auth.isLoggedIn()
-                                  ? const Profile()
-                                  : const AuthWrapper(),
+                              builder: (context) => const ProfileLoginWrapper(),
                             ),
                           );
                         },
@@ -308,10 +303,7 @@ class _MovieState extends State<Movie> {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                            builder: (context) =>
-                                                _auth.isLoggedIn()
-                                                    ? const Profile()
-                                                    : const AuthWrapper(),
+                                            builder: (context) => const ProfileLoginWrapper(),
                                           ),
                                         );
                                       },
@@ -363,7 +355,6 @@ class _MovieState extends State<Movie> {
                                               builder: (context) =>
                                                   WriteComment(
                                                     ffs: _fss,
-                                                    auth: _auth,
                                                     movieId: _id,
                                                     reloadComments:
                                                         loadComments,
@@ -436,7 +427,7 @@ class _MovieState extends State<Movie> {
                                                             builder: (context) => _auth
                                                                     .isLoggedIn()
                                                                 ? const Profile()
-                                                                : const AuthWrapper(),
+                                                                : const ProfileLoginWrapper(),
                                                           ),
                                                         );
                                                       },

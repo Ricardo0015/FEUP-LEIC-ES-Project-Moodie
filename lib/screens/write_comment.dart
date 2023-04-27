@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:moodie/models/mood.dart';
 import 'package:moodie/models/mood_rating.dart';
 import 'package:moodie/screens/profile.dart';
-import 'package:moodie/services/auth_service.dart';
+import 'package:moodie/services/authentication/auth_service.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/globals.dart' as globals;
 
 class WriteComment extends StatefulWidget {
   final FirestoreService ffs;
-  final AuthService auth;
   final int movieId;
   final Function reloadComments;
 
@@ -18,14 +17,13 @@ class WriteComment extends StatefulWidget {
       required this.movieId,
       required this.ffs,
       required this.reloadComments})
-      : super(key: key);
 
   @override
   State<WriteComment> createState() => _WriteCommentState();
 }
 
 class _WriteCommentState extends State<WriteComment> {
-  late AuthService _auth;
+  final AuthService _auth = AuthService();
   late int _movieId;
   late FirestoreService _ffs;
   String _comment = '';
@@ -48,7 +46,6 @@ class _WriteCommentState extends State<WriteComment> {
 
   @override
   void initState() {
-    _auth = widget.auth;
     _movieId = widget.movieId;
     _ffs = widget.ffs;
     _reloadComments = widget.reloadComments;

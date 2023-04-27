@@ -20,11 +20,29 @@ class TmdbService {
         .getTrending(mediaType: MediaType.movie, timeWindow: TimeWindow.day);
   }
 
-  Future<Map> getMovie(String query) async{
+  Future<Map> getMovie(String query) async {
     return await tmdb.v3.search.queryMovies(query);
   }
 
   Future<Map> getMovieDetails(int movieId) async {
     return await tmdb.v3.movies.getDetails(movieId);
+  }
+
+  Future<String> getMoviePoster(int movieId) async {
+    Map movieDetails = await (getMovieDetails(movieId));
+    return 'https://image.tmdb.org/t/p/w500${movieDetails['poster_path']}';
+  }
+
+  Future<String> getMovieBackdrop(int movieId) async {
+    Map movieDetails = await (getMovieDetails(movieId));
+    return 'https://image.tmdb.org/t/p/w500${movieDetails['backdrop_path']}';
+  }
+
+  String buildPosterUrl(String posterPath) {
+    return 'https://image.tmdb.org/t/p/w500$posterPath';
+  }
+
+  String buildBackdropUrl(String backdropPath) {
+    return 'https://image.tmdb.org/t/p/w500$backdropPath';
   }
 }
