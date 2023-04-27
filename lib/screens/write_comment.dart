@@ -4,6 +4,7 @@ import 'package:moodie/models/mood_rating.dart';
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/services/firestore_service.dart';
+import 'package:moodie/globals.dart' as globals;
 
 class WriteComment extends StatefulWidget {
   final FirestoreService ffs;
@@ -30,42 +31,18 @@ class _WriteCommentState extends State<WriteComment> {
   String _comment = '';
   String _errorMessage = '';
   late Function _reloadComments;
-
-  late List<Mood> _moods;
+  final List<Mood> _moods = globals.moods;
   late List<MoodRating> _moodRatings;
 
-  void createMoods() {
-    List<Mood> newMoods = [];
-    List<MoodRating> newRatings = [];
+  void initializeRatings() {
+    List<MoodRating> result = [];
 
-    Mood currentMood = Mood("Funny", 0xffAF9300, 0xffCFB942, 0xffEFE614);
-    MoodRating currentRating = MoodRating(currentMood, 0);
-    newMoods.add(currentMood);
-    newRatings.add(currentRating);
-
-    currentMood = Mood("Gorey", 0xff8D2929, 0xffC34141, 0xffE51F1F);
-    currentRating = MoodRating(currentMood, 0);
-    newMoods.add(currentMood);
-    newRatings.add(currentRating);
-
-    currentMood = Mood("Sad", 0xff0D0B83, 0xff3578A8, 0xff1914E9);
-    currentRating = MoodRating(currentMood, 0);
-    newMoods.add(currentMood);
-    newRatings.add(currentRating);
-
-    currentMood = Mood("Steamy", 0xff96157A, 0xffB02091, 0xffEE13BE);
-    currentRating = MoodRating(currentMood, 0);
-    newMoods.add(currentMood);
-    newRatings.add(currentRating);
-
-    currentMood = Mood("Heartwarming", 0xff632C50, 0xff8A548D, 0xff946B97);
-    currentRating = MoodRating(currentMood, 0);
-    newMoods.add(currentMood);
-    newRatings.add(currentRating);
+    for (Mood m in _moods) {
+      result.add(MoodRating(m, 0));
+    }
 
     setState(() {
-      _moods = newMoods;
-      _moodRatings = newRatings;
+      _moodRatings = result;
     });
   }
 
@@ -75,7 +52,7 @@ class _WriteCommentState extends State<WriteComment> {
     _movieId = widget.movieId;
     _ffs = widget.ffs;
     _reloadComments = widget.reloadComments;
-    createMoods();
+    initializeRatings();
     super.initState();
   }
 
@@ -225,8 +202,8 @@ class _WriteCommentState extends State<WriteComment> {
                               _errorMessage = 'Enter a valid comment';
                             });
                           } else {
-                            _ffs.addComment(
-                                _comment, _movieId, _auth.getCurrentUid()!, _moodRatings);
+                            _ffs.addComment(_comment, _movieId,
+                                _auth.getCurrentUid()!, _moodRatings);
                             print(_ffs.getMovieComments(_movieId).toString());
                             _reloadComments();
                             Navigator.pop(context);
@@ -245,43 +222,44 @@ class _WriteCommentState extends State<WriteComment> {
                 ),
                 Expanded(
                   child: ListView.builder(
-                      itemCount: 5,
-                      itemBuilder: (BuildContext context, index) {
-                        return SliderTheme(
-                          data: SliderThemeData(
-                            inactiveTrackColor:
-                                Color(_moods[index].getDarkColor()),
-                            thumbColor: Color(_moods[index].getMediumColor()),
-                            activeTrackColor:
-                                Color(_moods[index].getLightColor()),
-                            thumbShape:
-                                const RoundSliderThumbShape(enabledThumbRadius: 21),
-                            trackHeight: 40,
-                            trackShape: const RoundedRectSliderTrackShape(),
-                          ),
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              Slider(
-                                  value: _moodRatings[index].getRating(),
-                                  min: 0,
-                                  max: 100,
-                                  onChanged: (newRating) => setState(() =>
-                                      _moodRatings[index]
-                                          .setRating(newRating))),
-                              Text(
-                                _moods[index].getMoodName(),
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontFamily: 'Josefin Sans',
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 15,
-                                ),
+                    itemCount: 5,
+                    itemBuilder: (BuildContext context, index) {
+                      return SliderTheme(
+                        data: SliderThemeData(
+                          inactiveTrackColor: Color(
+                              _moodRatings[index].getMood().getDarkColor()),
+                          thumbColor: Color(
+                              _moodRatings[index].getMood().getMediumColor()),
+                          activeTrackColor: Color(
+                              _moodRatings[index].getMood().getLightColor()),
+                          thumbShape: const RoundSliderThumbShape(
+                              enabledThumbRadius: 21),
+                          trackHeight: 40,
+                          trackShape: const RoundedRectSliderTrackShape(),
+                        ),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Slider(
+                                value: _moodRatings[index].getRating(),
+                                min: 0,
+                                max: 100,
+                                onChanged: (newRating) => setState(() =>
+                                    _moodRatings[index].setRating(newRating))),
+                            Text(
+                              _moodRatings[index].getMood().getMoodName(),
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontFamily: 'Josefin Sans',
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
                               ),
-                            ],
-                          ),
-                        );
-                      }),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
                 ),
               ],
             ),

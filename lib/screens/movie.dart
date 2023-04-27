@@ -29,7 +29,7 @@ class Movie extends StatefulWidget {
 
 class _MovieState extends State<Movie> {
   List<Comment> _listComments = [];
-  int _numComments = 5;
+  int _numComments = 20;
   Map _info = {};
   bool _loading = true;
   late int _id;
@@ -40,20 +40,14 @@ class _MovieState extends State<Movie> {
   void loadComments() async {
     Map result = (await _tmdb.getMovieDetails(_id));
     List<Comment> result2 = (await _fss.getMovieComments(_id));
-    /*
-    print("Id do filme:");
-    print(_id);
-    print("Número de comentários:");
-    print (_fss.getMovieComments(_id).length);
-    */
 
     setState(() {
       _info = result;
       _listComments = result2;
       _loading = false;
-      _numComments = 5 < _listComments.length ? 5 : _listComments.length;
+      _numComments = 20 < _listComments.length ? 20 : _listComments.length;
     });
-    //_fss.getAllComments();
+
     for (Comment c in _listComments) {
       c.printCommentInfo();
       for (MoodRating m in c.getMoods()) {

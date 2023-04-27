@@ -5,6 +5,7 @@ import 'package:moodie/models/mood_rating.dart';
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/services/auth_service.dart';
 import 'package:moodie/services/firestore_service.dart';
+import 'package:moodie/globals.dart' as globals;
 
 class ViewComment extends StatefulWidget {
   final FirestoreService ffs;
@@ -31,43 +32,8 @@ class _ViewCommentState extends State<ViewComment> {
   late Comment _comment;
   String _errorMessage = '';
   late Function _reloadComments;
-  late List<Mood> _moods;
+  final List<Mood> _moods = globals.moods;
   late List<MoodRating> _moodRatings;
-
-  void createMoods() {
-    List<Mood> newMoods = [];
-    List<MoodRating> newRatings = [];
-
-    Mood currentMood = Mood("Funny", 0xffAF9300, 0xffCFB942, 0xffEFE614);
-    MoodRating currentRating = MoodRating(currentMood, 0);
-    newMoods.add(currentMood);
-    newRatings.add(currentRating);
-
-    currentMood = Mood("Gorey", 0xff8D2929, 0xffC34141, 0xffE51F1F);
-    currentRating = MoodRating(currentMood, 0);
-    newMoods.add(currentMood);
-    newRatings.add(currentRating);
-
-    currentMood = Mood("Sad", 0xff0D0B83, 0xff3578A8, 0xff1914E9);
-    currentRating = MoodRating(currentMood, 0);
-    newMoods.add(currentMood);
-    newRatings.add(currentRating);
-
-    currentMood = Mood("Steamy", 0xff96157A, 0xffB02091, 0xffEE13BE);
-    currentRating = MoodRating(currentMood, 0);
-    newMoods.add(currentMood);
-    newRatings.add(currentRating);
-
-    currentMood = Mood("Heartwarming", 0xff632C50, 0xff8A548D, 0xff946B97);
-    currentRating = MoodRating(currentMood, 0);
-    newMoods.add(currentMood);
-    newRatings.add(currentRating);
-
-    setState(() {
-      _moods = newMoods;
-      _moodRatings = newRatings;
-    });
-  }
 
   @override
   void initState() {
@@ -75,7 +41,7 @@ class _ViewCommentState extends State<ViewComment> {
     _ffs = widget.ffs;
     _reloadComments = widget.reloadComments;
     _comment = widget.comment;
-    createMoods();
+    _moodRatings = _comment.getMoods();
     super.initState();
   }
 
