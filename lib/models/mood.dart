@@ -4,7 +4,7 @@ class Mood{
   late int _mediumColor;
   late int _darkColor;
 
-  Mood(String moodName, int lightColor, int mediumColor, int darkColor) {
+  Mood(String moodName, int darkColor, int mediumColor, int lightColor) {
     this._moodName = moodName;
     this._lightColor = lightColor;
     this._mediumColor = mediumColor;

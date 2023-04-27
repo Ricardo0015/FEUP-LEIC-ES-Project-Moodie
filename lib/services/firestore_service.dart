@@ -91,7 +91,7 @@ class FirestoreService {
 
           for(var moodRating in values.entries){
             Mood mood = Mood(moodRating.key, 0, 0 ,0);
-            MoodRating currentMoodRating = MoodRating(mood, docSnapshot.id, moodRating.value);
+            MoodRating currentMoodRating = MoodRating(mood, moodRating.value);
             moodRatings.add(currentMoodRating);
           }
 
