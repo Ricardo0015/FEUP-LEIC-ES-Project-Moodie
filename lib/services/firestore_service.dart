@@ -18,12 +18,12 @@ class FirestoreService {
     return _dbComments;
   }
 
-  void addMovie(int movieId, List<String> moods) {
+  void addMovie(int movieId, List<Mood> moods) {
     Map movieStub = <String, dynamic>{
       "id": movieId,
     };
     for (var m in moods) {
-      movieStub[m] = 0;
+      movieStub[m.getMoodName()] = 0;
     }
     _dbMovies.add(movieStub);
   }
@@ -130,6 +130,27 @@ class FirestoreService {
       onError: (e) => print("Error completing: $e"),
     );
     return commentList;
+  }
+
+  Future<List<MoodRating>> getMovieRatings(int movieId) async{
+    List<MoodRating> moodRatings = [];
+
+    await _dbMovies.where("movieID", isEqualTo: movieId).get().then(
+          (querySnapshot) {
+        for (var docSnapshot in querySnapshot.docs) {
+          Map<String, dynamic> values = docSnapshot.data() as Map<String, dynamic>;
+          values.remove('movieID');
+
+          for(var moodRating in values.entries){
+            Mood mood = globals.getMood(moodRating.key);
+            MoodRating currentMoodRating = MoodRating(mood, moodRating.value);
+            moodRatings.add(currentMoodRating);
+          }
+        }
+      },
+      onError: (e) => print("Error completing: $e"),
+    );
+    return moodRatings;
   }
 
 /*  Future<List<Comment>> getAllComments() async {

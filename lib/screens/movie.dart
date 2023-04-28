@@ -184,18 +184,16 @@ class _MovieState extends State<Movie> {
                               child: SizedBox(
                                 height:
                                     MediaQuery.of(context).size.height * 0.15,
-                                child: Expanded(
-                                  child: SingleChildScrollView(
-                                    scrollDirection: Axis.vertical,
-                                    child: Text(
-                                      '${_info['overview']}',
-                                      softWrap: true,
-                                      style: const TextStyle(
-                                        fontFamily: 'Josefin Sans',
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 20,
-                                        color: Colors.white,
-                                      ),
+                                child: SingleChildScrollView(
+                                  scrollDirection: Axis.vertical,
+                                  child: Text(
+                                    '${_info['overview']}',
+                                    softWrap: true,
+                                    style: const TextStyle(
+                                      fontFamily: 'Josefin Sans',
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 20,
+                                      color: Colors.white,
                                     ),
                                   ),
                                 ),
@@ -480,28 +478,25 @@ class _MovieState extends State<Movie> {
                                                                     .height *
                                                                 0.1,
                                                           ),
-                                                          child: Expanded(
-                                                            child:
-                                                                SingleChildScrollView(
+                                                          child: SingleChildScrollView(
                                                               scrollDirection:
-                                                                  Axis.vertical,
+                                                            Axis.vertical,
                                                               child: Text(
-                                                                '${_listComments[index].getComment()}',
-                                                                softWrap: true,
-                                                                style:
-                                                                    const TextStyle(
-                                                                  fontFamily:
-                                                                      'Josefin Sans',
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .bold,
-                                                                  fontSize: 20,
-                                                                  color: Colors
-                                                                      .white,
-                                                                ),
+                                                          '${_listComments[index].getComment()}',
+                                                          softWrap: true,
+                                                          style:
+                                                              const TextStyle(
+                                                            fontFamily:
+                                                                'Josefin Sans',
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .bold,
+                                                            fontSize: 20,
+                                                            color: Colors
+                                                                .white,
+                                                          ),
                                                               ),
                                                             ),
-                                                          ),
                                                         )),
                                                   ),
                                                 ),
