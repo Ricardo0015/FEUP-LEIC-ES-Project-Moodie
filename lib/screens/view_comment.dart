@@ -3,7 +3,7 @@ import 'package:moodie/models/comment.dart';
 import 'package:moodie/models/mood.dart';
 import 'package:moodie/models/mood_rating.dart';
 import 'package:moodie/screens/profile.dart';
-import 'package:moodie/services/auth_service.dart';
+import 'package:moodie/services/authentication/auth_service.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/globals.dart' as globals;
 
@@ -32,7 +32,6 @@ class _ViewCommentState extends State<ViewComment> {
   late Comment _comment;
   String _errorMessage = '';
   late Function _reloadComments;
-  final List<Mood> _moods = globals.moods;
   late List<MoodRating> _moodRatings;
 
   @override
@@ -41,7 +40,9 @@ class _ViewCommentState extends State<ViewComment> {
     _ffs = widget.ffs;
     _reloadComments = widget.reloadComments;
     _comment = widget.comment;
-    _moodRatings = _comment.getMoods();
+    _moodRatings = _comment.getMoods()
+      ..sort((a, b) =>
+          a.getMood().getMoodName().compareTo(b.getMood().getMoodName()));
     super.initState();
   }
 
@@ -184,10 +185,14 @@ class _ViewCommentState extends State<ViewComment> {
                           ),
                           backgroundColor:
                               const Color.fromRGBO(146, 56, 114, 1),
-                          disabledBackgroundColor: const Color.fromRGBO(146, 56, 114, 1),
+                          disabledBackgroundColor:
+                              const Color.fromRGBO(146, 56, 114, 1),
                         ),
-                        child: const Icon(Icons.check_rounded, color: Colors.white,),
                         onPressed: null,
+                        child: const Icon(
+                          Icons.check_rounded,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ],
@@ -205,17 +210,18 @@ class _ViewCommentState extends State<ViewComment> {
                       itemBuilder: (BuildContext context, index) {
                         return SliderTheme(
                           data: SliderThemeData(
-                            disabledInactiveTrackColor:
-                                Color(_moods[index].getDarkColor()),
-                            disabledThumbColor:
-                                Color(_moods[index].getMediumColor()),
-                            disabledActiveTrackColor:
-                                Color(_moods[index].getLightColor()),
-                            inactiveTrackColor:
-                                Color(_moods[index].getDarkColor()),
-                            thumbColor: Color(_moods[index].getMediumColor()),
-                            activeTrackColor:
-                                Color(_moods[index].getLightColor()),
+                            disabledInactiveTrackColor: Color(
+                                _moodRatings[index].getMood().getDarkColor()),
+                            disabledThumbColor: Color(
+                                _moodRatings[index].getMood().getMediumColor()),
+                            disabledActiveTrackColor: Color(
+                                _moodRatings[index].getMood().getLightColor()),
+                            inactiveTrackColor: Color(
+                                _moodRatings[index].getMood().getDarkColor()),
+                            thumbColor: Color(
+                                _moodRatings[index].getMood().getMediumColor()),
+                            activeTrackColor: Color(
+                                _moodRatings[index].getMood().getLightColor()),
                             thumbShape: const RoundSliderThumbShape(
                                 enabledThumbRadius: 21),
                             trackHeight: 40,
@@ -225,12 +231,12 @@ class _ViewCommentState extends State<ViewComment> {
                             alignment: Alignment.center,
                             children: [
                               Slider(
-                                  value: _comment.getMoods()[index].getRating(),
+                                  value: _moodRatings[index].getRating(),
                                   min: 0,
                                   max: 100,
                                   onChanged: null),
                               Text(
-                                _moods[index].getMoodName(),
+                                _moodRatings[index].getMood().getMoodName(),
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontFamily: 'Josefin Sans',

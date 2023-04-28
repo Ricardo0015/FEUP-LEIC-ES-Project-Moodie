@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:moodie/models/comment.dart';
 import 'package:moodie/models/mood_rating.dart';
 import 'package:moodie/models/mood.dart';
+import 'package:moodie/globals.dart' as globals;
 
 class FirestoreService {
   final CollectionReference _dbMovies =
@@ -90,7 +91,7 @@ class FirestoreService {
           values.remove('userID');
 
           for(var moodRating in values.entries){
-            Mood mood = Mood(moodRating.key, 0, 0 ,0);
+            Mood mood = globals.getMood(moodRating.key);
             MoodRating currentMoodRating = MoodRating(mood, moodRating.value);
             moodRatings.add(currentMoodRating);
           }
@@ -119,7 +120,7 @@ class FirestoreService {
 
           for(var moodRating in values.entries){
             Mood mood = Mood(moodRating.key, 0, 0 ,0);
-            MoodRating currentMoodRating = MoodRating(mood, docSnapshot.id, moodRating.value);
+            MoodRating currentMoodRating = MoodRating(mood, moodRating.value);
             moodRatings.add(currentMoodRating);
           }
 
