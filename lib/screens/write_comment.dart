@@ -12,11 +12,10 @@ class WriteComment extends StatefulWidget {
   final Function reloadComments;
 
   const WriteComment(
-      {Key? key,
-      required this.auth,
+      {super.key,
       required this.movieId,
       required this.ffs,
-      required this.reloadComments})
+      required this.reloadComments});
 
   @override
   State<WriteComment> createState() => _WriteCommentState();
@@ -38,6 +37,9 @@ class _WriteCommentState extends State<WriteComment> {
     for (Mood m in _moods) {
       result.add(MoodRating(m, 0));
     }
+
+    result.sort((a, b) =>
+        a.getMood().getMoodName().compareTo(b.getMood().getMoodName()));
 
     setState(() {
       _moodRatings = result;
