@@ -33,6 +33,9 @@ class _ViewCommentState extends State<ViewComment> {
   String _errorMessage = '';
   late Function _reloadComments;
   late List<MoodRating> _moodRatings;
+  bool _editActive = false;
+  late bool _isAuthor;
+  late String _commentEdited;
 
   @override
   void initState() {
@@ -43,6 +46,8 @@ class _ViewCommentState extends State<ViewComment> {
     _moodRatings = _comment.getMoods()
       ..sort((a, b) =>
           a.getMood().getMoodName().compareTo(b.getMood().getMoodName()));
+    _isAuthor = _auth.getCurrentUid() == _comment.getUserID();
+    _commentEdited = _comment.getComment();
     super.initState();
   }
 
@@ -111,7 +116,7 @@ class _ViewCommentState extends State<ViewComment> {
                         children: [
                           TextFormField(
                             initialValue: _comment.getComment(),
-                            enabled: false,
+                            enabled: _editActive,
                             minLines: 20,
                             maxLines: 30,
                             maxLength: 1000,
@@ -121,7 +126,12 @@ class _ViewCommentState extends State<ViewComment> {
                               fontWeight: FontWeight.w400,
                               fontSize: 12,
                             ),
-                            onChanged: null,
+                            onChanged: (val) {
+                              setState(() => _commentEdited = val);
+                              setState(() {
+                                _errorMessage = '';
+                              });
+                            },
                             decoration: InputDecoration(
                               errorStyle: const TextStyle(height: 0),
                               contentPadding: const EdgeInsets.all(10.0),
@@ -170,35 +180,89 @@ class _ViewCommentState extends State<ViewComment> {
                               ),
                             ),
                           ),
+                          _isAuthor
+                              ? Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    Padding(
+                                      padding:
+                                          const EdgeInsets.only(right: 8.0),
+                                      child: TextButton.icon(
+                                        style: TextButton.styleFrom(
+                                            foregroundColor:
+                                                const Color(0xffCFB942),
+                                            textStyle: const TextStyle(
+                                                fontSize: 16,
+                                                fontFamily: 'Inter')),
+                                        onPressed: () {
+                                          setState(() {
+                                            _editActive = true;
+                                          });
+                                        },
+                                        icon: const Icon(
+                                          Icons.create_rounded,
+                                        ),
+                                        label: const Text("Edit"),
+                                      ),
+                                    ),
+                                    TextButton.icon(
+                                      style: TextButton.styleFrom(
+                                          foregroundColor:
+                                              const Color(0xffCFB942),
+                                          textStyle: const TextStyle(
+                                              fontSize: 16,
+                                              fontFamily: 'Inter')),
+                                      onPressed: () {},
+                                      icon: const Icon(
+                                        Icons.delete_rounded,
+                                      ),
+                                      label: const Text("Delete"),
+                                    ),
+                                  ],
+                                )
+                              : const Text(''),
                         ],
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(left: 8.0),
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          minimumSize: Size(
-                              MediaQuery.of(context).size.width * 0.1,
-                              MediaQuery.of(context).size.width * 0.1),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10.0),
-                          ),
-                          backgroundColor:
-                              const Color.fromRGBO(146, 56, 114, 1),
-                          disabledBackgroundColor:
-                              const Color.fromRGBO(146, 56, 114, 1),
-                        ),
-                        onPressed: null,
-                        child: const Icon(
-                          Icons.check_rounded,
-                          color: Colors.white,
-                        ),
-                      ),
+                      child: _isAuthor
+                          ? ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                minimumSize: Size(
+                                    MediaQuery.of(context).size.width * 0.1,
+                                    MediaQuery.of(context).size.width * 0.1),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10.0),
+                                ),
+                                backgroundColor:
+                                    const Color.fromRGBO(146, 56, 114, 1),
+                              ),
+                              onPressed: _editActive
+                                  ? () {
+                                      if (_commentEdited.isEmpty) {
+                                        setState(() {
+                                          _errorMessage =
+                                              'Enter a valid comment';
+                                        });
+                                      } else {
+                                        _ffs.editComment(_comment, _commentEdited, _moodRatings);
+                                        _reloadComments();
+                                        Navigator.pop(context);
+                                      }
+                                    }
+                                  : null,
+                              child: const Icon(
+                                Icons.check_rounded,
+                                color: Colors.white,
+                              ),
+                            )
+                          : null,
                     ),
                   ],
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(8.0, 20, 8.0, 35),
+                  padding: const EdgeInsets.fromLTRB(8.0, 10, 8.0, 35),
                   child: Container(
                     color: const Color(0xff923872),
                     height: 3.5,
@@ -231,10 +295,15 @@ class _ViewCommentState extends State<ViewComment> {
                             alignment: Alignment.center,
                             children: [
                               Slider(
-                                  value: _moodRatings[index].getRating(),
-                                  min: 0,
-                                  max: 100,
-                                  onChanged: null),
+                                value: _moodRatings[index].getRating(),
+                                min: 0,
+                                max: 100,
+                                onChanged: _editActive
+                                    ? (newRating) => setState(() =>
+                                        _moodRatings[index]
+                                            .setRating(newRating))
+                                    : null,
+                              ),
                               Text(
                                 _moodRatings[index].getMood().getMoodName(),
                                 style: const TextStyle(
