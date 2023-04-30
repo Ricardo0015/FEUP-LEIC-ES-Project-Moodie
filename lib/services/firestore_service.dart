@@ -19,18 +19,17 @@ class FirestoreService {
   }
 
   void addMovie(int movieId, List<Mood> moods) {
-    Map movieStub = <String, dynamic>{
-      "id": movieId,
-    };
+    Map movieStub = <String, dynamic>{};
+
     for (var m in moods) {
       movieStub[m.getMoodName()] = 0;
     }
-    _dbMovies.add(movieStub);
+    _dbMovies.doc(movieId.toString()).set(movieStub);
   }
 
   void removeMovie(int movieId) async {
     await _dbMovies
-        .where('movieID', isEqualTo: movieId)
+        .where('movieId', isEqualTo: movieId)
         .get()
         .then((querySnapshot) {
       for (var docSnapshot in querySnapshot.docs) {
@@ -39,78 +38,63 @@ class FirestoreService {
     });
   }
 
-  void addComment(String comment, int movieID, String userID,
+  void addComment(String comment, int movieId, String userId,
       List<MoodRating> moodRatings) async {
-    final data = {"comment": comment, "movieID": movieID, "userID": userID};
+    final data = {"comment": comment, "movieId": movieId, "userId": userId};
+
     for (var m in moodRatings) {
       data[m.getMood().getMoodName()] = m.getRating();
+      _dbMovies.doc(movieId.toString()).update(
+          {m.getMood().getMoodName(): FieldValue.increment(m.getRating())});
     }
     _dbComments.add(data);
-
-    final docRef = _dbMovies.doc(movieID.toString());
-    await docRef.get().then(
-      (DocumentSnapshot doc) {
-        for (var m in moodRatings) {
-          _dbMovies.doc(movieID.toString()).set({
-            m.getMood().getMoodName():
-                doc.get(m.getMood().getMoodName()) + m.getRating(),
-          });
-        }
-      },
-      onError: (e) => print("Error completing: $e"),
-    );
   }
 
-  void editComment(Comment oldComment, String newComment, List<MoodRating> newRatings) async {
-    final refComment = _dbComments.doc(oldComment.getID());
+  void editComment(Comment oldComment, String newComment,
+      List<MoodRating> newRatings) async {
+    final refComment = _dbComments.doc(oldComment.getId());
 
     refComment.update({'comment': newComment});
 
     for (var m in newRatings) {
-        refComment.update({
-          m.getMood().getMoodName(): m.getRating()
-        });
-
+      refComment.update({m.getMood().getMoodName(): m.getRating()});
     }
 
-    final refMovie = _dbMovies.doc(oldComment.getMovieID().toString());
+    final refMovie = _dbMovies.doc(oldComment.getMovieId().toString());
     await refMovie.get().then(
-          (DocumentSnapshot doc) {
+      (DocumentSnapshot doc) {
         for (var m in newRatings) {
-          double oldRating = oldComment.getMoods().firstWhere((mood) => mood.getMood().getMoodName() == m.getMood().getMoodName()).getRating();
+          double oldRating = oldComment
+              .getMoods()
+              .firstWhere((mood) =>
+                  mood.getMood().getMoodName() == m.getMood().getMoodName())
+              .getRating();
 
           refMovie.update({
             m.getMood().getMoodName():
-            doc.get(m.getMood().getMoodName()) + m.getRating() - oldRating,
+                doc.get(m.getMood().getMoodName()) + m.getRating() - oldRating,
           });
         }
       },
       onError: (e) => print("Error completing: $e"),
     );
-
-
   }
 
   void deleteComment(Comment comment) {
-    _dbComments.doc(comment.getID()).delete();
+    _dbComments.doc(comment.getId()).delete();
 
-    final docRef = _dbMovies.doc(comment.getMovieID().toString());
-    docRef.get().then(
-      (DocumentSnapshot doc) {
-        for (var m in comment.getMoods()) {
-          _dbMovies.doc(comment.getMovieID().toString()).update({
-            m.getMood().getMoodName():
-                doc.get(m.getMood().getMoodName()) - m.getRating(),
-          });
-        }
-      },
-      onError: (e) => print("Error completing: $e"),
-    );
+    final docRef = _dbMovies.doc(comment.getMovieId().toString());
+    docRef.get().then((DocumentSnapshot doc) {
+      for (var m in comment.getMoods()) {
+        _dbMovies.doc(comment.getMovieId().toString()).update(
+            {m.getMood().getMoodName(): FieldValue.increment(-m.getRating())});
+      }
+    });
   }
 
   Future<List<Comment>> getMovieComments(int movieId) async {
     List<Comment> commentList = [];
-    await _dbComments.where("movieID", isEqualTo: movieId).get().then(
+    await _dbComments.where("movieId", isEqualTo: movieId).get().then(
       (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs) {
           List<MoodRating> moodRatings = [];
@@ -118,10 +102,10 @@ class FirestoreService {
               docSnapshot.data() as Map<String, dynamic>;
           String comment = values['comment'];
           values.remove('comment');
-          int movieId = values['movieID'];
-          values.remove('movieID');
-          String userId = values['userID'];
-          values.remove('userID');
+          int movieId = values['movieId'];
+          values.remove('movieId');
+          String userId = values['userId'];
+          values.remove('userId');
 
           for (var moodRating in values.entries) {
             Mood mood = globals.getMood(moodRating.key);
@@ -138,9 +122,9 @@ class FirestoreService {
     return commentList;
   }
 
-  Future<List<Comment>> getUserComments(String uID) async {
+  Future<List<Comment>> getUserComments(String uId) async {
     List<Comment> commentList = [];
-    await _dbComments.where("userID", isEqualTo: uID).get().then(
+    await _dbComments.where("userId", isEqualTo: uId).get().then(
       (querySnapshot) {
         for (var docSnapshot in querySnapshot.docs) {
           List<MoodRating> moodRatings = [];
@@ -148,10 +132,10 @@ class FirestoreService {
               docSnapshot.data() as Map<String, dynamic>;
           String comment = values['comment'];
           values.remove('comment');
-          int movieId = values['movieID'];
-          values.remove('movieID');
-          String userId = values['userID'];
-          values.remove('userID');
+          int movieId = values['movieId'];
+          values.remove('movieId');
+          String userId = values['userId'];
+          values.remove('userId');
 
           for (var moodRating in values.entries) {
             Mood mood = Mood(moodRating.key, 0, 0, 0);
@@ -171,47 +155,18 @@ class FirestoreService {
   Future<List<MoodRating>> getMovieRatings(int movieId) async {
     List<MoodRating> moodRatings = [];
 
-    await _dbMovies.where("movieID", isEqualTo: movieId).get().then(
-      (querySnapshot) {
-        for (var docSnapshot in querySnapshot.docs) {
-          Map<String, dynamic> values =
-              docSnapshot.data() as Map<String, dynamic>;
-          values.remove('movieID');
+    await _dbMovies.doc(movieId.toString()).get().then(
+      (DocumentSnapshot doc) {
+        final values = doc.data() as Map<String, dynamic>;
 
-          for (var moodRating in values.entries) {
-            Mood mood = globals.getMood(moodRating.key);
-            MoodRating currentMoodRating = MoodRating(mood, moodRating.value);
-            moodRatings.add(currentMoodRating);
-          }
+        for (var moodRating in values.entries) {
+          Mood mood = globals.getMood(moodRating.key);
+          MoodRating currentMoodRating = MoodRating(mood, moodRating.value);
+          moodRatings.add(currentMoodRating);
         }
       },
       onError: (e) => print("Error completing: $e"),
     );
     return moodRatings;
   }
-
-/*  Future<List<Comment>> getAllComments() async {
-    List<Comment> commentList = [];
-    await _dbComments.get().then(
-      (querySnapshot) {
-        print("Successfully completed");
-        for (var docSnapshot in querySnapshot.docs) {
-          String comment = docSnapshot.get('comment');
-          print('$comment \n');
-          int movieID = docSnapshot.get('movieID');
-          print('Movie ID => $movieID \n');
-          String userID = docSnapshot.get('userID');
-          print('User ID => $userID \n');
-          String id = docSnapshot.id;
-          print('ID => $id \n');
-
-          commentList.add(Comment(id, comment, movieID, userID));
-          print('List Length => ${commentList.length}');
-        }
-      },
-      onError: (e) => print("Error completing: $e"),
-    );
-    return commentList;
-  }
-  */
 }

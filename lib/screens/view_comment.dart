@@ -46,7 +46,7 @@ class _ViewCommentState extends State<ViewComment> {
     _moodRatings = _comment.getMoods()
       ..sort((a, b) =>
           a.getMood().getMoodName().compareTo(b.getMood().getMoodName()));
-    _isAuthor = _auth.getCurrentUid() == _comment.getUserID();
+    _isAuthor = _auth.getCurrentUid() == _comment.getUserId();
     _commentEdited = _comment.getComment();
     super.initState();
   }
