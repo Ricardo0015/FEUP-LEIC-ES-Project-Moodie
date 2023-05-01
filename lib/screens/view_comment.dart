@@ -212,7 +212,7 @@ class _ViewCommentState extends State<ViewComment> {
                                           textStyle: const TextStyle(
                                               fontSize: 16,
                                               fontFamily: 'Inter')),
-                                      onPressed: () async {
+                                      onPressed: () {
                                         if (_comment.getUserID() != _auth.getCurrentUid()) {
                                           setState(() {
                                             _errorMessage =
