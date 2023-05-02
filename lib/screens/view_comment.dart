@@ -208,11 +208,22 @@ class _ViewCommentState extends State<ViewComment> {
                                     TextButton.icon(
                                       style: TextButton.styleFrom(
                                           foregroundColor:
-                                              const Color(0xffCFB942),
+                                          const Color(0xffCFB942),
                                           textStyle: const TextStyle(
                                               fontSize: 16,
                                               fontFamily: 'Inter')),
-                                      onPressed: () {},
+                                      onPressed: () {
+                                        if (_comment.getUserID() != _auth.getCurrentUid()) {
+                                          setState(() {
+                                            _errorMessage =
+                                            'You are not authorized to delete this comment';
+                                          });
+                                          return;
+                                        }
+                                        _ffs.deleteComment(widget.comment);
+                                        _reloadComments();
+                                        Navigator.pop(context);
+                                      },
                                       icon: const Icon(
                                         Icons.delete_rounded,
                                       ),
