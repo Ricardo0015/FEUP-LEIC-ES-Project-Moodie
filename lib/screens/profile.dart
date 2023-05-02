@@ -57,6 +57,7 @@ class _ProfileState extends State<Profile> {
       return const CircularProgressIndicator();
     } else {
       return Container(
+          key: const Key("profileScreen"),
           decoration: const BoxDecoration(
               gradient: LinearGradient(colors: [
             Color(0xff6F1C54),
@@ -93,6 +94,7 @@ class _ProfileState extends State<Profile> {
               actions: [
                 Builder(
                   builder: (context) => IconButton(
+                    key: const Key("settingsButton"),
                     icon: const Icon(Icons.settings),
                     iconSize: 40.0,
                     color: Colors.white,
@@ -178,8 +180,12 @@ class _ProfileState extends State<Profile> {
                       Navigator.pop(context);
                     },
                   ),
-                   const Divider(color: Color.fromRGBO(112, 29, 83, 1), thickness: 1,),
+                  const Divider(
+                    color: Color.fromRGBO(112, 29, 83, 1),
+                    thickness: 1,
+                  ),
                   ListTile(
+                    key: const Key("logoutButton"),
                     leading: const Icon(
                       Icons.logout,
                       color: Color.fromRGBO(112, 29, 83, 1),
@@ -252,7 +258,8 @@ class _ProfileState extends State<Profile> {
                                         context,
                                         MaterialPageRoute(
                                             builder: (context) => Movie(
-                                                id: _listMovieComments[index]['id'],
+                                                id: _listMovieComments[index]
+                                                    ['id'],
                                                 tmdb: _tmdb,
                                                 fss: _fss)),
                                       );
@@ -277,7 +284,8 @@ class _ProfileState extends State<Profile> {
                                                     as ImageProvider<Object>
                                                 : NetworkImage(
                                                     _tmdb.buildBackdropUrl(
-                                                        _listMovieComments[index]
+                                                        _listMovieComments[
+                                                                index]
                                                             ['backdrop_path'])),
                                             fit: BoxFit.cover,
                                           ),
