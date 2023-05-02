@@ -29,7 +29,7 @@
 - IMDB API - As stated above, the API is necessary to use information from IMDB
 
 <p align="center" justify="center">
-  <img src=https://user-images.githubusercontent.com/114681434/225257424-b1d46e3f-1b2c-47bc-88e2-91d38a0b8028.png>
+  <img width="397" alt="image" src="https://user-images.githubusercontent.com/93601984/235799228-efc9d912-a331-47f5-8bc1-b2c53c8e6261.png">
 </p>
 
 
