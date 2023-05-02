@@ -213,7 +213,7 @@ class _ViewCommentState extends State<ViewComment> {
                                               fontSize: 16,
                                               fontFamily: 'Inter')),
                                       onPressed: () {
-                                        if (_comment.getUserID() != _auth.getCurrentUid()) {
+                                        if (_comment.getUserId() != _auth.getCurrentUid()) {
                                           setState(() {
                                             _errorMessage =
                                             'You are not authorized to delete this comment';
