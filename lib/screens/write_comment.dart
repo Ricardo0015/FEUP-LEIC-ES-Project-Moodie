@@ -201,10 +201,6 @@ class _WriteCommentState extends State<WriteComment> {
                               _errorMessage = 'Enter a valid comment';
                             });
                           } else {
-                            if ((await _ffs.getMovieComments(_movieId))
-                                .isEmpty) {
-                              _ffs.addMovie(_movieId, _moods);
-                            }
                             _ffs.addComment(_comment, _movieId,
                                 _auth.getCurrentUid()!, _moodRatings);
                             print(await _ffs.getMovieRatings(_movieId));
