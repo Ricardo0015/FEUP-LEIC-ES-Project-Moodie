@@ -8,6 +8,8 @@ import 'package:moodie/screens/write_comment.dart';
 import 'package:moodie/services/authentication/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/services/firestore_service.dart';
+import 'package:moodie/globals.dart' as globals;
+
 
 class Movie extends StatefulWidget {
   final int id;
@@ -51,12 +53,19 @@ class _MovieState extends State<Movie> {
     });
   }
 
+  void addMovie() async {
+    if(!(await _fss.isMovieInDatabase(_id))){
+      _fss.addMovie(_id, globals.moods);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
     _tmdb = widget.tmdb;
     _fss = widget.fss;
     _id = widget.id;
+    addMovie();
     loadComments();
   }
 
@@ -438,43 +447,46 @@ class _MovieState extends State<Movie> {
                                           );
                                         }
 
-                                        return Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceEvenly,
-                                          children: [
-                                            Builder(
-                                              builder: (context) => SizedBox(
-                                                height: 50,
-                                                width: 50,
-                                                child: IconButton(
-                                                  iconSize: 30,
-                                                  padding: EdgeInsets.zero,
-                                                  icon: Image.asset(
-                                                      './assets/images/avatar.png'),
-                                                  onPressed: () {
-                                                    Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            const ProfileLoginWrapper(),
-                                                      ),
-                                                    );
-                                                  },
+                                        return Padding(
+                                          padding: const EdgeInsets.all(5.0),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Builder(
+                                                builder: (context) => SizedBox(
+                                                  height: 50,
+                                                  width: 50,
+                                                  child: IconButton(
+                                                    iconSize: 30,
+                                                    padding: EdgeInsets.zero,
+                                                    icon: Image.asset(
+                                                        './assets/images/avatar.png'),
+                                                    onPressed: () {
+                                                      Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              const ProfileLoginWrapper(),
+                                                        ),
+                                                      );
+                                                    },
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                            const Text(
-                                              'Log in to write a comment',
-                                              softWrap: true,
-                                              textAlign: TextAlign.center,
-                                              style: TextStyle(
-                                                fontFamily: 'Josefin Sans',
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors.white,
-                                                fontSize: 22,
+                                              const Text(
+                                                'Log in to write a comment',
+                                                softWrap: true,
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                  fontFamily: 'Josefin Sans',
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.white,
+                                                  fontSize: 22,
+                                                ),
                                               ),
-                                            ),
-                                          ],
+                                            ],
+                                          ),
                                         );
                                       })()),
                                 ),
