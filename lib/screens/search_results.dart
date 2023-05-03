@@ -71,6 +71,7 @@ class _SearchResultsState extends State<SearchResults> {
       return const CircularProgressIndicator();
     } else {
       return Container(
+        key: const Key("resultsScreen"),
         decoration: const BoxDecoration(
           gradient: LinearGradient(
               begin: Alignment.topCenter,
@@ -94,6 +95,7 @@ class _SearchResultsState extends State<SearchResults> {
                 child: CupertinoScrollbar(
                   controller: _scrollController,
                   child: ListView.builder(
+                    key: const Key("resultsList"),
                     controller: _scrollController,
                     itemCount: _numMovies,
                     itemBuilder: (BuildContext context, index) {

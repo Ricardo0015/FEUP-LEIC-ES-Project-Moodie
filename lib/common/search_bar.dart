@@ -48,6 +48,7 @@ class _SearchBarState extends State<SearchBar> {
       child: SizedBox(
         height: 40,
         child: TextField(
+          key: const Key("searchBar"),
           controller: _controller,
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.only(top: 5.0),
@@ -72,6 +73,7 @@ class _SearchBarState extends State<SearchBar> {
               onPressed: _controller.clear,
             ),
             prefixIcon: IconButton(
+              key: const Key("searchButton"),
               icon: const Icon(
                 Icons.search,
                 color: Color.fromRGBO(112, 29, 83, 1),

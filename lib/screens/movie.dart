@@ -75,6 +75,7 @@ class _MovieState extends State<Movie> {
       return const CircularProgressIndicator();
     } else {
       return Container(
+        key: const Key("movieScreen"),
           decoration: const BoxDecoration(
               gradient: LinearGradient(colors: [
             Color(0xff6F1C54),
