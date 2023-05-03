@@ -189,7 +189,7 @@ class _HomepageState extends State<Homepage> {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, User? user});
 
 // This widget is the root of your application.
   @override
