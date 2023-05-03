@@ -85,21 +85,21 @@ void main() async{
 */
 /*
     group('Comment', () {
-      test('Comment ID should be "1"', () {
+      test('Comment Id should be "1"', () {
         var comment = Comment("1", "Very good", 7, "40");
-        expect(comment.getID(), "1");
+        expect(comment.getId(), "1");
       });
       test('Comment text should be "Very good"', (){
         var comment = Comment("1", "Very good", 7, "40");
         expect(comment.getComment(), "Very good");
       });
-      test('Comment movieID should be 7"', (){
+      test('Comment movieId should be 7"', (){
         var comment = Comment("1", "Very good", 7, "40");
-        expect(comment.getMovieID(), 7);
+        expect(comment.getMovieId(), 7);
       });
-      test('Comment userID should be "40"', (){
+      test('Comment userId should be "40"', (){
         var comment = Comment("1", "Very good", 7, "40");
-        expect(comment.getUserID(), "40");
+        expect(comment.getUserId(), "40");
       });
     });
 */

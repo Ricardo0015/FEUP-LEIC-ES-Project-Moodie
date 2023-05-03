@@ -1,27 +1,43 @@
 import 'package:moodie/models/mood_rating.dart';
 
-class Comment{
+class Comment {
   late String _id;
   late String _comment;
   late List<MoodRating> _moodRatings;
-  late int _movieID;
-  late String _userID;
+  late int _movieId;
+  late String _userId;
 
-  Comment(String id, String comment, List<MoodRating> moods, int movieID, String userID) {
+  Comment(String id, String comment, List<MoodRating> moods, int movieId,
+      String userId) {
     this._id = id;
     this._comment = comment;
     this._moodRatings = moods;
-    this._movieID = movieID;
-    this._userID = userID;
+    this._movieId = movieId;
+    this._userId = userId;
   }
 
-  String getID(){return _id;}
-  String getComment(){return _comment;}
-  List<MoodRating>getMoods(){return _moodRatings;}
-  int getMovieID(){return _movieID;}
-  String getUserID(){return _userID;}
+  String getId() {
+    return _id;
+  }
 
-  void printCommentInfo(){
-    print('$_id \n $_comment \n $_movieID \n $_userID \n');
+  String getComment() {
+    return _comment;
+  }
+
+  List<MoodRating> getMoods() {
+    return _moodRatings
+      ..sort((b, a) => (a.getRating().compareTo(b.getRating())));
+  }
+
+  int getMovieId() {
+    return _movieId;
+  }
+
+  String getUserId() {
+    return _userId;
+  }
+
+  void printCommentInfo() {
+    print('$_id \n $_comment \n $_movieId \n $_userId \n');
   }
 }

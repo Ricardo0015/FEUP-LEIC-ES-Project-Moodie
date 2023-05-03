@@ -28,10 +28,10 @@ class _ProfileState extends State<Profile> {
 
     //Remove duplicate movies
     final ids = <dynamic>{};
-    comments.retainWhere((c) => ids.add(c.getMovieID()));
+    comments.retainWhere((c) => ids.add(c.getMovieId()));
 
     for (var c in comments) {
-      Map movie = await _tmdb.getMovieDetails(c.getMovieID());
+      Map movie = await _tmdb.getMovieDetails(c.getMovieId());
       print(movie);
       movies.add(movie);
     }

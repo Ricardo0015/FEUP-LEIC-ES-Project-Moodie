@@ -1,3 +1,5 @@
+import 'dart:collection';
+
 import 'package:moodie/models/mood.dart';
 
 class MoodRating{

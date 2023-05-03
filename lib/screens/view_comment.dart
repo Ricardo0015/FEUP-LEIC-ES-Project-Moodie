@@ -46,7 +46,7 @@ class _ViewCommentState extends State<ViewComment> {
     _moodRatings = _comment.getMoods()
       ..sort((a, b) =>
           a.getMood().getMoodName().compareTo(b.getMood().getMoodName()));
-    _isAuthor = _auth.getCurrentUid() == _comment.getUserID();
+    _isAuthor = _auth.getCurrentUid() == _comment.getUserId();
     _commentEdited = _comment.getComment();
     super.initState();
   }
@@ -212,8 +212,8 @@ class _ViewCommentState extends State<ViewComment> {
                                           textStyle: const TextStyle(
                                               fontSize: 16,
                                               fontFamily: 'Inter')),
-                                      onPressed: () async {
-                                        if (_comment.getUserID() != _auth.getCurrentUid()) {
+                                      onPressed: () {
+                                        if (_comment.getUserId() != _auth.getCurrentUid()) {
                                           setState(() {
                                             _errorMessage =
                                             'You are not authorized to delete this comment';
