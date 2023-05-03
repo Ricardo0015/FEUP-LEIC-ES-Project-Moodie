@@ -1,20 +1,10 @@
 //to test this unit test, put this in file widget_test.dart
 
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/mockito.dart';
-import 'package:flutter/material.dart';
 import 'package:moodie/models/comment.dart';
-import 'package:moodie/main.dart';
 import 'package:moodie/models/mood.dart';
 import 'package:moodie/models/mood_rating.dart';
-import 'package:moodie/screens/movie.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:moodie/services/firestore_service.dart';
-import 'package:moodie/services/authentication/auth_service.dart';
-import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:moodie/firebase_options.dart';
+
 
 
 void main() async {
