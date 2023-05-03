@@ -10,7 +10,6 @@ import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/globals.dart' as globals;
 
-
 class Movie extends StatefulWidget {
   final int id;
   final TmdbService tmdb;
@@ -54,7 +53,7 @@ class _MovieState extends State<Movie> {
   }
 
   void addMovie() async {
-    if(!(await _fss.isMovieInDatabase(_id))){
+    if (!(await _fss.isMovieInDatabase(_id))) {
       _fss.addMovie(_id, globals.moods);
     }
   }
@@ -75,7 +74,7 @@ class _MovieState extends State<Movie> {
       return const CircularProgressIndicator();
     } else {
       return Container(
-        key: const Key("movieScreen"),
+          key: const Key("movieScreen"),
           decoration: const BoxDecoration(
               gradient: LinearGradient(colors: [
             Color(0xff6F1C54),
@@ -251,9 +250,11 @@ class _MovieState extends State<Movie> {
                                                     Positioned(
                                                       left: 0,
                                                       child: SizedBox(
-                                                        width: _moodRatings[
-                                                                    index]
-                                                                .getRating() *
+                                                        width: (_moodRatings[
+                                                                        index]
+                                                                    .getRating() /
+                                                                _listComments
+                                                                    .length) *
                                                             110 /
                                                             100,
                                                         height: 30.0,
@@ -327,9 +328,12 @@ class _MovieState extends State<Movie> {
                                                     Positioned(
                                                       left: 0,
                                                       child: SizedBox(
-                                                        width: _moodRatings[
-                                                                    index + 3]
-                                                                .getRating() *
+                                                        width: (_moodRatings[
+                                                                        index +
+                                                                            3]
+                                                                    .getRating() /
+                                                                _listComments
+                                                                    .length) *
                                                             110 /
                                                             100,
                                                         height: 30.0,
