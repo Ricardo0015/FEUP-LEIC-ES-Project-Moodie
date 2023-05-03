@@ -7,7 +7,7 @@
 - IMDB API - Refers to the IMDB analysis in order to use the movie data to be able to show it on the app
 
 <p align="center" justify="center">
-  <img src=https://user-images.githubusercontent.com/114681434/225259932-a32f49ff-1e71-4b5e-88dc-ba9be1a56e8a.png>
+  <img width="469" alt="image" src="https://user-images.githubusercontent.com/93601984/235800110-381da09c-9744-4b26-9c83-e4a415334a65.png">
 </p>
 
 
@@ -29,7 +29,7 @@
 - IMDB API - As stated above, the API is necessary to use information from IMDB
 
 <p align="center" justify="center">
-  <img src=https://user-images.githubusercontent.com/114681434/225257424-b1d46e3f-1b2c-47bc-88e2-91d38a0b8028.png>
+  <img width="397" alt="image" src="https://user-images.githubusercontent.com/93601984/235799228-efc9d912-a331-47f5-8bc1-b2c53c8e6261.png">
 </p>
 
 
