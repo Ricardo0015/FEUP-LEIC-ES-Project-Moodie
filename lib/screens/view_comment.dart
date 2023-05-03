@@ -46,7 +46,7 @@ class _ViewCommentState extends State<ViewComment> {
     _moodRatings = _comment.getMoods()
       ..sort((a, b) =>
           a.getMood().getMoodName().compareTo(b.getMood().getMoodName()));
-    _isAuthor = _auth.getCurrentUid() == _comment.getUserID();
+    _isAuthor = _auth.getCurrentUid() == _comment.getUserId();
     _commentEdited = _comment.getComment();
     super.initState();
   }
@@ -208,11 +208,22 @@ class _ViewCommentState extends State<ViewComment> {
                                     TextButton.icon(
                                       style: TextButton.styleFrom(
                                           foregroundColor:
-                                              const Color(0xffCFB942),
+                                          const Color(0xffCFB942),
                                           textStyle: const TextStyle(
                                               fontSize: 16,
                                               fontFamily: 'Inter')),
-                                      onPressed: () {},
+                                      onPressed: () {
+                                        if (_comment.getUserId() != _auth.getCurrentUid()) {
+                                          setState(() {
+                                            _errorMessage =
+                                            'You are not authorized to delete this comment';
+                                          });
+                                          return;
+                                        }
+                                        _ffs.deleteComment(widget.comment);
+                                        _reloadComments();
+                                        Navigator.pop(context);
+                                      },
                                       icon: const Icon(
                                         Icons.delete_rounded,
                                       ),

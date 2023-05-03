@@ -46,4 +46,15 @@ As positives, we furthered our knowledge, althought not the whole team is well v
 
 ![image](https://user-images.githubusercontent.com/93883163/228924454-3154ac03-f698-4ff3-b553-2659ba1cbb1a.png)
 
+This iteration we continued to suffer a bit from slow progress:
+- As in the previous iteration, the division of labor should be more organized and balanced, since some had much more work than others
+- Some of us took on assignments that depended on the progress of other teammates who not only took a long time to do, but also delivered with some mistakes, causing other teammates to have to tinker with their work, which slowed down the progress
+
+For our next iterations, we hope to have our release done sooner, and adjust our work pace, as some people finished their tasks pretty quickly.
+
+As positives, we have deepened our knowledge and now the team is more aware of the technologies used and has more experience working with them.
+
+### Final Board:
+
+![image](https://user-images.githubusercontent.com/114681434/235892452-f8ac5f5d-00c5-4cb9-bbd5-18c858db11ec.png)
 
