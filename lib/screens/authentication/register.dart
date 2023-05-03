@@ -24,6 +24,7 @@ class _RegisterState extends State<Register> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: const Key("signUpScreen"),
       decoration: const BoxDecoration(
           gradient: LinearGradient(colors: [
         Color(0xff6F1C54),
@@ -97,6 +98,7 @@ class _RegisterState extends State<Register> {
                           SizedBox(
                             height: MediaQuery.of(context).size.height * 0.05,
                             child: TextFormField(
+                              key: const Key("emailField"),
                               onChanged: (val) {
                                 setState(() => email = val);
                                 setState(() {
@@ -153,6 +155,7 @@ class _RegisterState extends State<Register> {
                           SizedBox(
                             height: MediaQuery.of(context).size.height * 0.05,
                             child: TextFormField(
+                              key: const Key("usernameField"),
                               onChanged: (val) {
                                 setState(() => username = val);
                                 setState(() {
@@ -209,6 +212,7 @@ class _RegisterState extends State<Register> {
                           SizedBox(
                             height: MediaQuery.of(context).size.height * 0.05,
                             child: TextFormField(
+                              key: const Key("passwordField"),
                               onChanged: (val) {
                                 setState(() => password = val);
                                 setState(() {
@@ -266,6 +270,7 @@ class _RegisterState extends State<Register> {
                           SizedBox(
                             height: MediaQuery.of(context).size.height * 0.05,
                             child: TextFormField(
+                              key: const Key("confirmPasswordField"),
                               onChanged: (val) {
                                 setState(() => confirmPassword = val);
                                 setState(() {

@@ -317,6 +317,7 @@ class _LoginState extends State<Login> {
                   ),
                 ),
                 ElevatedButton(
+                  key: const Key("signUpButton"),
                   style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),

@@ -47,14 +47,15 @@ class FirestoreService {
     }
     _dbComments.add(data);
 
-    final docRef = _dbMovies.doc(movieID.toString());
-    await docRef.get().then(
-      (DocumentSnapshot doc) {
-        for (var m in moodRatings) {
-          _dbMovies.doc(movieID.toString()).set({
-            m.getMood().getMoodName():
-                doc.get(m.getMood().getMoodName()) + m.getRating(),
-          });
+    await _dbMovies.where("id", isEqualTo: movieID).get().then(
+          (querySnapshot) {
+        for (var docSnapshot in querySnapshot.docs) {
+          for (var m in moodRatings) {
+            _dbMovies.doc(movieID.toString()).set({
+              m.getMood().getMoodName():
+              docSnapshot.get(m.getMood().getMoodName()) + m.getRating(),
+            });
+          }
         }
       },
       onError: (e) => print("Error completing: $e"),
