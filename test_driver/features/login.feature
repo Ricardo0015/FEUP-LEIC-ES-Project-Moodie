@@ -10,6 +10,11 @@ Feature: Login checks - The login feature should react appropriately given an in
     And I fill the "passwordField" field with "<validPassword>"
     And I tap the "submitLoginButton" button
     Then I have "Homepage" on screen
+    Then I tap the "loginButton" button
+    Then I wait until the "profileScreen" is present
+    Then I tap the "settingsButton" button
+    Then I tap the "logoutButton" button
+
     Examples:
       | validEmail             | validPassword |
       | myemail@gmail.com      | mypassword    |
