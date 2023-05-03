@@ -8,6 +8,8 @@ import 'package:moodie/screens/write_comment.dart';
 import 'package:moodie/services/authentication/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/services/firestore_service.dart';
+import 'package:moodie/globals.dart' as globals;
+
 
 class Movie extends StatefulWidget {
   final int id;
@@ -29,6 +31,7 @@ class _MovieState extends State<Movie> {
   List<Comment> _listComments = [];
   int _numComments = 20;
   Map _info = {};
+  List<MoodRating> _moodRatings = [];
   bool _loading = true;
   late int _id;
   late TmdbService _tmdb;
@@ -38,20 +41,21 @@ class _MovieState extends State<Movie> {
   void loadComments() async {
     Map result = (await _tmdb.getMovieDetails(_id));
     List<Comment> result2 = (await _fss.getMovieComments(_id));
-
+    List<MoodRating> result3 = (await _fss.getMovieRatings(_id))
+      ..sort((a, b) =>
+          a.getMood().getMoodName().compareTo(b.getMood().getMoodName()));
     setState(() {
       _info = result;
       _listComments = result2;
+      _moodRatings = result3;
       _loading = false;
       _numComments = 20 < _listComments.length ? 20 : _listComments.length;
     });
+  }
 
-    for (Comment c in _listComments) {
-      c.printCommentInfo();
-      for (MoodRating m in c.getMoods()) {
-        print(m.getMood().getMoodName() + ' ');
-        print(m.getRating());
-      }
+  void addMovie() async {
+    if(!(await _fss.isMovieInDatabase(_id))){
+      _fss.addMovie(_id, globals.moods);
     }
   }
 
@@ -61,6 +65,7 @@ class _MovieState extends State<Movie> {
     _tmdb = widget.tmdb;
     _fss = widget.fss;
     _id = widget.id;
+    addMovie();
     loadComments();
   }
 
@@ -137,374 +142,557 @@ class _MovieState extends State<Movie> {
                       : Image.network(
                           'https://image.tmdb.org/t/p/w500${_info['backdrop_path']}',
                           fit: BoxFit.cover)),
-              Padding(
-                  padding: const EdgeInsets.only(top: 210),
-                  child: Container(
-                      padding: const EdgeInsets.all(20.0),
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                            colors: [
-                              Color(0xff6F1C54),
-                              Color(0xff6F1C54),
-                              Color(0xff4A1D3A),
-                              Color(0xff281E26),
-                            ],
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter),
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(20.0),
-                          topRight: Radius.circular(20.0),
-                        ),
-                      ),
-                      child: Column(children: [
-                        Padding(
-                          padding:
-                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 10.0),
-                          child: Text(
-                            '${_info['title']}',
-                            softWrap: true,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              fontFamily: 'Josefin Sans',
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                              fontSize: 40,
-                            ),
-                          ),
-                        ),
-                        Container(
-                          padding:
-                              const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20.0),
-                            color: const Color(0xff923872),
-                          ),
-                          child: Padding(
-                              padding: const EdgeInsets.all(15),
-                              child: SizedBox(
-                                height:
-                                    MediaQuery.of(context).size.height * 0.15,
-                                child: SingleChildScrollView(
-                                  scrollDirection: Axis.vertical,
-                                  child: Text(
-                                    '${_info['overview']}',
-                                    softWrap: true,
-                                    style: const TextStyle(
-                                      fontFamily: 'Josefin Sans',
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 20,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ),
-                              )),
-                        ),
-                        /*
-                          Padding(
-                            padding: const EdgeInsets.only(top: 25),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                Container(
-                                  width: 110,
-                                  padding: const EdgeInsets.only(
-                                      left: 15.0, right: 15.0),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(15.0),
-                                    color: const Color(0xff923872),
-                                  ),
-                                  child: const Padding(
-                                    padding: EdgeInsets.fromLTRB(0, 15, 0, 15),
-                                    child: Text(
-                                      'Poggers',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        fontFamily: 'Josefin Sans',
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 18,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                Container(
-                                  width: 110,
-                                  padding: const EdgeInsets.only(
-                                      left: 15.0, right: 15.0),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(15.0),
-                                    color: const Color(0xff923872),
-                                  ),
-                                  child: const Padding(
-                                    padding: EdgeInsets.fromLTRB(0, 15, 0, 15),
-                                    child: Text(
-                                      'Gorey',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        fontFamily: 'Josefin Sans',
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 18,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                Container(
-                                  width: 110,
-                                  padding: const EdgeInsets.only(
-                                      left: 15.0, right: 15.0),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(15.0),
-                                    color: const Color(0xff923872),
-                                  ),
-                                  child: const Padding(
-                                    padding: EdgeInsets.fromLTRB(0, 15, 0, 15),
-                                    child: Text(
-                                      'Sad',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        fontFamily: 'Josefin Sans',
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 18,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),*/
-                        Container(
-                          decoration: const BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(
-                                color: Color(0xff923872),
-                                width: 2.5,
+              Flex(direction: Axis.vertical, children: [
+                Expanded(
+                    child: Padding(
+                        padding: const EdgeInsets.only(top: 210),
+                        child: Container(
+                            padding: const EdgeInsets.all(20.0),
+                            decoration: const BoxDecoration(
+                              gradient: LinearGradient(
+                                  colors: [
+                                    Color(0xff6F1C54),
+                                    Color(0xff6F1C54),
+                                    Color(0xff4A1D3A),
+                                    Color(0xff281E26),
+                                  ],
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter),
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(20.0),
+                                topRight: Radius.circular(20.0),
                               ),
                             ),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 20, bottom: 10),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                Builder(
-                                  builder: (context) => SizedBox(
-                                    height: 50,
-                                    width: 50,
-                                    child: IconButton(
-                                      iconSize: 30,
-                                      padding: EdgeInsets.zero,
-                                      icon: Image.asset(
-                                          './assets/images/avatar.png'),
-                                      onPressed: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) => const ProfileLoginWrapper(),
-                                          ),
-                                        );
-                                      },
-                                    ),
+                            child: Column(children: [
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(
+                                    10.0, 5.0, 10.0, 10.0),
+                                child: Text(
+                                  '${_info['title']}',
+                                  softWrap: true,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontFamily: 'Josefin Sans',
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
+                                    fontSize: 40,
                                   ),
                                 ),
-                                SizedBox(
-                                  height: 40,
-                                  width: 230,
-                                  child: TextField(
-                                    decoration: InputDecoration(
-                                      contentPadding:
-                                          const EdgeInsets.only(left: 10.0),
-                                      border: OutlineInputBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(10.0),
-                                        borderSide: const BorderSide(
-                                          width: 0,
-                                          style: BorderStyle.none,
-                                        ),
-                                      ),
-                                      filled: true,
-                                      fillColor: const Color(0xff923872),
-                                      hintText: 'Write a comment',
-                                      hintStyle: const TextStyle(
-                                        fontFamily: 'Josefin Sans',
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ),
-                                ),
+                              ),
+                              Expanded(
+                                  child: SingleChildScrollView(
+                                      child: Column(children: [
                                 Container(
-                                  height: 40,
-                                  width: 40,
+                                  padding: const EdgeInsets.fromLTRB(
+                                      10.0, 5.0, 10.0, 5.0),
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
+                                    borderRadius: BorderRadius.circular(20.0),
                                     color: const Color(0xff923872),
                                   ),
-                                  child: IconButton(
-                                    color: Colors.white,
-                                    icon: const Icon(Icons.shortcut),
-                                    onPressed: () {
-                                      if (_auth.isLoggedIn()) {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  WriteComment(
-                                                    ffs: _fss,
-                                                    movieId: _id,
-                                                    reloadComments:
-                                                        loadComments,
-                                                  )),
-                                        );
-                                      } else {
-                                        showDialog<String>(
-                                          context: context,
-                                          builder: (BuildContext context) =>
-                                              AlertDialog(
-                                            title: const Text('Log In'),
-                                            content: const Text(
-                                                'Only logged in users can leave a comment!'),
-                                            actions: <Widget>[
-                                              TextButton(
-                                                onPressed: () => Navigator.pop(
-                                                    context, 'OK'),
-                                                child: const Text('OK'),
-                                              ),
-                                            ],
-                                          ),
-                                        );
-                                      }
-                                    },
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                            child: ListView.builder(
-                                padding: const EdgeInsets.only(top: 15),
-                                itemCount: _numComments,
-                                itemBuilder: (BuildContext context, index) {
-                                  return Padding(
-                                      padding:
-                                          const EdgeInsets.only(bottom: 15),
+                                  child: Padding(
+                                      padding: const EdgeInsets.all(15),
                                       child: Container(
-                                        decoration: const BoxDecoration(
-                                          borderRadius: BorderRadius.only(
-                                            topLeft: Radius.circular(50.0),
-                                            topRight: Radius.circular(20.0),
-                                            bottomLeft: Radius.circular(50.0),
-                                            bottomRight: Radius.circular(20.0),
-                                          ),
-                                          color: Color(0xff923872),
+                                        constraints: BoxConstraints(
+                                          maxHeight: MediaQuery.of(context)
+                                                  .size
+                                                  .height *
+                                              0.15,
                                         ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                              top: 5, bottom: 5),
-                                          child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.spaceEvenly,
-                                              children: [
-                                                Builder(
-                                                  builder: (context) =>
-                                                      SizedBox(
-                                                    height: 50,
-                                                    width: 50,
-                                                    child: IconButton(
-                                                      iconSize: 30,
-                                                      padding: EdgeInsets.zero,
-                                                      icon: Image.asset(
-                                                          './assets/images/avatar.png'),
-                                                      onPressed: () {
-                                                        Navigator.push(
-                                                          context,
-                                                          MaterialPageRoute(
-                                                            builder: (context) => _auth
-                                                                    .isLoggedIn()
-                                                                ? const Profile()
-                                                                : const ProfileLoginWrapper(),
-                                                          ),
-                                                        );
-                                                      },
+                                        child: SingleChildScrollView(
+                                          scrollDirection: Axis.vertical,
+                                          child: Text(
+                                            '${_info['overview']}',
+                                            softWrap: true,
+                                            style: const TextStyle(
+                                              fontFamily: 'Josefin Sans',
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 20,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                      )),
+                                ),
+                                SizedBox(
+                                    height: 60,
+                                    child: ListView.builder(
+                                        scrollDirection: Axis.horizontal,
+                                        padding: EdgeInsets.zero,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        shrinkWrap: true,
+                                        itemCount: 3,
+                                        itemBuilder:
+                                            (BuildContext context, index) {
+                                          return Padding(
+                                              padding: const EdgeInsets.only(
+                                                  left: 5, right: 5),
+                                              child: Stack(
+                                                  alignment:
+                                                      AlignmentDirectional
+                                                          .center,
+                                                  children: [
+                                                    SizedBox(
+                                                      width: 110.0,
+                                                      height: 30.0,
+                                                      child: DecoratedBox(
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(
+                                                                      15.0),
+                                                          color: const Color(
+                                                              0xff923872),
+                                                        ),
+                                                      ),
                                                     ),
+                                                    Positioned(
+                                                      left: 0,
+                                                      child: SizedBox(
+                                                        width: _moodRatings[
+                                                                    index]
+                                                                .getRating() *
+                                                            110 /
+                                                            100,
+                                                        height: 30.0,
+                                                        child: DecoratedBox(
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        15.0),
+                                                            color: Color(
+                                                                _moodRatings[
+                                                                        index]
+                                                                    .getMood()
+                                                                    .getLightColor()),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    Text(
+                                                      _moodRatings[index]
+                                                          .getMood()
+                                                          .getMoodName(),
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: const TextStyle(
+                                                        fontFamily:
+                                                            'Josefin Sans',
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        fontSize: 15,
+                                                        color: Colors.white,
+                                                      ),
+                                                    ),
+                                                  ]));
+                                        })),
+                                SizedBox(
+                                    height: 30,
+                                    child: ListView.builder(
+                                        scrollDirection: Axis.horizontal,
+                                        padding: EdgeInsets.zero,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        shrinkWrap: true,
+                                        itemCount: 2,
+                                        itemBuilder:
+                                            (BuildContext context, index) {
+                                          return Padding(
+                                              padding: const EdgeInsets.only(
+                                                  left: 5, right: 5),
+                                              child: Stack(
+                                                  alignment:
+                                                      AlignmentDirectional
+                                                          .center,
+                                                  children: [
+                                                    SizedBox(
+                                                      width: 110.0,
+                                                      height: 30.0,
+                                                      child: DecoratedBox(
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(
+                                                                      15.0),
+                                                          color: const Color(
+                                                              0xff923872),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    Positioned(
+                                                      left: 0,
+                                                      child: SizedBox(
+                                                        width: _moodRatings[
+                                                                    index + 3]
+                                                                .getRating() *
+                                                            110 /
+                                                            100,
+                                                        height: 30.0,
+                                                        child: DecoratedBox(
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        15.0),
+                                                            color: Color(
+                                                                _moodRatings[
+                                                                        index +
+                                                                            3]
+                                                                    .getMood()
+                                                                    .getLightColor()),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    Text(
+                                                      _moodRatings[index + 3]
+                                                          .getMood()
+                                                          .getMoodName(),
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: const TextStyle(
+                                                        fontFamily:
+                                                            'Josefin Sans',
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        fontSize: 15,
+                                                        color: Colors.white,
+                                                      ),
+                                                    ),
+                                                  ]));
+                                        })),
+                                Container(
+                                  decoration: const BoxDecoration(
+                                    border: Border(
+                                      bottom: BorderSide(
+                                        color: Color(0xff923872),
+                                        width: 2.5,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 10, bottom: 10),
+                                      child: (() {
+                                        if (_auth.isLoggedIn()) {
+                                          return Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceEvenly,
+                                            children: [
+                                              Builder(
+                                                builder: (context) => SizedBox(
+                                                  height: 50,
+                                                  width: 50,
+                                                  child: IconButton(
+                                                    iconSize: 30,
+                                                    padding: EdgeInsets.zero,
+                                                    icon: Image.asset(
+                                                        './assets/images/avatar.png'),
+                                                    onPressed: () {
+                                                      Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              const ProfileLoginWrapper(),
+                                                        ),
+                                                      );
+                                                    },
                                                   ),
                                                 ),
-                                                InkWell(
-                                                  onTap: () {
+                                              ),
+                                              const Text(
+                                                'Write a comment',
+                                                softWrap: true,
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                  fontFamily: 'Josefin Sans',
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.white,
+                                                  fontSize: 22,
+                                                ),
+                                              ),
+                                              Container(
+                                                height: 40,
+                                                width: 40,
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                  color:
+                                                      const Color(0xff923872),
+                                                ),
+                                                child: IconButton(
+                                                  color: Colors.white,
+                                                  icon: const Icon(Icons.add),
+                                                  onPressed: () {
                                                     Navigator.push(
                                                       context,
                                                       MaterialPageRoute(
                                                           builder: (context) =>
-                                                              ViewComment(
-                                                                  comment:
-                                                                      _listComments[
-                                                                          index],
-                                                                  ffs: _fss,
-                                                                  movieId:
-                                                                      widget.id,
-                                                                  reloadComments:
-                                                                      loadComments)),
+                                                              WriteComment(
+                                                                ffs: _fss,
+                                                                movieId: _id,
+                                                                reloadComments:
+                                                                    loadComments,
+                                                              )),
                                                     );
                                                   },
-                                                  child: Container(
-                                                    padding: const EdgeInsets
-                                                            .fromLTRB(
-                                                        10.0, 5.0, 10.0, 5.0),
-                                                    decoration: BoxDecoration(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              20.0),
-                                                      color: const Color(
-                                                          0xff6F1C54),
-                                                    ),
-                                                    child: Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(15),
-                                                        child: Container(
-                                                          width: MediaQuery.of(
-                                                                      context)
-                                                                  .size
-                                                                  .width *
-                                                              0.6,
-                                                          constraints:
-                                                              BoxConstraints(
-                                                            maxHeight: MediaQuery.of(
-                                                                        context)
-                                                                    .size
-                                                                    .height *
-                                                                0.1,
-                                                          ),
-                                                          child: SingleChildScrollView(
-                                                              scrollDirection:
-                                                            Axis.vertical,
-                                                              child: Text(
-                                                          '${_listComments[index].getComment()}',
-                                                          softWrap: true,
-                                                          style:
-                                                              const TextStyle(
-                                                            fontFamily:
-                                                                'Josefin Sans',
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold,
-                                                            fontSize: 20,
-                                                            color: Colors
-                                                                .white,
-                                                          ),
-                                                              ),
-                                                            ),
-                                                        )),
+                                                ),
+                                              ),
+                                            ],
+                                          );
+                                        }
+
+                                        return Padding(
+                                          padding: const EdgeInsets.all(5.0),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Builder(
+                                                builder: (context) => SizedBox(
+                                                  height: 50,
+                                                  width: 50,
+                                                  child: IconButton(
+                                                    iconSize: 30,
+                                                    padding: EdgeInsets.zero,
+                                                    icon: Image.asset(
+                                                        './assets/images/avatar.png'),
+                                                    onPressed: () {
+                                                      Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              const ProfileLoginWrapper(),
+                                                        ),
+                                                      );
+                                                    },
                                                   ),
                                                 ),
-                                              ]),
-                                        ),
-                                      ));
-                                }))
-                      ]))),
+                                              ),
+                                              const Text(
+                                                'Log in to write a comment',
+                                                softWrap: true,
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                  fontFamily: 'Josefin Sans',
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.white,
+                                                  fontSize: 22,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                      })()),
+                                ),
+                                ListView.builder(
+                                    padding: const EdgeInsets.only(top: 15),
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    shrinkWrap: true,
+                                    itemCount: _numComments,
+                                    itemBuilder: (BuildContext context, index) {
+                                      return Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceEvenly,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Builder(
+                                              builder: (context) => SizedBox(
+                                                height: 50,
+                                                width: 50,
+                                                child: IconButton(
+                                                  iconSize: 30,
+                                                  padding: EdgeInsets.zero,
+                                                  icon: Image.asset(
+                                                      './assets/images/avatar.png'),
+                                                  onPressed: () {
+                                                    Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                        builder: (context) => _auth
+                                                                .isLoggedIn()
+                                                            ? const Profile()
+                                                            : const ProfileLoginWrapper(),
+                                                      ),
+                                                    );
+                                                  },
+                                                ),
+                                              ),
+                                            ),
+                                            Padding(
+                                                padding: const EdgeInsets.only(
+                                                    bottom: 15),
+                                                child: Container(
+                                                    decoration:
+                                                        const BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.all(
+                                                        Radius.circular(20.0),
+                                                      ),
+                                                      color: Color(0xff923872),
+                                                    ),
+                                                    child: Padding(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              5.0),
+                                                      child: Column(children: [
+                                                        Padding(
+                                                            padding:
+                                                                const EdgeInsets
+                                                                        .only(
+                                                                    bottom:
+                                                                        5.0),
+                                                            child: InkWell(
+                                                              onTap: () {
+                                                                Navigator.push(
+                                                                  context,
+                                                                  MaterialPageRoute(
+                                                                      builder: (context) => ViewComment(
+                                                                          comment: _listComments[
+                                                                              index],
+                                                                          ffs:
+                                                                              _fss,
+                                                                          movieId: widget
+                                                                              .id,
+                                                                          reloadComments:
+                                                                              loadComments)),
+                                                                );
+                                                              },
+                                                              child: Container(
+                                                                padding:
+                                                                    const EdgeInsets
+                                                                            .fromLTRB(
+                                                                        10.0,
+                                                                        5.0,
+                                                                        10.0,
+                                                                        5.0),
+                                                                decoration:
+                                                                    BoxDecoration(
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              20.0),
+                                                                  color: const Color(
+                                                                      0xff6F1C54),
+                                                                ),
+                                                                child: Padding(
+                                                                    padding:
+                                                                        const EdgeInsets.all(
+                                                                            15),
+                                                                    child:
+                                                                        Container(
+                                                                      width: MediaQuery.of(context)
+                                                                              .size
+                                                                              .width *
+                                                                          0.6,
+                                                                      constraints:
+                                                                          BoxConstraints(
+                                                                        maxHeight:
+                                                                            MediaQuery.of(context).size.height *
+                                                                                0.1,
+                                                                      ),
+                                                                      child:
+                                                                          SingleChildScrollView(
+                                                                        scrollDirection:
+                                                                            Axis.vertical,
+                                                                        child:
+                                                                            Text(
+                                                                          '${_listComments[index].getComment()}',
+                                                                          softWrap:
+                                                                              true,
+                                                                          style:
+                                                                              const TextStyle(
+                                                                            fontFamily:
+                                                                                'Josefin Sans',
+                                                                            fontWeight:
+                                                                                FontWeight.bold,
+                                                                            fontSize:
+                                                                                20,
+                                                                            color:
+                                                                                Colors.white,
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                    )),
+                                                              ),
+                                                            )),
+                                                        SizedBox(
+                                                            height: 30,
+                                                            child: ListView
+                                                                .builder(
+                                                                    scrollDirection:
+                                                                        Axis
+                                                                            .horizontal,
+                                                                    padding:
+                                                                        EdgeInsets
+                                                                            .zero,
+                                                                    physics:
+                                                                        const NeverScrollableScrollPhysics(),
+                                                                    shrinkWrap:
+                                                                        true,
+                                                                    itemCount:
+                                                                        3,
+                                                                    itemBuilder:
+                                                                        (BuildContext
+                                                                                ctx,
+                                                                            idx) {
+                                                                      return Padding(
+                                                                          padding: const EdgeInsets.only(
+                                                                              left:
+                                                                                  5,
+                                                                              right:
+                                                                                  5),
+                                                                          child:
+                                                                              Stack(alignment: AlignmentDirectional.center, children: [
+                                                                            SizedBox(
+                                                                              width: 80.0,
+                                                                              height: 28.0,
+                                                                              child: DecoratedBox(
+                                                                                decoration: BoxDecoration(
+                                                                                  borderRadius: BorderRadius.circular(15.0),
+                                                                                  color: const Color(0xff6F1C54),
+                                                                                ),
+                                                                              ),
+                                                                            ),
+                                                                            Positioned(
+                                                                              left: 0,
+                                                                              child: SizedBox(
+                                                                                width: _listComments[index].getMoods()[idx].getRating() * 80 / 100,
+                                                                                height: 28.0,
+                                                                                child: DecoratedBox(
+                                                                                  decoration: BoxDecoration(
+                                                                                    borderRadius: BorderRadius.circular(15.0),
+                                                                                    color: Color(_listComments[index].getMoods()[idx].getMood().getLightColor()),
+                                                                                  ),
+                                                                                ),
+                                                                              ),
+                                                                            ),
+                                                                            Text(
+                                                                              _listComments[index].getMoods()[idx].getMood().getMoodName(),
+                                                                              textAlign: TextAlign.center,
+                                                                              style: const TextStyle(
+                                                                                fontFamily: 'Josefin Sans',
+                                                                                fontWeight: FontWeight.bold,
+                                                                                fontSize: 15,
+                                                                                color: Colors.white,
+                                                                              ),
+                                                                            ),
+                                                                          ]));
+                                                                    })),
+                                                      ]),
+                                                    )))
+                                          ]);
+                                    })
+                              ]))),
+                            ]))))
+              ])
             ]),
           ));
     }
