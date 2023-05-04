@@ -64,7 +64,7 @@ As positives, we have deepened our knowledge and now the team is more aware of t
 
 ### Initial Board:
 
-![image](https://user-images.githubusercontent.com/93883163/236263640-260acbb8-5bba-42ba-989c-8b431bc65c7f.png)
+![image](https://user-images.githubusercontent.com/93883163/236287746-9f2d8fd7-6e14-4fba-88f5-af0fad27cf84.png)
 
 This iteration we finished one of the more intersectional features so far, and our group organized well to accomplish it. We also feel more confident in our technical abilities and that they doen't hold us back as much.
 
