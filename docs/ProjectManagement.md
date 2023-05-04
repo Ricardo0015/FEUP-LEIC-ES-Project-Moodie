@@ -59,7 +59,6 @@ As positives, we have deepened our knowledge and now the team is more aware of t
 ![image](https://user-images.githubusercontent.com/114681434/235892452-f8ac5f5d-00c5-4cb9-bbd5-18c858db11ec.png)
 
 
-
 ## Retrospective Increment #3
 
 ### Initial Board:
@@ -74,5 +73,12 @@ However, the end of out iterations is still not well organized, and a lot of wor
 ### Final Board:
 
 ![image](https://user-images.githubusercontent.com/93883163/236263014-7f371be0-7553-44fd-89af-9ddba93757fe.png)
+
+
+## Retrospective Increment #4
+
+### Initial Board
+
+![image](https://user-images.githubusercontent.com/93883163/236290915-e251faa1-56cf-4d77-abce-5260efddaa8e.png)
 
 
