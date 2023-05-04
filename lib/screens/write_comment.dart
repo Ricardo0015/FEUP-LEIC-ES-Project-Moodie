@@ -234,6 +234,7 @@ class _WriteCommentState extends State<WriteComment> {
                               _moodRatings[index].getMood().getMediumColor()),
                           activeTrackColor: Color(
                               _moodRatings[index].getMood().getLightColor()),
+                          disabledActiveTrackColor: Colors.white,
                           thumbShape: const RoundSliderThumbShape(
                               enabledThumbRadius: 21),
                           trackHeight: 40,

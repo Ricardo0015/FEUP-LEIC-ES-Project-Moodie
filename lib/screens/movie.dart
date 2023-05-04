@@ -250,11 +250,12 @@ class _MovieState extends State<Movie> {
                                                     Positioned(
                                                       left: 0,
                                                       child: SizedBox(
-                                                        width: (_moodRatings[
-                                                                        index]
-                                                                    .getRating() /
-                                                                _listComments
-                                                                    .length) *
+                                                        width: _listComments.isEmpty
+                                                            ? 0
+                                                            : (_moodRatings[index]
+                                                            .getRating() /
+                                                            _listComments
+                                                                .length) *
                                                             110 /
                                                             100,
                                                         height: 30.0,
@@ -328,14 +329,15 @@ class _MovieState extends State<Movie> {
                                                     Positioned(
                                                       left: 0,
                                                       child: SizedBox(
-                                                        width: (_moodRatings[
-                                                                        index +
+                                                        width: _listComments.isEmpty
+                                                            ? 0
+                                                            : (_moodRatings[index +
                                                                             3]
-                                                                    .getRating() /
-                                                                _listComments
-                                                                    .length) *
-                                                            110 /
-                                                            100,
+                                                                        .getRating() /
+                                                                    _listComments
+                                                                        .length) *
+                                                                110 /
+                                                                100,
                                                         height: 30.0,
                                                         child: DecoratedBox(
                                                           decoration:
@@ -609,7 +611,7 @@ class _MovieState extends State<Movie> {
                                                                             Axis.vertical,
                                                                         child:
                                                                             Text(
-                                                                          '${_listComments[index].getComment()}',
+                                                                          _listComments[index].getComment(),
                                                                           softWrap:
                                                                               true,
                                                                           style:
