@@ -58,3 +58,27 @@ As positives, we have deepened our knowledge and now the team is more aware of t
 
 ![image](https://user-images.githubusercontent.com/114681434/235892452-f8ac5f5d-00c5-4cb9-bbd5-18c858db11ec.png)
 
+
+## Retrospective Increment #3
+
+### Initial Board:
+
+![image](https://user-images.githubusercontent.com/93883163/236287746-9f2d8fd7-6e14-4fba-88f5-af0fad27cf84.png)
+
+This iteration we finished one of the more intersectional features so far, and our group organized well to accomplish it. We also feel more confident in our technical abilities and that they doen't hold us back as much.
+
+However, the end of out iterations is still not well organized, and a lot of work is pushed back until the last minute. We hope to, in the future, work as a group to finish our work sooner and properly test it, especially as the last iteration is approaching.
+
+
+### Final Board:
+
+![image](https://user-images.githubusercontent.com/93883163/236263014-7f371be0-7553-44fd-89af-9ddba93757fe.png)
+
+
+## Retrospective Increment #4
+
+### Initial Board
+
+![image](https://user-images.githubusercontent.com/93883163/236290915-e251faa1-56cf-4d77-abce-5260efddaa8e.png)
+
+
