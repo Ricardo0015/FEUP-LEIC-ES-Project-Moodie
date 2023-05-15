@@ -9,3 +9,5 @@ final List<Mood> moods = [
 ]..sort((a, b) => a.getMoodName().compareTo(b.getMoodName()));
 
 Mood getMood(String moodName) => moods.firstWhere((mood) => mood.getMoodName() == moodName);
+
+List<String> getMoodNames() => moods.map((Mood e) => e.getMoodName()).toList();

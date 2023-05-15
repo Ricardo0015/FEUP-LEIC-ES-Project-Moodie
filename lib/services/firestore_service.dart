@@ -167,6 +167,7 @@ class FirestoreService {
 
   Future<List<MoodRating>> getMovieRatings(int movieId) async {
     List<MoodRating> moodRatings = [];
+    if (!(await isMovieInDatabase(movieId))) return moodRatings;
 
     await _dbMovies.doc(movieId.toString()).get().then(
       (DocumentSnapshot doc) {
@@ -183,5 +184,33 @@ class FirestoreService {
       onError: (e) => print("Error completing: $e"),
     );
     return moodRatings;
+  }
+
+  Future<List<Mood>> getTopMoods(int movieId) async {
+    List<MoodRating> moodRatings = (await getMovieRatings(movieId))
+      ..sort((b, a) => a.getRating().compareTo(b.getRating()));
+
+    List<Mood> result = [];
+    double lastRating = 0;
+
+    for (MoodRating m in moodRatings) {
+      if (result.isEmpty || m.getRating() == lastRating) {
+        result.add(m.getMood());
+        lastRating = m.getRating();
+      }
+    }
+
+    return result;
+  }
+
+  Future<List<Map>> filterQueryByMood(Mood m, List listMovies) async {
+    List<Map> result = [];
+    for (Map movieMap in listMovies) {
+      List<Mood> topMoods = await getTopMoods(movieMap['id']);
+      if (topMoods.contains(m)) {
+        result.add(movieMap);
+      }
+    }
+    return result;
   }
 }

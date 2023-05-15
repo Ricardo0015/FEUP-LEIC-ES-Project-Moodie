@@ -2,9 +2,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/common/header.dart';
 import 'package:moodie/common/search_bar.dart';
+import 'package:moodie/globals.dart';
+import 'package:moodie/models/mood.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/screens/movie.dart';
+import 'package:moodie/globals.dart' as globals;
 
 class SearchResults extends StatefulWidget {
   final String queryInput;
@@ -30,6 +33,7 @@ class _SearchResultsState extends State<SearchResults> {
   late FirestoreService _fss;
   late String _query;
   final ScrollController _scrollController = ScrollController();
+  Mood? _moodFilter;
 
   void _scrollUp() {
     _scrollController.animateTo(_scrollController.position.minScrollExtent,
@@ -45,7 +49,13 @@ class _SearchResultsState extends State<SearchResults> {
   }
 
   void loadMovies() async {
+    setState(() {
+      _loading = true;
+    });
     List result = (await widget.tmdb.getMovie(_query))['results'];
+    if (_moodFilter != null) {
+      result = (await _fss.filterQueryByMood(_moodFilter!, result));
+    }
     setState(() {
       _listMovies = result;
       _loading = false;
@@ -91,6 +101,88 @@ class _SearchResultsState extends State<SearchResults> {
                   fss: _fss,
                   initialValue: widget.queryInput,
                   newSearch: newSearch),
+              Container(
+                width: MediaQuery.of(context).size.width * 0.9,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10.0),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.only(right: 15.0),
+                      child: Icon(Icons.filter_alt, color: Colors.white),
+                    ),
+                    DropdownButton<Mood>(
+                      selectedItemBuilder: (_) {
+                        return globals.moods
+                            .map(
+                              (e) => Container(
+                                alignment: Alignment.center,
+                                child: Text(
+                                  e.getMoodName(),
+                                  style: const TextStyle(
+                                    fontFamily: 'Josefin Sans',
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 18,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            )
+                            .toList();
+                      },
+                      value: _moodFilter,
+                      hint: const Text(
+                        "Mood",
+                        style: TextStyle(
+                          fontFamily: 'Josefin Sans',
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                          color: Colors.white,
+                        ),
+                      ),
+                      items: globals.moods
+                          .map<DropdownMenuItem<Mood>>((Mood value) {
+                        return DropdownMenuItem(
+                          value: value,
+                          child: Text(
+                            value.getMoodName(),
+                            style: const TextStyle(
+                              fontFamily: 'Josefin Sans',
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                              color: Color.fromRGBO(112, 29, 83, 1),
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                      onChanged: (Mood? newValue) {
+                        setState(() {
+                          _moodFilter = newValue!;
+                        });
+                        loadMovies();
+                      },
+                    ),
+                    if (_moodFilter != null)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10.0),
+                        child: IconButton(
+                          onPressed: () {
+                            setState(() {
+                              _moodFilter = null;
+                            });
+                            loadMovies();
+                          },
+                          icon: const Icon(
+                            Icons.close,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
               Expanded(
                 child: CupertinoScrollbar(
                   controller: _scrollController,
