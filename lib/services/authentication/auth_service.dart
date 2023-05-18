@@ -59,6 +59,7 @@ class AuthService {
       UserCredential credential = await _auth.createUserWithEmailAndPassword(
           email: email, password: password);
       await credential.user?.updateDisplayName(username);
+      _fss.addUser(_auth.currentUser!.uid, email);
       return credential.user;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
