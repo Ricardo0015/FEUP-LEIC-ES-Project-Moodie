@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_gravatar/flutter_gravatar.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -82,5 +83,9 @@ class AuthService {
       print(e.toString());
       return null;
     }
+  }
+
+  String getProfileImage(int size) {
+    return Gravatar(_auth.currentUser!.email!).imageUrl(size: size, defaultImage: Uri.encodeFull('https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp'));
   }
 }

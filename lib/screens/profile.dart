@@ -346,7 +346,7 @@ class _ProfileState extends State<Profile> {
                     shape: BoxShape.circle,
                   ),
                   child: const Image(
-                    image: AssetImage('./assets/images/avatar.png'),
+                    image: NetworkImage(_auth.getProfileImage(160)),
                   ),
                 ),
               )
