@@ -1,8 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_gravatar/flutter_gravatar.dart';
+import 'package:moodie/services/firestore_service.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
+  final FirestoreService _fss = FirestoreService();
 
   //Auth Change user stream
   Stream<User?> get user {

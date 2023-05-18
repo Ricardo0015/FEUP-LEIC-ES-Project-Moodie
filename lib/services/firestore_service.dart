@@ -10,6 +10,7 @@ class FirestoreService {
       FirebaseFirestore.instance.collection('movies');
   final CollectionReference _dbComments =
       FirebaseFirestore.instance.collection('comments');
+  final CollectionReference _dbUsers = FirebaseFirestore.instance.collection("users");
 
   CollectionReference getDbMovies() {
     return _dbMovies;
@@ -17,6 +18,21 @@ class FirestoreService {
 
   CollectionReference getDbComments() {
     return _dbComments;
+  }
+
+  void addUser(String uid, String email){
+    final data = {'email', email};
+    _dbUsers.doc(uid).set(data);
+  }
+
+  Future<String?> getUserEmail(String uid) async{
+    await _dbUsers.doc(uid).get().then(
+            (DocumentSnapshot doc) {
+          Map<String, dynamic> values = doc.data() as Map<String, dynamic>;
+          return values['email'];
+        }
+    );
+    return null;
   }
 
   void addMovie(int movieId, List<Mood> moods) {
