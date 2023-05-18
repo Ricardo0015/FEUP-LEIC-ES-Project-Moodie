@@ -33,7 +33,7 @@ class _SearchResultsState extends State<SearchResults> {
   late FirestoreService _fss;
   late String _query;
   final ScrollController _scrollController = ScrollController();
-  Mood? _moodFilter;
+  List<Mood> _moodFilter = [];
 
   void _scrollUp() {
     _scrollController.animateTo(_scrollController.position.minScrollExtent,
@@ -53,9 +53,7 @@ class _SearchResultsState extends State<SearchResults> {
       _loading = true;
     });
     List result = (await widget.tmdb.getMovie(_query))['results'];
-    if (_moodFilter != null) {
-      result = (await _fss.filterQueryByMood(_moodFilter!, result));
-    }
+
     setState(() {
       _listMovies = result;
       _loading = false;
@@ -66,6 +64,22 @@ class _SearchResultsState extends State<SearchResults> {
     });
   }
 
+  void filterResults() async {
+    if (_moodFilter.isNotEmpty) {
+      setState(() {
+        _loading = true;
+      });
+      List result = (await _fss.filterQueryByMoods(_moodFilter, _listMovies));
+      setState(() {
+        _listMovies = result;
+        _numMovies = 30 < _listMovies.length ? 30 : _listMovies.length;
+      });
+      setState(() {
+        _loading = false;
+      });
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -73,6 +87,7 @@ class _SearchResultsState extends State<SearchResults> {
     _fss = widget.fss;
     _query = widget.queryInput;
     loadMovies();
+    filterResults();
   }
 
   @override
@@ -132,7 +147,7 @@ class _SearchResultsState extends State<SearchResults> {
                             )
                             .toList();
                       },
-                      value: _moodFilter,
+                      value: _moodFilter.isEmpty ? null : _moodFilter[0],
                       hint: const Text(
                         "Mood",
                         style: TextStyle(
@@ -159,18 +174,74 @@ class _SearchResultsState extends State<SearchResults> {
                       }).toList(),
                       onChanged: (Mood? newValue) {
                         setState(() {
-                          _moodFilter = newValue!;
+                          _moodFilter.add(newValue!);
                         });
-                        loadMovies();
+                        filterResults();
                       },
                     ),
-                    if (_moodFilter != null)
+                    if (_moodFilter.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 8.0),
+                        child: DropdownButton<Mood>(
+                          selectedItemBuilder: (_) {
+                            return globals.moods
+                                .map(
+                                  (e) => Container(
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      e.getMoodName(),
+                                      style: const TextStyle(
+                                        fontFamily: 'Josefin Sans',
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 18,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                )
+                                .toList();
+                          },
+                          value:
+                              _moodFilter.length != 2 ? null : _moodFilter[1],
+                          hint: const Text(
+                            "Mood",
+                            style: TextStyle(
+                              fontFamily: 'Josefin Sans',
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                              color: Colors.white,
+                            ),
+                          ),
+                          items: globals.moods
+                              .map<DropdownMenuItem<Mood>>((Mood value) {
+                            return DropdownMenuItem(
+                              value: value,
+                              child: Text(
+                                value.getMoodName(),
+                                style: const TextStyle(
+                                  fontFamily: 'Josefin Sans',
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18,
+                                  color: Color.fromRGBO(112, 29, 83, 1),
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                          onChanged: (Mood? newValue) {
+                            setState(() {
+                              _moodFilter.add(newValue!);
+                            });
+                            filterResults();
+                          },
+                        ),
+                      ),
+                    if (_moodFilter.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(left: 10.0),
                         child: IconButton(
                           onPressed: () {
                             setState(() {
-                              _moodFilter = null;
+                              _moodFilter = [];
                             });
                             loadMovies();
                           },

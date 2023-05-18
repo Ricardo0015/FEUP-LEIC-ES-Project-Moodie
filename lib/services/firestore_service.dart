@@ -191,10 +191,11 @@ class FirestoreService {
       ..sort((b, a) => a.getRating().compareTo(b.getRating()));
 
     List<Mood> result = [];
-    double lastRating = 0;
+    double lastRating = -1;
 
     for (MoodRating m in moodRatings) {
-      if (result.isEmpty || m.getRating() == lastRating) {
+      if ((result.isEmpty && m.getRating() != 0) ||
+          m.getRating() == lastRating) {
         result.add(m.getMood());
         lastRating = m.getRating();
       }
@@ -203,11 +204,11 @@ class FirestoreService {
     return result;
   }
 
-  Future<List<Map>> filterQueryByMood(Mood m, List listMovies) async {
+  Future<List<Map>> filterQueryByMoods(List<Mood> moods, List listMovies) async {
     List<Map> result = [];
     for (Map movieMap in listMovies) {
       List<Mood> topMoods = await getTopMoods(movieMap['id']);
-      if (topMoods.contains(m)) {
+      if(moods.every((item) => topMoods.contains(item))) {
         result.add(movieMap);
       }
     }
