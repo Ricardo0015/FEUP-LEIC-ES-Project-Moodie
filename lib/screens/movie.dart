@@ -114,10 +114,13 @@ class _MovieState extends State<Movie> {
                         border: Border.all(color: Colors.white, width: 3.0),
                         shape: BoxShape.circle,
                       ),
-                      child: IconButton(
-                        iconSize: 30,
-                        padding: EdgeInsets.zero,
-                        icon: Image.asset('./assets/images/avatar.png'),
+                      child: FloatingActionButton(
+                        shape: const CircleBorder(),
+                        child: ClipOval(
+                            child: Image.network(
+                              _auth.getProfileImage(40),
+                              fit: BoxFit.cover,
+                            )),
                         onPressed: () {
                           Navigator.push(
                             context,
@@ -395,11 +398,13 @@ class _MovieState extends State<Movie> {
                                                 builder: (context) => SizedBox(
                                                   height: 50,
                                                   width: 50,
-                                                  child: IconButton(
-                                                    iconSize: 30,
-                                                    padding: EdgeInsets.zero,
-                                                    icon: Image.asset(
-                                                        './assets/images/avatar.png'),
+                                                  child: FloatingActionButton(
+                                                    shape: const CircleBorder(),
+                                                    child: ClipOval(
+                                                        child: Image.network(
+                                                          _auth.getProfileImage(40),
+                                                          fit: BoxFit.cover,
+                                                        )),
                                                     onPressed: () {
                                                       Navigator.push(
                                                         context,
