@@ -86,6 +86,13 @@ class AuthService {
   }
 
   String getProfileImage(int size) {
-    return Gravatar(_auth.currentUser!.email!).imageUrl(size: size, defaultImage: Uri.encodeFull('https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp'));
-  }
+    if(_auth.currentUser != null) {
+      return Gravatar(_auth.currentUser!.email!).imageUrl(size: size,
+          defaultImage: Uri.encodeFull(
+              'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp'));
+    } else {
+      return Uri.encodeFull(
+    'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp');
+    }
+    }
 }
