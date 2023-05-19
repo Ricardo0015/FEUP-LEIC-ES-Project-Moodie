@@ -1,14 +1,16 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/common/header.dart';
 import 'package:moodie/common/search_bar.dart';
 import 'package:moodie/screens/movie.dart';
-import 'package:moodie/screens/write_comment.dart';
-import 'package:moodie/services/auth_service.dart';
+import 'package:moodie/services/authentication/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/services/firestore_service.dart';
+import 'package:provider/provider.dart';
 import 'firebase_options.dart';
+import 'package:moodie/globals.dart' as globals;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,7 +28,6 @@ class Homepage extends StatefulWidget {
 }
 
 class _HomepageState extends State<Homepage> {
-  final AuthService _auth = AuthService();
   final TmdbService _tmdb = TmdbService();
   final FirestoreService _fss = FirestoreService();
   List _listMovies = [];
@@ -38,9 +39,9 @@ class _HomepageState extends State<Homepage> {
       _listMovies = result;
       _loading = false;
     });
-    _listMovies.forEach((element) {
+    for (var element in _listMovies) {
       print(element.toString());
-    });
+    }
   }
 
   @override
@@ -67,15 +68,15 @@ class _HomepageState extends State<Homepage> {
         ),
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          appBar: Header(auth: _auth, includeBackButton: false),
+          appBar: const Header(includeBackButton: false),
           body: Column(
             children: <Widget>[
-              SearchBar(auth: _auth, tmdb: _tmdb, fss: _fss),
+              SearchBar(tmdb: _tmdb, fss: _fss),
               Padding(
                 padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 5.0),
                 child: Container(
                   alignment: Alignment.center,
-                  height: MediaQuery.of(context).size.height * 0.7,
+                  height: MediaQuery.of(context).size.height * 0.52,
                   padding: const EdgeInsets.all(20.0),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(30.0),
@@ -108,7 +109,6 @@ class _HomepageState extends State<Homepage> {
                                         builder: (context) => Movie(
                                             id: _listMovies[index]['id'],
                                             tmdb: _tmdb,
-                                            auth: _auth,
                                             fss: _fss)),
                                   );
                                 },
@@ -117,18 +117,23 @@ class _HomepageState extends State<Homepage> {
                                       top: 15.0, bottom: 15.0),
                                   child: Container(
                                     alignment: const Alignment(1.0, 1.1),
-                                    height:
-                                        MediaQuery.of(context).size.height * 0.2,
+                                    height: MediaQuery.of(context).size.height *
+                                        0.2,
                                     decoration: BoxDecoration(
-                                      borderRadius: const BorderRadius.only(topLeft: Radius.circular(10.0), topRight: Radius.circular(10.0), bottomLeft: Radius.circular(10.0), bottomRight: Radius.circular(5.0)),
+                                      borderRadius: const BorderRadius.only(
+                                          topLeft: Radius.circular(10.0),
+                                          topRight: Radius.circular(10.0),
+                                          bottomLeft: Radius.circular(10.0),
+                                          bottomRight: Radius.circular(5.0)),
                                       image: DecorationImage(
-                                        image: _listMovies[index]['backdrop_path'] ==
-                                                null
+                                        image: _listMovies[index]
+                                        ['backdrop_path'] ==
+                                            null
                                             ? const AssetImage(
-                                                    'assets/images/noPreview.jpg')
-                                                as ImageProvider<Object>
+                                            'assets/images/noPreview.jpg')
+                                        as ImageProvider<Object>
                                             : NetworkImage(
-                                                'https://image.tmdb.org/t/p/w500${_listMovies[index]['backdrop_path']}'),
+                                            'https://image.tmdb.org/t/p/w500${_listMovies[index]['backdrop_path']}'),
                                         fit: BoxFit.cover,
                                       ),
                                     ),
@@ -136,9 +141,10 @@ class _HomepageState extends State<Homepage> {
                                       padding: const EdgeInsets.fromLTRB(
                                           10.0, 5.0, 10.0, 5.0),
                                       decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(30.0),
-                                        color:
-                                            const Color.fromRGBO(207, 185, 66, 1),
+                                        borderRadius:
+                                        BorderRadius.circular(30.0),
+                                        color: const Color.fromRGBO(
+                                            207, 185, 66, 1),
                                       ),
                                       child: Text(
                                         '${_listMovies[index]['title']}',
@@ -155,6 +161,74 @@ class _HomepageState extends State<Homepage> {
                               );
                             },
                           ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20.0, 15.0, 20.0, 5.0),
+                child: Container(
+                  alignment: Alignment.center,
+                  height: 140,
+                  padding: const EdgeInsets.all(20.0),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30.0),
+                    color: const Color.fromRGBO(112, 29, 83, 1),
+                  ),
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 1.5, bottom: 0.5),
+                        child: Column(
+                          children: [
+                            const Text(
+                              'SEARCH BY MOOD',
+                              style: TextStyle(
+                                fontFamily: 'Josefin Sans',
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                                fontSize: 24,
+                              ),
+                            ),
+                            SizedBox(
+                                height: 60,
+                                child: ListView.builder(
+                                    shrinkWrap: true,
+                                    itemCount: 3,
+                                    itemBuilder:
+                                        (BuildContext context, index) {
+                                      child: Stack(
+                                          alignment: AlignmentDirectional.center,
+                                          children: [
+                                            SizedBox(
+                                              width: 110.0,
+                                              height: 30.0,
+                                              child: DecoratedBox(
+                                                  decoration:
+                                                  BoxDecoration(
+                                                    borderRadius:  BorderRadius.circular(15.0),
+                                                    color: const Color(0xff923872),
+                                                  )
+                                              ),
+                                            ),
+                                            Text(
+                                              globals.moods[index].getMoodName(),
+                                              textAlign: TextAlign.center,
+                                              style: const TextStyle(
+                                                fontFamily: 'Josefin Sans',
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 15,
+                                                color: Colors.white,
+                                              ),
+                                            )
+                                          ]
+                                      );
+                                    }
+                                )
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -184,14 +258,17 @@ class _HomepageState extends State<Homepage> {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, User? user});
 
 // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-        title: 'Moodie',
-        theme: ThemeData(
+    return StreamProvider<User?>.value(
+        initialData: null,
+        value: AuthService().user,
+        child: MaterialApp(
+            title: 'Moodie',
+            theme: ThemeData(
 // This is the theme of your application.
 //
 // Try running your application with "flutter run". You'll see the
@@ -201,8 +278,8 @@ class MyApp extends StatelessWidget {
 // or simply save your changes to "hot reload" in a Flutter IDE).
 // Notice that the counter didn't reset back to zero; the application
 // is not restarted.
-          primarySwatch: Colors.deepPurple,
-        ),
-        home: const Homepage());
+              primarySwatch: Colors.deepPurple,
+            ),
+            home: const Homepage()));
   }
 }
