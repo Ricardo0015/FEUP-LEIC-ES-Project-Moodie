@@ -3,6 +3,7 @@ import 'package:moodie/models/comment.dart';
 import 'package:moodie/models/mood_rating.dart';
 import 'package:moodie/models/mood.dart';
 import 'package:moodie/globals.dart' as globals;
+import 'package:moodie/services/tmdb_service.dart';
 
 class FirestoreService {
   final CollectionReference _dbMovies =
@@ -63,11 +64,9 @@ class FirestoreService {
     final refMovie = _dbMovies.doc(oldComment.getMovieId().toString());
     refMovie.get().then((DocumentSnapshot doc) {
       for (var m in newRatings) {
-       MoodRating oldRatingMood = oldComment
-            .getMoods()
-            .firstWhere((mood) =>
-        mood.getMood().getMoodName() == m.getMood().getMoodName());
-       double oldRating = oldRatingMood.getRating();
+        MoodRating oldRatingMood = oldComment.getMoods().firstWhere((mood) =>
+            mood.getMood().getMoodName() == m.getMood().getMoodName());
+        double oldRating = oldRatingMood.getRating();
 
         refMovie.update(
             {m.getMood().getMoodName(): FieldValue.increment(m.getRating())});
@@ -211,5 +210,26 @@ class FirestoreService {
       }
     }
     return result;
+  }
+
+  Future<List<Map>> getMovieWithMoods(List<Mood> moods) async {
+    List<Map> results = [];
+    TmdbService tmdb = TmdbService();
+
+    results = await _dbMovies.get().then(
+      (querySnapshot) async {
+        for (var docSnapshot in querySnapshot.docs) {
+          List<Mood> topMoods = await getTopMoods(int.parse(docSnapshot.id));
+          int movieId = int.parse(docSnapshot.id);
+          if (moods.every((item) => topMoods.contains(item))) {
+            Map map = await tmdb.getMovieDetails(int.parse(docSnapshot.id));
+            results.add(map);
+          }
+        }
+        return results;
+      },
+      onError: (e) => print("Error completing: $e"),
+    );
+    return results;
   }
 }

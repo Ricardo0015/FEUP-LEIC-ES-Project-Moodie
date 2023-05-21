@@ -229,11 +229,11 @@ class _WriteCommentState extends State<WriteComment> {
                       return SliderTheme(
                         data: SliderThemeData(
                           inactiveTrackColor: Color(
-                              _moodRatings[index].getMood().getDarkColor()),
+                              _moodRatings[index].getMood().getDarkColor()).withOpacity(0.8),
                           thumbColor: Color(
-                              _moodRatings[index].getMood().getMediumColor()),
-                          activeTrackColor: Color(
                               _moodRatings[index].getMood().getLightColor()),
+                          activeTrackColor: Color(
+                              _moodRatings[index].getMood().getMediumColor()).withOpacity(0.9),
                           disabledActiveTrackColor: Colors.white,
                           thumbShape: const RoundSliderThumbShape(
                               enabledThumbRadius: 21),

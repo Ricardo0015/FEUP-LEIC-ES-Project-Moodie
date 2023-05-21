@@ -270,7 +270,7 @@ class _MovieState extends State<Movie> {
                                                                 _moodRatings[
                                                                         index]
                                                                     .getMood()
-                                                                    .getLightColor()),
+                                                                    .getMediumColor()),
                                                           ),
                                                         ),
                                                       ),
@@ -351,7 +351,7 @@ class _MovieState extends State<Movie> {
                                                                         index +
                                                                             3]
                                                                     .getMood()
-                                                                    .getLightColor()),
+                                                                    .getMediumColor()),
                                                           ),
                                                         ),
                                                       ),
@@ -676,7 +676,7 @@ class _MovieState extends State<Movie> {
                                                                                 child: DecoratedBox(
                                                                                   decoration: BoxDecoration(
                                                                                     borderRadius: BorderRadius.circular(15.0),
-                                                                                    color: Color(_listComments[index].getMoods()[idx].getMood().getLightColor()),
+                                                                                    color: Color(_listComments[index].getMoods()[idx].getMood().getMediumColor()),
                                                                                   ),
                                                                                 ),
                                                                               ),

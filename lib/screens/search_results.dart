@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:moodie/common/header.dart';
 import 'package:moodie/common/search_bar.dart';
-import 'package:moodie/globals.dart';
 import 'package:moodie/models/mood.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
@@ -13,12 +12,14 @@ class SearchResults extends StatefulWidget {
   final String queryInput;
   final TmdbService tmdb;
   final FirestoreService fss;
+  final Mood? filter;
 
   const SearchResults(
       {Key? key,
       required this.tmdb,
       required this.fss,
-      required this.queryInput})
+      required this.queryInput,
+      this.filter})
       : super(key: key);
 
   @override
@@ -59,17 +60,24 @@ class _SearchResultsState extends State<SearchResults> {
       _loading = false;
       _numMovies = 20 < _listMovies.length ? 20 : _listMovies.length;
     });
-    _listMovies.forEach((element) {
+    for (var element in _listMovies) {
       print(element.toString());
-    });
+    }
   }
 
   void filterResults() async {
     if (_moodFilter.isNotEmpty) {
+      List result;
       setState(() {
         _loading = true;
       });
-      List result = (await _fss.filterQueryByMoods(_moodFilter, _listMovies));
+
+      if (_query.isEmpty) {
+        result = (await _fss.getMovieWithMoods(_moodFilter));
+      } else {
+        result = (await _fss.filterQueryByMoods(_moodFilter, _listMovies));
+      }
+
       setState(() {
         _listMovies = result;
         _numMovies = 30 < _listMovies.length ? 30 : _listMovies.length;
@@ -86,6 +94,9 @@ class _SearchResultsState extends State<SearchResults> {
     _tmdb = widget.tmdb;
     _fss = widget.fss;
     _query = widget.queryInput;
+    if (widget.filter != null) {
+      _moodFilter.add(widget.filter!);
+    }
     loadMovies();
     filterResults();
   }
