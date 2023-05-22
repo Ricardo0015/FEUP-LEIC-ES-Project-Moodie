@@ -20,8 +20,8 @@ class TmdbService {
         .getTrending(mediaType: MediaType.movie, timeWindow: TimeWindow.day);
   }
 
-  Future<Map> getMovie(String query) async {
-    return await tmdb.v3.search.queryMovies(query);
+  Future<Map> getMovie(String query, int page) async {
+    return await tmdb.v3.search.queryMovies(query, page: page);
   }
 
   Future<Map> getMovieDetails(int movieId) async {
