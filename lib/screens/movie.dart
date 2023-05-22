@@ -28,6 +28,7 @@ class Movie extends StatefulWidget {
 
 class _MovieState extends State<Movie> {
   List<Comment> _listComments = [];
+  List<String> _listProfilePics = [];
   int _numComments = 20;
   Map _info = {};
   List<MoodRating> _moodRatings = [];
@@ -50,6 +51,8 @@ class _MovieState extends State<Movie> {
       _loading = false;
       _numComments = 20 < _listComments.length ? 20 : _listComments.length;
     });
+
+    loadProfilePictures();
   }
 
   void addMovie() async {
@@ -57,6 +60,16 @@ class _MovieState extends State<Movie> {
       _fss.addMovie(_id, globals.moods);
     }
   }
+
+  void loadProfilePictures() async {
+    for(Comment comment in _listComments){
+      print(await _fss.getUserEmail(comment.getUserId()));
+      //String profileImage = (await _auth.getProfileImageWithUID(40, comment.getUserId()))!;
+      //print(profileImage);
+      //_listProfilePics.add(profileImage);
+    }
+  }
+
 
   @override
   void initState() {
@@ -469,11 +482,14 @@ class _MovieState extends State<Movie> {
                                                 builder: (context) => SizedBox(
                                                   height: 50,
                                                   width: 50,
-                                                  child: IconButton(
-                                                    iconSize: 30,
-                                                    padding: EdgeInsets.zero,
-                                                    icon: Image.asset(
-                                                        './assets/images/avatar.png'),
+                                                  child: FloatingActionButton(
+                                                    shape: const CircleBorder(),
+                                                    child: ClipOval(
+                                                      child: Image.network(
+                                                        _auth.getProfileImage(40),
+                                                        fit: BoxFit.cover,
+                                                      ),
+                                                    ),
                                                     onPressed: () {
                                                       Navigator.push(
                                                         context,
@@ -519,11 +535,14 @@ class _MovieState extends State<Movie> {
                                               builder: (context) => SizedBox(
                                                 height: 50,
                                                 width: 50,
-                                                child: IconButton(
-                                                  iconSize: 30,
-                                                  padding: EdgeInsets.zero,
-                                                  icon: Image.asset(
-                                                      './assets/images/avatar.png'),
+                                                child: FloatingActionButton(
+                                                  shape: const CircleBorder(),
+                                                  child: ClipOval(
+                                                    child: Image.network(
+                                                      _listProfilePics[index],
+                                                      fit: BoxFit.cover,
+                                                    )
+                                                  ),
                                                   onPressed: () {
                                                     Navigator.push(
                                                       context,

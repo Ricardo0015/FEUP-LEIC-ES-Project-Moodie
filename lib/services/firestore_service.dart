@@ -20,17 +20,20 @@ class FirestoreService {
     return _dbComments;
   }
 
-  void addUser(String uid, String email){
-    final data = {'email', email};
+  void addUser(String uid, String email, String displayName){
+    final data = {'email': email, 'displayName': displayName};
     _dbUsers.doc(uid).set(data);
   }
 
   Future<String?> getUserEmail(String uid) async{
-    await _dbUsers.doc(uid).get().then(
-            (DocumentSnapshot doc) {
-          Map<String, dynamic> values = doc.data() as Map<String, dynamic>;
-          return values['email'];
-        }
+    return await _dbUsers.doc(uid).get().then(
+          (DocumentSnapshot doc) {
+        Map<String, dynamic> values = doc.data() as Map<String, dynamic>;
+        return values['email'];
+        print(doc.exists);
+        print(doc);
+        return "Dummy return";
+      }, onError: (e) => print("Error getting document: $e"),
     );
     return null;
   }

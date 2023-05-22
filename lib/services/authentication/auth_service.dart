@@ -61,7 +61,7 @@ class AuthService {
       UserCredential credential = await _auth.createUserWithEmailAndPassword(
           email: email, password: password);
       await credential.user?.updateDisplayName(username);
-      _fss.addUser(_auth.currentUser!.uid, email);
+      _fss.addUser(_auth.currentUser!.uid, email, username);
       return credential.user;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
@@ -89,8 +89,17 @@ class AuthService {
   }
 
   String getProfileImage(int size) {
+    if(_auth.currentUser == null){
+      return 'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp';
+    } else {
       return Gravatar(_auth.currentUser!.email!).imageUrl(size: size,
           defaultImage: Uri.encodeFull(
               'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp'));
+      }
     }
+
+  Future<String?> getProfileImageWithUID(int size, String uid) async{
+    String? email = await _fss.getUserEmail(uid);
+    return email == null ? null : Gravatar(email).imageUrl(size: size, defaultImage: Uri.encodeFull('https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp'));
+  }
 }
