@@ -12,6 +12,7 @@ import 'package:moodie/services/firestore_service.dart';
 import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'package:moodie/globals.dart' as globals;
+import 'package:moodie/common/loadingpage.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,7 +33,7 @@ class _HomepageState extends State<Homepage> {
   final TmdbService _tmdb = TmdbService();
   final FirestoreService _fss = FirestoreService();
   List _listMovies = [];
-  bool _loading = true;
+  bool _loading = false;
 
   void loadMovies() async {
     List result = (await _tmdb.getTrendingMovies())['results'];
@@ -54,7 +55,7 @@ class _HomepageState extends State<Homepage> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const CircularProgressIndicator();
+      return const LoadingPage();
     } else {
       return Container(
         key: const Key("Homepage"),

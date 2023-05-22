@@ -6,6 +6,7 @@ import 'package:moodie/models/mood.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/screens/movie.dart';
+import 'package:moodie/common/loadingpage.dart';
 import 'package:moodie/globals.dart' as globals;
 
 class SearchResults extends StatefulWidget {
@@ -104,7 +105,7 @@ class _SearchResultsState extends State<SearchResults> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const CircularProgressIndicator();
+      return const LoadingPage();
     } else {
       return Container(
         key: const Key("resultsScreen"),
