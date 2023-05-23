@@ -13,10 +13,10 @@ Feature: Comment checks - The commenting feature should react appropriately give
     Given I wait until the "resultsScreen" is present
     Given I tap the widget that contains the text "The Communion Girl"
     Given I wait until the "movieScreen" is present
-    Given I tap the "createComment" button
 
   Scenario Outline: Filling the text of the comment and pressing the submit button should create a comment and display it in the movie screen
-    When I fill the "commentBox" field with "<validComment>"
+    When I tap the "createComment" button
+    And I fill the "commentBox" field with "<validComment>"
     And I tap the "createCommentButton" button
     Then I have "movieScreen" on screen
     Then I expect the text "<validComment>" to be present
@@ -27,3 +27,7 @@ Feature: Comment checks - The commenting feature should react appropriately give
     Examples:
       | validComment |
       | Good movie   |
+
+  Scenario Outline: Editing the text of the comment and pressing the submit button should change the text of the comment and display it in the movie screen
+    When I tap the widget that contains the text "Good movie"
+    And I
