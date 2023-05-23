@@ -138,58 +138,6 @@ class _ProfileState extends State<Profile> {
                           ),
                         ),
                         ListTile(
-                          leading: const Icon(
-                            Icons.person,
-                            color: Color.fromRGBO(112, 29, 83, 1),
-                          ),
-                          title: const Text(
-                            'Change username',
-                            style: TextStyle(
-                              fontFamily: 'Josefin Sans',
-                              fontSize: 18.0,
-                            ),
-                          ),
-                          onTap: () {
-                            Navigator.pop(context);
-                          },
-                        ),
-                        ListTile(
-                          leading: const Icon(
-                            Icons.email,
-                            color: Color.fromRGBO(112, 29, 83, 1),
-                          ),
-                          title: const Text(
-                            'Change email',
-                            style: TextStyle(
-                              fontFamily: 'Josefin Sans',
-                              fontSize: 18.0,
-                            ),
-                          ),
-                          onTap: () {
-                            Navigator.pop(context);
-                          },
-                        ),
-                        ListTile(
-                          leading: const Icon(
-                            Icons.key,
-                            color: Color.fromRGBO(112, 29, 83, 1),
-                          ),
-                          title: const Text(
-                            'Change password',
-                            style: TextStyle(
-                              fontFamily: 'Josefin Sans',
-                              fontSize: 18.0,
-                            ),
-                          ),
-                          onTap: () {
-                            Navigator.pop(context);
-                          },
-                        ),
-                        const Divider(
-                          color: Color.fromRGBO(112, 29, 83, 1),
-                          thickness: 1,
-                        ),
-                        ListTile(
                           key: const Key("logoutButton"),
                           leading: const Icon(
                             Icons.logout,
