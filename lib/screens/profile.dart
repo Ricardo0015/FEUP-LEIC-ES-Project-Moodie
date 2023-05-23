@@ -3,11 +3,13 @@ import 'package:moodie/models/comment.dart';
 import 'package:moodie/screens/movie.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
-
+import 'package:moodie/common/loadingpage.dart';
 import '../services/authentication/auth_service.dart';
 
 class Profile extends StatefulWidget {
-  const Profile({Key? key}) : super(key: key);
+  String userId;
+
+  Profile({Key? key, required this.userId}) : super(key: key);
 
   @override
   State<Profile> createState() => _ProfileState();
@@ -20,10 +22,12 @@ class _ProfileState extends State<Profile> {
 
   List _listMovieComments = [];
   bool _loading = true;
+  late String _uid;
+  late String _displayName;
+  late String _profilePic;
 
-  void loadMovieComments() async {
-    List<Comment> comments =
-        (await _fss.getUserComments(_auth.getCurrentUid()!));
+  void loadUserInfo() async {
+    List<Comment> comments = (await _fss.getUserComments(_uid));
     List movies = [];
 
     //Remove duplicate movies
@@ -32,31 +36,31 @@ class _ProfileState extends State<Profile> {
 
     for (var c in comments) {
       Map movie = await _tmdb.getMovieDetails(c.getMovieId());
-      print(movie);
       movies.add(movie);
     }
 
+    String displayName = await _fss.getDisplayNameById(_uid);
+    String profilePic = await _auth.getProfileImageWithUID(160, _uid);
+
     setState(() {
+      _profilePic = profilePic;
+      _displayName = displayName;
       _listMovieComments = movies;
       _loading = false;
     });
-    for (var element in _listMovieComments) {
-      print(element.toString());
-    }
   }
 
   @override
   void initState() {
     super.initState();
-    loadMovieComments();
+    _uid = widget.userId;
+    loadUserInfo();
   }
 
   @override
   Widget build(BuildContext context) {
-
-    print(_auth.getCurrentDisplayName());
     if (_loading) {
-      return const CircularProgressIndicator();
+      return const LoadingPage();
     } else {
       return Container(
           key: const Key("profileScreen"),
@@ -82,9 +86,7 @@ class _ProfileState extends State<Profile> {
                 },
               ),
               title: Text(
-                _auth.getCurrentDisplayName() == null
-                    ? "No Name"
-                    : _auth.getCurrentDisplayName()!,
+                _displayName,
                 style: const TextStyle(
                   fontFamily: 'Josefin Sans',
                   fontSize: 40.0,
@@ -94,7 +96,7 @@ class _ProfileState extends State<Profile> {
                 softWrap: true,
               ),
               actions: [
-                Builder(
+                _auth.getCurrentUid() == _uid ? Builder(
                   builder: (context) => IconButton(
                     key: const Key("settingsButton"),
                     icon: const Icon(Icons.settings),
@@ -104,113 +106,115 @@ class _ProfileState extends State<Profile> {
                     tooltip:
                         MaterialLocalizations.of(context).openAppDrawerTooltip,
                   ),
-                ),
+                ) : const SizedBox(),
               ],
             ),
-            endDrawer: Drawer(
-              child: ListView(
-                padding: EdgeInsets.zero,
-                children: [
-                  const SizedBox(
-                    height: 115.0,
-                    child: DrawerHeader(
-                      decoration: BoxDecoration(
-                        color: Color(0xff6F1C54),
-                        borderRadius: BorderRadius.only(
-                            bottomRight: Radius.circular(10.0),
-                            bottomLeft: Radius.circular(10.0)),
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.all(10),
-                        child: Text(
-                          'Settings',
-                          style: TextStyle(
-                            fontFamily: 'Josefin Sans',
-                            fontSize: 30.0,
-                            color: Colors.white,
+            endDrawer: _auth.getCurrentUid() == _uid
+                ? Drawer(
+                    child: ListView(
+                      padding: EdgeInsets.zero,
+                      children: [
+                        const SizedBox(
+                          height: 115.0,
+                          child: DrawerHeader(
+                            decoration: BoxDecoration(
+                              color: Color(0xff6F1C54),
+                              borderRadius: BorderRadius.only(
+                                  bottomRight: Radius.circular(10.0),
+                                  bottomLeft: Radius.circular(10.0)),
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.all(10),
+                              child: Text(
+                                'Settings',
+                                style: TextStyle(
+                                  fontFamily: 'Josefin Sans',
+                                  fontSize: 30.0,
+                                  color: Colors.white,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
                           ),
-                          textAlign: TextAlign.center,
                         ),
-                      ),
+                        ListTile(
+                          leading: const Icon(
+                            Icons.person,
+                            color: Color.fromRGBO(112, 29, 83, 1),
+                          ),
+                          title: const Text(
+                            'Change username',
+                            style: TextStyle(
+                              fontFamily: 'Josefin Sans',
+                              fontSize: 18.0,
+                            ),
+                          ),
+                          onTap: () {
+                            Navigator.pop(context);
+                          },
+                        ),
+                        ListTile(
+                          leading: const Icon(
+                            Icons.email,
+                            color: Color.fromRGBO(112, 29, 83, 1),
+                          ),
+                          title: const Text(
+                            'Change email',
+                            style: TextStyle(
+                              fontFamily: 'Josefin Sans',
+                              fontSize: 18.0,
+                            ),
+                          ),
+                          onTap: () {
+                            Navigator.pop(context);
+                          },
+                        ),
+                        ListTile(
+                          leading: const Icon(
+                            Icons.key,
+                            color: Color.fromRGBO(112, 29, 83, 1),
+                          ),
+                          title: const Text(
+                            'Change password',
+                            style: TextStyle(
+                              fontFamily: 'Josefin Sans',
+                              fontSize: 18.0,
+                            ),
+                          ),
+                          onTap: () {
+                            Navigator.pop(context);
+                          },
+                        ),
+                        const Divider(
+                          color: Color.fromRGBO(112, 29, 83, 1),
+                          thickness: 1,
+                        ),
+                        ListTile(
+                          key: const Key("logoutButton"),
+                          leading: const Icon(
+                            Icons.logout,
+                            color: Color.fromRGBO(112, 29, 83, 1),
+                          ),
+                          title: const Text(
+                            'Log out',
+                            style: TextStyle(
+                              fontFamily: 'Josefin Sans',
+                              fontSize: 18.0,
+                            ),
+                          ),
+                          onTap: () async {
+                            await _auth.logOut();
+                            if (context.mounted) {
+                              int count = 0;
+                              Navigator.of(context)
+                                  .popUntil((_) => count++ >= 2);
+                            }
+                          },
+                        ),
+                      ],
                     ),
-                  ),
-                  ListTile(
-                    leading: const Icon(
-                      Icons.person,
-                      color: Color.fromRGBO(112, 29, 83, 1),
-                    ),
-                    title: const Text(
-                      'Change username',
-                      style: TextStyle(
-                        fontFamily: 'Josefin Sans',
-                        fontSize: 18.0,
-                      ),
-                    ),
-                    onTap: () {
-                      Navigator.pop(context);
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(
-                      Icons.email,
-                      color: Color.fromRGBO(112, 29, 83, 1),
-                    ),
-                    title: const Text(
-                      'Change email',
-                      style: TextStyle(
-                        fontFamily: 'Josefin Sans',
-                        fontSize: 18.0,
-                      ),
-                    ),
-                    onTap: () {
-                      Navigator.pop(context);
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(
-                      Icons.key,
-                      color: Color.fromRGBO(112, 29, 83, 1),
-                    ),
-                    title: const Text(
-                      'Change password',
-                      style: TextStyle(
-                        fontFamily: 'Josefin Sans',
-                        fontSize: 18.0,
-                      ),
-                    ),
-                    onTap: () {
-                      Navigator.pop(context);
-                    },
-                  ),
-                  const Divider(
-                    color: Color.fromRGBO(112, 29, 83, 1),
-                    thickness: 1,
-                  ),
-                  ListTile(
-                    key: const Key("logoutButton"),
-                    leading: const Icon(
-                      Icons.logout,
-                      color: Color.fromRGBO(112, 29, 83, 1),
-                    ),
-                    title: const Text(
-                      'Log out',
-                      style: TextStyle(
-                        fontFamily: 'Josefin Sans',
-                        fontSize: 18.0,
-                      ),
-                    ),
-                    onTap: () async {
-                      print('Tapped logout');
-                      await _auth.logOut();
-                      if (context.mounted) {
-                        int count = 0;
-                        Navigator.of(context).popUntil((_) => count++ >= 2);
-                      }
-                    },
-                  ),
-                ],
-              ),
-            ),
+                  )
+                : null,
             body: Stack(alignment: AlignmentDirectional.topCenter, children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(30.0, 130.0, 30.0, 0.0),
@@ -237,12 +241,14 @@ class _ProfileState extends State<Profile> {
                                     ),
                                   ),
                                 ),
-                                child: const Padding(
-                                  padding: EdgeInsets.fromLTRB(
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(
                                       40.0, 20.0, 40.0, 10.0),
                                   child: Text(
-                                    'Your comments',
-                                    style: TextStyle(
+                                    _uid == _auth.getCurrentUid()
+                                        ? 'Your comments'
+                                        : 'Comments',
+                                    style: const TextStyle(
                                       fontFamily: 'Josefin Sans',
                                       fontWeight: FontWeight.bold,
                                       color: Colors.black,
@@ -342,13 +348,12 @@ class _ProfileState extends State<Profile> {
                   height: 160,
                   width: 160,
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.white, width: 5.0),
-                    shape: BoxShape.circle,
-                    image: DecorationImage(
-                      fit: BoxFit.fill,
-                      image: NetworkImage(_auth.getProfileImage(160)),
-                    )
-                  ),
+                      border: Border.all(color: Colors.white, width: 5.0),
+                      shape: BoxShape.circle,
+                      image: DecorationImage(
+                        fit: BoxFit.fill,
+                        image: NetworkImage(_profilePic),
+                      )),
                 ),
               )
             ]),

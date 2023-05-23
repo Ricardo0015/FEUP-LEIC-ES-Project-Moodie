@@ -37,7 +37,7 @@ class _HeaderState extends State<Header> {
         toolbarHeight: _height,
         flexibleSpace: SafeArea(
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               _includeBackButton
                   ? IconButton(
@@ -47,7 +47,7 @@ class _HeaderState extends State<Header> {
                   Navigator.pop(context);
                 },
               )
-                  : const SizedBox(),
+                  : const SizedBox(width: 25),
               Text(
                 'Moodie',
                 style: TextStyle(

@@ -8,6 +8,7 @@ import 'package:moodie/screens/write_comment.dart';
 import 'package:moodie/services/authentication/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/services/firestore_service.dart';
+import 'package:moodie/common/loadingpage.dart';
 import 'package:moodie/globals.dart' as globals;
 
 class Movie extends StatefulWidget {
@@ -28,15 +29,18 @@ class Movie extends StatefulWidget {
 
 class _MovieState extends State<Movie> {
   List<Comment> _listComments = [];
-  List<String> _listProfilePics = [];
+  final List<String> _listProfilePics = [];
+  final List<String> _listDisplayNames = [];
   int _numComments = 20;
   Map _info = {};
   List<MoodRating> _moodRatings = [];
   bool _loading = true;
+  bool _rated = false;
   late int _id;
   late TmdbService _tmdb;
   final AuthService _auth = AuthService();
   late FirestoreService _fss;
+  late String _currentDisplayName;
 
   void loadComments() async {
     Map result = (await _tmdb.getMovieDetails(_id));
@@ -47,16 +51,33 @@ class _MovieState extends State<Movie> {
 
     for (Comment comment in result2) {
       String profileImage =
-          (await _auth.getProfileImageWithUID(50, comment.getUserId()))!;
+          (await _auth.getProfileImageWithUID(50, comment.getUserId()));
       print(profileImage);
       _listProfilePics.add(profileImage);
     }
+
+    for (Comment comment in result2) {
+      String displayName =
+      (await _fss.getDisplayNameById(comment.getUserId()));
+      _listDisplayNames.add(displayName);
+    }
+
     setState(() {
       _info = result;
       _listComments = result2;
       _moodRatings = result3;
       _loading = false;
       _numComments = 20 < _listComments.length ? 20 : _listComments.length;
+      double sum = 0;
+      if(_listComments.isEmpty) {
+        _rated = false;
+      }
+      else {
+        for (MoodRating m in _moodRatings) {
+          sum += m.getRating();
+        }
+        sum == 0 ? _rated = false : _rated = true;
+      }
     });
   }
 
@@ -79,7 +100,7 @@ class _MovieState extends State<Movie> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const CircularProgressIndicator();
+      return const LoadingPage();
     } else {
       return Container(
           key: const Key("movieScreen"),
@@ -224,7 +245,7 @@ class _MovieState extends State<Movie> {
                                       )),
                                 ),
                                 SizedBox(
-                                    height: 60,
+                                    height: _rated? 60 : 0,
                                     child: ListView.builder(
                                         scrollDirection: Axis.horizontal,
                                         padding: EdgeInsets.zero,
@@ -261,14 +282,23 @@ class _MovieState extends State<Movie> {
                                                       left: 0,
                                                       child: SizedBox(
                                                         width: _listComments
-                                                                .isEmpty
+                                                            .isEmpty
                                                             ? 0
+                                                            : (_moodRatings[index].getRating() /
+                                                            _listComments
+                                                                .length <
+                                                            20 &&
+                                                            _moodRatings[index].getRating() /
+                                                                _listComments
+                                                                    .length >
+                                                                0)
+                                                            ? 20
                                                             : (_moodRatings[index]
-                                                                        .getRating() /
-                                                                    _listComments
-                                                                        .length) *
-                                                                110 /
-                                                                100,
+                                                            .getRating() /
+                                                            _listComments
+                                                                .length) *
+                                                            110 /
+                                                            100,
                                                         height: 30.0,
                                                         child: DecoratedBox(
                                                           decoration:
@@ -304,7 +334,7 @@ class _MovieState extends State<Movie> {
                                                   ]));
                                         })),
                                 SizedBox(
-                                    height: 30,
+                                    height: _rated? 30 : 0,
                                     child: ListView.builder(
                                         scrollDirection: Axis.horizontal,
                                         padding: EdgeInsets.zero,
@@ -341,15 +371,24 @@ class _MovieState extends State<Movie> {
                                                       left: 0,
                                                       child: SizedBox(
                                                         width: _listComments
-                                                                .isEmpty
+                                                            .isEmpty
                                                             ? 0
+                                                            : (_moodRatings[index + 3].getRating() /
+                                                            _listComments
+                                                                .length <
+                                                            20 &&
+                                                            _moodRatings[index + 3].getRating() /
+                                                                _listComments
+                                                                    .length >
+                                                                0)
+                                                            ? 20
                                                             : (_moodRatings[index +
-                                                                            3]
-                                                                        .getRating() /
-                                                                    _listComments
-                                                                        .length) *
-                                                                110 /
-                                                                100,
+                                                            3]
+                                                            .getRating() /
+                                                            _listComments
+                                                                .length) *
+                                                            110 /
+                                                            100,
                                                         height: 30.0,
                                                         child: DecoratedBox(
                                                           decoration:
@@ -546,7 +585,7 @@ class _MovieState extends State<Movie> {
                                                       MaterialPageRoute(
                                                         builder: (context) => _auth
                                                                 .isLoggedIn()
-                                                            ? const Profile()
+                                                            ? Profile(userId: _listComments[index].getUserId())
                                                             : const ProfileLoginWrapper(),
                                                       ),
                                                     );
@@ -559,24 +598,55 @@ class _MovieState extends State<Movie> {
                                                     bottom: 15),
                                                 child: Container(
                                                     decoration:
-                                                        const BoxDecoration(
+                                                    const BoxDecoration(
                                                       borderRadius:
-                                                          BorderRadius.all(
+                                                      BorderRadius.all(
                                                         Radius.circular(20.0),
                                                       ),
                                                       color: Color(0xff923872),
                                                     ),
                                                     child: Padding(
                                                       padding:
-                                                          const EdgeInsets.all(
-                                                              5.0),
+                                                      const EdgeInsets.all(
+                                                          5.0),
                                                       child: Column(children: [
+                                                        SizedBox(
+                                                            width: MediaQuery.of(
+                                                                context)
+                                                                .size
+                                                                .width *
+                                                                0.6,
+                                                            child: Padding(
+                                                                padding:
+                                                                const EdgeInsets
+                                                                    .all(
+                                                                    5.0),
+                                                                child: Text(
+                                                                  _listDisplayNames[index],
+                                                                  softWrap:
+                                                                  false,
+                                                                  overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
+                                                                  style:
+                                                                  const TextStyle(
+                                                                    fontFamily:
+                                                                    'Josefin Sans',
+                                                                    fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                                    fontSize:
+                                                                    20,
+                                                                    color: Colors
+                                                                        .white,
+                                                                  ),
+                                                                ))),
                                                         Padding(
                                                             padding:
-                                                                const EdgeInsets
-                                                                        .only(
-                                                                    bottom:
-                                                                        5.0),
+                                                            const EdgeInsets
+                                                                .only(
+                                                                bottom:
+                                                                5.0),
                                                             child: InkWell(
                                                               onTap: () {
                                                                 Navigator.push(
@@ -584,68 +654,66 @@ class _MovieState extends State<Movie> {
                                                                   MaterialPageRoute(
                                                                       builder: (context) => ViewComment(
                                                                           comment: _listComments[
-                                                                              index],
+                                                                          index],
                                                                           ffs:
-                                                                              _fss,
-                                                                          movieId: widget
-                                                                              .id,
+                                                                          _fss,
                                                                           reloadComments:
-                                                                              loadComments)),
+                                                                          loadComments)),
                                                                 );
                                                               },
                                                               child: Container(
                                                                 padding:
-                                                                    const EdgeInsets
-                                                                            .fromLTRB(
-                                                                        10.0,
-                                                                        5.0,
-                                                                        10.0,
-                                                                        5.0),
+                                                                const EdgeInsets
+                                                                    .fromLTRB(
+                                                                    10.0,
+                                                                    5.0,
+                                                                    10.0,
+                                                                    5.0),
                                                                 decoration:
-                                                                    BoxDecoration(
+                                                                BoxDecoration(
                                                                   borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              20.0),
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                      20.0),
                                                                   color: const Color(
                                                                       0xff6F1C54),
                                                                 ),
                                                                 child: Padding(
                                                                     padding:
-                                                                        const EdgeInsets.all(
-                                                                            15),
+                                                                    const EdgeInsets.all(
+                                                                        15),
                                                                     child:
-                                                                        Container(
+                                                                    Container(
                                                                       width: MediaQuery.of(context)
-                                                                              .size
-                                                                              .width *
+                                                                          .size
+                                                                          .width *
                                                                           0.6,
                                                                       constraints:
-                                                                          BoxConstraints(
+                                                                      BoxConstraints(
                                                                         maxHeight:
-                                                                            MediaQuery.of(context).size.height *
-                                                                                0.1,
+                                                                        MediaQuery.of(context).size.height *
+                                                                            0.1,
                                                                       ),
                                                                       child:
-                                                                          SingleChildScrollView(
+                                                                      SingleChildScrollView(
                                                                         scrollDirection:
-                                                                            Axis.vertical,
+                                                                        Axis.vertical,
                                                                         child:
-                                                                            Text(
+                                                                        Text(
                                                                           _listComments[index]
                                                                               .getComment(),
                                                                           softWrap:
-                                                                              true,
+                                                                          true,
                                                                           style:
-                                                                              const TextStyle(
+                                                                          const TextStyle(
                                                                             fontFamily:
-                                                                                'Josefin Sans',
+                                                                            'Josefin Sans',
                                                                             fontWeight:
-                                                                                FontWeight.bold,
+                                                                            FontWeight.bold,
                                                                             fontSize:
-                                                                                20,
+                                                                            20,
                                                                             color:
-                                                                                Colors.white,
+                                                                            Colors.white,
                                                                           ),
                                                                         ),
                                                                       ),
@@ -656,65 +724,65 @@ class _MovieState extends State<Movie> {
                                                             height: 30,
                                                             child: ListView
                                                                 .builder(
-                                                                    scrollDirection:
-                                                                        Axis
-                                                                            .horizontal,
-                                                                    padding:
-                                                                        EdgeInsets
-                                                                            .zero,
-                                                                    physics:
-                                                                        const NeverScrollableScrollPhysics(),
-                                                                    shrinkWrap:
-                                                                        true,
-                                                                    itemCount:
-                                                                        3,
-                                                                    itemBuilder:
-                                                                        (BuildContext
-                                                                                ctx,
-                                                                            idx) {
-                                                                      return Padding(
-                                                                          padding: const EdgeInsets.only(
-                                                                              left:
-                                                                                  5,
-                                                                              right:
-                                                                                  5),
-                                                                          child:
-                                                                              Stack(alignment: AlignmentDirectional.center, children: [
-                                                                            SizedBox(
-                                                                              width: 80.0,
-                                                                              height: 28.0,
-                                                                              child: DecoratedBox(
-                                                                                decoration: BoxDecoration(
-                                                                                  borderRadius: BorderRadius.circular(15.0),
-                                                                                  color: const Color(0xff6F1C54),
-                                                                                ),
+                                                                scrollDirection:
+                                                                Axis
+                                                                    .horizontal,
+                                                                padding:
+                                                                EdgeInsets
+                                                                    .zero,
+                                                                physics:
+                                                                const NeverScrollableScrollPhysics(),
+                                                                shrinkWrap:
+                                                                true,
+                                                                itemCount:
+                                                                3,
+                                                                itemBuilder:
+                                                                    (BuildContext
+                                                                ctx,
+                                                                    idx) {
+                                                                  return Padding(
+                                                                      padding: const EdgeInsets.only(
+                                                                          left:
+                                                                          5,
+                                                                          right:
+                                                                          5),
+                                                                      child:
+                                                                      Stack(alignment: AlignmentDirectional.center, children: [
+                                                                        SizedBox(
+                                                                          width: 80.0,
+                                                                          height: 28.0,
+                                                                          child: DecoratedBox(
+                                                                            decoration: BoxDecoration(
+                                                                              borderRadius: BorderRadius.circular(15.0),
+                                                                              color: const Color(0xff6F1C54),
+                                                                            ),
+                                                                          ),
+                                                                        ),
+                                                                        Positioned(
+                                                                          left: 0,
+                                                                          child: SizedBox(
+                                                                            width: (_listComments[index].getMoods()[idx].getRating() < 20 && _listComments[index].getMoods()[idx].getRating() > 0) ? 20 : _listComments[index].getMoods()[idx].getRating() * 80 / 100,
+                                                                            height: 28.0,
+                                                                            child: DecoratedBox(
+                                                                              decoration: BoxDecoration(
+                                                                                borderRadius: BorderRadius.circular(15.0),
+                                                                                color: Color(_listComments[index].getMoods()[idx].getMood().getMediumColor()),
                                                                               ),
                                                                             ),
-                                                                            Positioned(
-                                                                              left: 0,
-                                                                              child: SizedBox(
-                                                                                width: _listComments[index].getMoods()[idx].getRating() * 80 / 100,
-                                                                                height: 28.0,
-                                                                                child: DecoratedBox(
-                                                                                  decoration: BoxDecoration(
-                                                                                    borderRadius: BorderRadius.circular(15.0),
-                                                                                    color: Color(_listComments[index].getMoods()[idx].getMood().getMediumColor()),
-                                                                                  ),
-                                                                                ),
-                                                                              ),
-                                                                            ),
-                                                                            Text(
-                                                                              _listComments[index].getMoods()[idx].getMood().getMoodName(),
-                                                                              textAlign: TextAlign.center,
-                                                                              style: const TextStyle(
-                                                                                fontFamily: 'Josefin Sans',
-                                                                                fontWeight: FontWeight.bold,
-                                                                                fontSize: 15,
-                                                                                color: Colors.white,
-                                                                              ),
-                                                                            ),
-                                                                          ]));
-                                                                    })),
+                                                                          ),
+                                                                        ),
+                                                                        Text(
+                                                                          _listComments[index].getMoods()[idx].getMood().getMoodName(),
+                                                                          textAlign: TextAlign.center,
+                                                                          style: const TextStyle(
+                                                                            fontFamily: 'Josefin Sans',
+                                                                            fontWeight: FontWeight.bold,
+                                                                            fontSize: 15,
+                                                                            color: Colors.white,
+                                                                          ),
+                                                                        ),
+                                                                      ]));
+                                                                })),
                                                       ]),
                                                     )))
                                           ]);

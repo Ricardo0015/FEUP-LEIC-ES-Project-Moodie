@@ -12,6 +12,7 @@ import 'package:moodie/services/firestore_service.dart';
 import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'package:moodie/globals.dart' as globals;
+import 'package:moodie/common/loadingpage.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -54,7 +55,7 @@ class _HomepageState extends State<Homepage> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const CircularProgressIndicator();
+      return const LoadingPage();
     } else {
       return Container(
         key: const Key("Homepage"),
@@ -285,6 +286,7 @@ class MyApp extends StatelessWidget {
         value: AuthService().user,
         child: MaterialApp(
             title: 'Moodie',
+            debugShowCheckedModeBanner: false,
             theme: ThemeData(
 // This is the theme of your application.
 //

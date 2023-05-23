@@ -11,6 +11,6 @@ class ProfileLoginWrapper extends StatelessWidget {
   Widget build(BuildContext context) {
     final user = Provider.of<User?>(context);
 
-    return user == null ? const LoginRegisterWrapper() : Profile();
+    return user == null ? const LoginRegisterWrapper() : Profile(userId: user.uid);
   }
 }
