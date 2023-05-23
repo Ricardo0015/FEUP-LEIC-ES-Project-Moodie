@@ -13,5 +13,5 @@
 #    Then I expect the text "<validMovie>" to be present
 #    Examples:
 #      | validMovie               |
-#      | Laid-Back Camp The Movie |
+#      | The Last: Naruto the Movie |
 #      | Boruto: Naruto the Movie |

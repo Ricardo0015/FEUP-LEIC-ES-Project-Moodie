@@ -13,9 +13,9 @@ class WriteComment extends StatefulWidget {
 
   const WriteComment(
       {super.key,
-        required this.movieId,
-        required this.ffs,
-        required this.reloadComments});
+      required this.movieId,
+      required this.ffs,
+      required this.reloadComments});
 
   @override
   State<WriteComment> createState() => _WriteCommentState();
@@ -47,9 +47,8 @@ class _WriteCommentState extends State<WriteComment> {
     });
   }
 
-  void loadProfilePic() async {
-    String result =
-    await _auth.getProfileImage(40);
+  void loadProfilePic() {
+    String result = _auth.getProfileImage(40);
     setState(() {
       _profilePic = result;
     });
@@ -68,6 +67,7 @@ class _WriteCommentState extends State<WriteComment> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: const Key("writeCommentPage"),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -97,9 +97,9 @@ class _WriteCommentState extends State<WriteComment> {
                             shape: const CircleBorder(),
                             child: ClipOval(
                                 child: Image.network(
-                                  _profilePic,
-                                  fit: BoxFit.cover,
-                                )),
+                              _profilePic,
+                              fit: BoxFit.cover,
+                            )),
                             onPressed: () {
                               Navigator.push(
                                 context,
@@ -122,7 +122,7 @@ class _WriteCommentState extends State<WriteComment> {
                                 borderRadius: BorderRadius.circular(10.0),
                               ),
                               backgroundColor:
-                              const Color.fromRGBO(146, 56, 114, 1),
+                                  const Color.fromRGBO(146, 56, 114, 1),
                             ),
                             child: const Icon(Icons.arrow_back_ios_new),
                             onPressed: () {
@@ -158,7 +158,8 @@ class _WriteCommentState extends State<WriteComment> {
                               decoration: InputDecoration(
                                 errorStyle: const TextStyle(height: 0),
                                 contentPadding: const EdgeInsets.all(10.0),
-                                fillColor: const Color.fromRGBO(146, 56, 114, 1),
+                                fillColor:
+                                    const Color.fromRGBO(146, 56, 114, 1),
                                 filled: true,
                                 hintText: 'Write a comment',
                                 hintStyle: const TextStyle(
@@ -176,13 +177,13 @@ class _WriteCommentState extends State<WriteComment> {
                                 border: InputBorder.none,
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
-                                  borderSide:
-                                  const BorderSide(color: Colors.transparent),
+                                  borderSide: const BorderSide(
+                                      color: Colors.transparent),
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
-                                  borderSide:
-                                  const BorderSide(color: Colors.transparent),
+                                  borderSide: const BorderSide(
+                                      color: Colors.transparent),
                                 ),
                               ),
                             ),
@@ -213,6 +214,7 @@ class _WriteCommentState extends State<WriteComment> {
                   ),
                 ),
                 SizedBox(
+                  key: const Key("moodSlider"),
                   height: MediaQuery.of(context).size.height * 0.3,
                   child: ListView.builder(
                     itemCount: 5,
@@ -220,11 +222,14 @@ class _WriteCommentState extends State<WriteComment> {
                       return SliderTheme(
                         data: SliderThemeData(
                           inactiveTrackColor: Color(
-                              _moodRatings[index].getMood().getDarkColor()).withOpacity(0.8),
+                                  _moodRatings[index].getMood().getDarkColor())
+                              .withOpacity(0.8),
                           thumbColor: Color(
                               _moodRatings[index].getMood().getLightColor()),
-                          activeTrackColor: Color(
-                              _moodRatings[index].getMood().getMediumColor()).withOpacity(0.9),
+                          activeTrackColor: Color(_moodRatings[index]
+                                  .getMood()
+                                  .getMediumColor())
+                              .withOpacity(0.9),
                           disabledActiveTrackColor: Colors.white,
                           thumbShape: const RoundSliderThumbShape(
                               enabledThumbRadius: 21),
@@ -260,14 +265,12 @@ class _WriteCommentState extends State<WriteComment> {
                   child: ElevatedButton(
                     key: const Key("createCommentButton"),
                     style: ElevatedButton.styleFrom(
-                      minimumSize: Size(
-                          MediaQuery.of(context).size.width * 0.1,
+                      minimumSize: Size(MediaQuery.of(context).size.width * 0.1,
                           MediaQuery.of(context).size.width * 0.1),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10.0),
                       ),
-                      backgroundColor:
-                      const Color.fromRGBO(146, 56, 114, 1),
+                      backgroundColor: const Color.fromRGBO(146, 56, 114, 1),
                     ),
                     child: const Icon(Icons.check_rounded),
                     onPressed: () async {
