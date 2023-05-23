@@ -5,11 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:moodie/common/header.dart';
 import 'package:moodie/common/search_bar.dart';
 import 'package:moodie/screens/movie.dart';
+import 'package:moodie/screens/search_results.dart';
 import 'package:moodie/services/authentication/auth_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:provider/provider.dart';
 import 'firebase_options.dart';
+import 'package:moodie/globals.dart' as globals;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -75,7 +77,7 @@ class _HomepageState extends State<Homepage> {
                 padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 5.0),
                 child: Container(
                   alignment: Alignment.center,
-                  height: MediaQuery.of(context).size.height * 0.7,
+                  height: MediaQuery.of(context).size.height * 0.57,
                   padding: const EdgeInsets.all(20.0),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(30.0),
@@ -160,6 +162,90 @@ class _HomepageState extends State<Homepage> {
                               );
                             },
                           ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20.0, 15.0, 20.0, 5.0),
+                child: Container(
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.all(20.0),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30.0),
+                    color: const Color.fromRGBO(112, 29, 83, 1),
+                  ),
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 1.5, bottom: 0.5),
+                        child: Column(
+                          children: [
+                            const Padding(
+                              padding: EdgeInsets.only(bottom: 8.0),
+                              child: Text(
+                                'SEARCH BY MOOD',
+                                style: TextStyle(
+                                  fontFamily: 'Josefin Sans',
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                  fontSize: 24,
+                                ),
+                              ),
+                            ),
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 7, // gap between adjacent chips
+                              runSpacing: 7.0, // gap between lines
+                              children: List.generate(
+                                5,
+                                (index) {
+                                  return InkWell(
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) => SearchResults(
+                                                queryInput: "",
+                                                tmdb: _tmdb,
+                                                fss: _fss,
+                                                filter: globals.moods[index])),
+                                      );
+                                    },
+                                    child: UnconstrainedBox(
+                                      child: Container(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.21,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(15.0),
+                                          color:
+                                              Color.fromRGBO(146, 56, 114, 1),
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Text(
+                                            globals.moods[index].getMoodName(),
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                              fontFamily: 'Josefin Sans',
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 15,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],

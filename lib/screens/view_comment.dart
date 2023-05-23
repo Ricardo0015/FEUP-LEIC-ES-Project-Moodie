@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:moodie/models/comment.dart';
-import 'package:moodie/models/mood.dart';
 import 'package:moodie/models/mood_rating.dart';
 import 'package:moodie/screens/profile.dart';
 import 'package:moodie/services/authentication/auth_service.dart';
 import 'package:moodie/services/firestore_service.dart';
-import 'package:moodie/globals.dart' as globals;
 
 class ViewComment extends StatefulWidget {
   final FirestoreService ffs;
@@ -29,7 +27,7 @@ class _ViewCommentState extends State<ViewComment> {
   final AuthService _auth = AuthService();
   late int _movieId;
   late FirestoreService _ffs;
-  late Comment _comment;
+  late final Comment _comment;
   String _errorMessage = '';
   late Function _reloadComments;
   late List<MoodRating> _moodRatings;
@@ -43,9 +41,8 @@ class _ViewCommentState extends State<ViewComment> {
     _ffs = widget.ffs;
     _reloadComments = widget.reloadComments;
     _comment = widget.comment;
-    _moodRatings = _comment.getMoods()
-      ..sort((a, b) =>
-          a.getMood().getMoodName().compareTo(b.getMood().getMoodName()));
+    _moodRatings =_comment.getMoodsCopy()..sort((a, b) =>
+        a.getMood().getMoodName().compareTo(b.getMood().getMoodName())); //Create deep copy of list
     _isAuthor = _auth.getCurrentUid() == _comment.getUserId();
     _commentEdited = _comment.getComment();
     super.initState();

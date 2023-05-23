@@ -53,6 +53,8 @@ class _ProfileState extends State<Profile> {
 
   @override
   Widget build(BuildContext context) {
+
+    print(_auth.getCurrentDisplayName());
     if (_loading) {
       return const CircularProgressIndicator();
     } else {

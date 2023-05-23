@@ -9,11 +9,11 @@ class Comment {
 
   Comment(String id, String comment, List<MoodRating> moods, int movieId,
       String userId) {
-    this._id = id;
-    this._comment = comment;
-    this._moodRatings = moods;
-    this._movieId = movieId;
-    this._userId = userId;
+    _id = id;
+    _comment = comment;
+    _moodRatings = moods;
+    _movieId = movieId;
+    _userId = userId;
   }
 
   String getId() {
@@ -26,6 +26,15 @@ class Comment {
 
   List<MoodRating> getMoods() {
     return _moodRatings
+      ..sort((b, a) => (a.getRating().compareTo(b.getRating())));
+  }
+
+  List<MoodRating> getMoodsCopy() {
+    List<MoodRating> result = [];
+    for (var element in _moodRatings) {
+      result.add(MoodRating(element.getMood(), element.getRating()));
+    }
+    return result
       ..sort((b, a) => (a.getRating().compareTo(b.getRating())));
   }
 

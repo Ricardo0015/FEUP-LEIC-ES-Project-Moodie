@@ -5,7 +5,7 @@ class AuthService {
 
   //Auth Change user stream
   Stream<User?> get user {
-    return _auth.authStateChanges();
+    return _auth.userChanges();
   }
 
   bool isLoggedIn() {
