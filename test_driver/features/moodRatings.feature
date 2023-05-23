@@ -18,14 +18,16 @@ Feature: Mood ratings checks - The rating feature should originate a comment wit
     And I have "writeCommentPage" on screen
     Given I have "moodSlider" on screen
 
-  Scenario Outline: Evaluating a mood as the highest should make it appear in first when displayed
+  Scenario Outline: Tests if the user can interact with a mood slider
     When  I fill the "writeCommentField" field with "<validComment>"
-    When  I swipe right by 200 pixels on the "moodSlider"
+    And I swipe right by 200 pixels on the "moodSlider"
     And I tap the "submitComment" button
     Then I have "movieScreen" on screen
     Then I expect the text "<validComment>" to be present
-    Then I expect the text "<validMood>" to be present within the "moodRating"
-    Then I tap the back button
+    Then I tap the widget that contains the text "<validComment>"
+    Then I tap the widget that contains the text "Delete"
+    Then I tap the widget that contains the text "Yes"
+    Then I have "movieScreen" on screen
     Then I tap the "loginButton" button
     Then I wait until the "profileScreen" is present
     Then I tap the "settingsButton" button

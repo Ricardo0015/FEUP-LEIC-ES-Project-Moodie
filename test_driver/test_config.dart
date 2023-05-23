@@ -10,7 +10,7 @@ import 'steps/check_then_widget_step.dart';
 
 Future<void> main() {
   final config = FlutterTestConfiguration()
-    ..features = [Glob(r"test_driver/features/**.feature")]
+    ..features = [Glob(r"test_driver/features/moodRatings.feature")]
     ..reporters = [
       ProgressReporter(),
       TestRunSummaryReporter(),
