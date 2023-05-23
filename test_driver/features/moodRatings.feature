@@ -19,9 +19,9 @@ Feature: Mood ratings checks - The rating feature should originate a comment wit
     Given I have "moodSlider" on screen
 
   Scenario Outline: Tests if the user can interact with a mood slider
-    When  I fill the "writeCommentField" field with "<validComment>"
+    When  I fill the "createComment" field with "<validComment>"
     And I swipe right by 200 pixels on the "moodSlider"
-    And I tap the "submitComment" button
+    And I tap the "createCommentButton" button
     Then I have "movieScreen" on screen
     Then I expect the text "<validComment>" to be present
     Then I tap the widget that contains the text "<validComment>"
