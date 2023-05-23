@@ -121,6 +121,7 @@ class _WriteCommentState extends State<WriteComment> {
                           Padding(
                             padding: const EdgeInsets.only(right: 20.0),
                             child: TextFormField(
+                              key: const Key('commentBox'),
                               minLines: 10,
                               maxLines: 20,
                               maxLength: 1000,
@@ -239,6 +240,7 @@ class _WriteCommentState extends State<WriteComment> {
                 Padding(
                   padding: const EdgeInsets.only(left: 8.0),
                   child: ElevatedButton(
+                    key: const Key("createCommentButton"),
                     style: ElevatedButton.styleFrom(
                       minimumSize: Size(
                           MediaQuery.of(context).size.width * 0.1,

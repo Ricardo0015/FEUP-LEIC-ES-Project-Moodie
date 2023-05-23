@@ -447,6 +447,7 @@ class _MovieState extends State<Movie> {
                                                       const Color(0xff923872),
                                                 ),
                                                 child: IconButton(
+                                                  key: const Key("createComment"),
                                                   color: Colors.white,
                                                   icon: const Icon(Icons.add),
                                                   onPressed: () {
