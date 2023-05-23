@@ -89,20 +89,32 @@ class AuthService {
   }
 
   String getProfileImage(int size) {
-    if(_auth.currentUser == null){
+    if (_auth.currentUser == null) {
       return 'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp';
     } else {
-      return Gravatar(_auth.currentUser!.email!).imageUrl(size: size,
+      return Gravatar(_auth.currentUser!.email!).imageUrl(
+          size: size,
           defaultImage: Uri.encodeFull(
               'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp'));
-      }
     }
+  }
 
-  Future<String> getProfileImageWithUID(int size, String uid) async{
+  String getProfileImageWithEmail(int size, String? email) {
+    if(email == null) return 'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp';
+    return Gravatar(email).imageUrl(
+        size: size,
+        defaultImage: Uri.encodeFull(
+            'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp'));
+  }
+
+  Future<String> getProfileImageWithUID(int size, String uid) async {
     String? email = await _fss.getUserEmail(uid);
-    if(email == null){
+    if (email == null) {
       return 'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp';
     }
-    return Gravatar(email).imageUrl(size: size, defaultImage: Uri.encodeFull('https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp'));
+    return Gravatar(email).imageUrl(
+        size: size,
+        defaultImage: Uri.encodeFull(
+            'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp'));
   }
 }
