@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/mockito.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/models/comment.dart';
 import 'package:moodie/models/mood_rating.dart';
@@ -9,10 +9,13 @@ class MockFirestoreService extends Mock implements FirestoreService {}
 
 void main() {
   group('FirestoreService', () {
-    test('Edit Comment', () {
-      // Create an instance of MockFirestoreService
-      final firestore = MockFirestoreService();
+    late MockFirestoreService fss;
 
+    setUp(() {
+      fss = MockFirestoreService();
+    });
+
+    test('Edit Comment', () async {
       // Define the original comment details
       var originalComment = Comment(
         'comment_id',
@@ -33,8 +36,11 @@ void main() {
       ];
 
       // Stub the editComment method to return the updated comment
-      when(firestore.editComment(originalComment, newComment, newMoodRatings))
-          .thenReturn(Comment(
+      when(() => fss.editComment(
+        originalComment,
+        newComment,
+        newMoodRatings,
+      )).thenAnswer((_) async => Comment(
         'comment_id',
         newComment,
         newMoodRatings,
@@ -43,14 +49,20 @@ void main() {
       ));
 
       // Call the editComment method of MockFirestoreService
-      var updatedComment = firestore.editComment(
-          originalComment, newComment, newMoodRatings);
+      var updatedComment = await fss.editComment(
+        originalComment,
+        newComment,
+        newMoodRatings,
+      );
 
       // Verify that the comment is updated with the new details
       expect(updatedComment?.getComment(), newComment);
       expect(updatedComment?.getMoods(), newMoodRatings);
-      verify(firestore.editComment(originalComment, newComment, newMoodRatings))
-          .called(1);
+      verify(() => fss.editComment(
+        originalComment,
+        newComment,
+        newMoodRatings,
+      )).called(1);
     });
   });
 }

@@ -34,5 +34,5 @@ Feature: Mood ratings checks - The rating feature should originate a comment wit
     Then I tap the "logoutButton" button
 
     Examples:
-      | validComment | validMood |
-      | test         | Sad       |
+      | validComment |
+      | Test         |
