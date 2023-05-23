@@ -264,4 +264,14 @@ class FirestoreService {
     );
     return results;
   }
+
+  Future<String> getDisplayNameById(String uid) async {
+    return await _dbUsers.doc(uid).get().then(
+          (DocumentSnapshot doc) {
+        final values = doc.data() as Map<String, dynamic>;
+        return values['displayName'];
+      },
+      onError: (e) => print("Error completing: $e"),
+    );
+  }
 }
