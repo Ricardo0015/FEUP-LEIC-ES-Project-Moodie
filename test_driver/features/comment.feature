@@ -63,7 +63,7 @@ Feature: Comment checks - The commenting feature should react appropriately give
     And I tap the widget that contains the text "Delete"
     And I tap the widget that contains the text "Yes"
     Then I have "movieScreen" on screen
-    Then I expect the text "validDeletion>" to be absent
+    Then I expect the text "<validDeletion>" to be absent
     Then I tap the "loginButton" button
     Then I wait until the "profileScreen" is present
     Then I tap the "settingsButton" button
