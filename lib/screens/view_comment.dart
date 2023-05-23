@@ -201,6 +201,7 @@ class _ViewCommentState extends State<ViewComment> {
                         Padding(
                           padding: const EdgeInsets.only(top: 8.0),
                           child: ElevatedButton(
+                            key: const Key("returnButton"),
                             style: ElevatedButton.styleFrom(
                               minimumSize: Size(
                                   MediaQuery.of(context).size.width * 0.1,
@@ -226,6 +227,7 @@ class _ViewCommentState extends State<ViewComment> {
                           Padding(
                             padding: const EdgeInsets.only(right: 20.0),
                             child: TextFormField(
+                              key: const Key('editCommentBox'),
                               initialValue: _comment.getComment(),
                               enabled: _editActive,
                               minLines: 10,
@@ -422,6 +424,7 @@ class _ViewCommentState extends State<ViewComment> {
                     padding: const EdgeInsets.only(left: 8.0),
                     child: _isAuthor
                         ? ElevatedButton(
+                      key: const Key("editCommentButton"),
                       style: ElevatedButton.styleFrom(
                         minimumSize: Size(
                             MediaQuery.of(context).size.width * 0.1,

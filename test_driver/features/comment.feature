@@ -30,4 +30,44 @@ Feature: Comment checks - The commenting feature should react appropriately give
 
   Scenario Outline: Editing the text of the comment and pressing the submit button should change the text of the comment and display it in the movie screen
     When I tap the widget that contains the text "Good movie"
-    And I
+    And I tap the widget that contains the text "Edit"
+    And I fill the "editCommentBox" field with "<validAddition>"
+    And I tap the "editCommentButton" button
+    Then I have "movieScreen" on screen
+    Then I expect the text "<validAddition>" to be present
+    Then I tap the "loginButton" button
+    Then I wait until the "profileScreen" is present
+    Then I tap the "settingsButton" button
+    Then I tap the "logoutButton" button
+    Examples:
+      | validAddition      |
+      | I enjoyed it a lot |
+
+  Scenario Outline: Deleting a comment but then cancelling should maintain the comment in the movie page
+    When I tap the widget that contains the text "I enjoyed it a lot"
+    And I tap the widget that contains the text "Delete"
+    And I tap the widget that contains the text "No"
+    And I tap the "returnButton" button
+    Then I have "movieScreen" on screen
+    Then I expect the text "<validMaintain>" to be present
+    Then I tap the "loginButton" button
+    Then I wait until the "profileScreen" is present
+    Then I tap the "settingsButton" button
+    Then I tap the "logoutButton" button
+    Examples:
+      | validMaintain      |
+      | I enjoyed it a lot |
+
+  Scenario Outline: Deleting a comment should remove it from being displayed in the movie page
+    When I tap the widget that contains the text "I enjoyed it a lot"
+    And I tap the widget that contains the text "Delete"
+    And I tap the widget that contains the text "Yes"
+    Then I have "movieScreen" on screen
+    Then I expect the text "validDeletion>" to be absent
+    Then I tap the "loginButton" button
+    Then I wait until the "profileScreen" is present
+    Then I tap the "settingsButton" button
+    Then I tap the "logoutButton" button
+    Examples:
+      | validDeletion      |
+      | I enjoyed it a lot |
