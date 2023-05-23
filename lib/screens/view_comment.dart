@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:moodie/common/loadingpage.dart';
 import 'package:moodie/models/comment.dart';
 import 'package:moodie/models/mood_rating.dart';
 import 'package:moodie/screens/profile.dart';
@@ -32,6 +33,8 @@ class _ViewCommentState extends State<ViewComment> {
   bool _editActive = false;
   late bool _isAuthor;
   late String _commentEdited;
+  late String _profilePic;
+  bool _loading = true;
 
   deleteCommentPopup(BuildContext context,
       {VoidCallback? yesClick, VoidCallback? noClick}) {
@@ -141,6 +144,18 @@ class _ViewCommentState extends State<ViewComment> {
     );
   }
 
+  void loadProfilePic() async {
+    setState(() {
+      _loading = true;
+    });
+    String result =
+        await _auth.getProfileImageWithUID(40, _comment.getUserId());
+    setState(() {
+      _profilePic = result;
+      _loading = false;
+    });
+  }
+
   @override
   void initState() {
     _ffs = widget.ffs;
@@ -153,11 +168,13 @@ class _ViewCommentState extends State<ViewComment> {
           .compareTo(b.getMood().getMoodName())); //Create deep copy of list
     _isAuthor = _auth.getCurrentUid() == _comment.getUserId();
     _commentEdited = _comment.getComment();
+    loadProfilePic();
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
+    if(_loading) return LoadingPage();
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -181,19 +198,26 @@ class _ViewCommentState extends State<ViewComment> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        IconButton(
-                          iconSize: 15,
-                          padding: EdgeInsets.zero,
-                          icon: Image.asset('./assets/images/avatar.png'),
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    Profile(userId: _comment.getUserId()),
-                              ),
-                            );
-                          },
+                        SizedBox(
+                          height: 40,
+                          width: 40,
+                          child: FloatingActionButton(
+                            shape: const CircleBorder(),
+                            child: ClipOval(
+                                child: Image.network(
+                              _profilePic,
+                              fit: BoxFit.cover,
+                            )),
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      Profile(userId: _comment.getUserId()),
+                                ),
+                              );
+                            },
+                          ),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(top: 8.0),

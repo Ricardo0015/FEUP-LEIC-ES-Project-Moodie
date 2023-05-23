@@ -98,7 +98,7 @@ class _RegisterState extends State<Register> {
                           SizedBox(
                             height: MediaQuery.of(context).size.height * 0.05,
                             child: TextFormField(
-                              key: const Key("emailField"),
+                              key: const Key("signupEmailField"),
                               onChanged: (val) {
                                 setState(() => email = val);
                                 setState(() {
@@ -155,7 +155,7 @@ class _RegisterState extends State<Register> {
                           SizedBox(
                             height: MediaQuery.of(context).size.height * 0.05,
                             child: TextFormField(
-                              key: const Key("usernameField"),
+                              key: const Key("signupUsernameField"),
                               onChanged: (val) {
                                 setState(() => username = val);
                                 setState(() {
@@ -212,7 +212,7 @@ class _RegisterState extends State<Register> {
                           SizedBox(
                             height: MediaQuery.of(context).size.height * 0.05,
                             child: TextFormField(
-                              key: const Key("passwordField"),
+                              key: const Key("signupPasswordField"),
                               onChanged: (val) {
                                 setState(() => password = val);
                                 setState(() {
@@ -337,6 +337,7 @@ class _RegisterState extends State<Register> {
                                 color: const Color(0xffCEB846),
                               ),
                               child: IconButton(
+                                  key: const Key("submitSignUpButton"),
                                   icon: const Icon(Icons.check_rounded),
                                   color: Colors.white,
                                   onPressed: () async {

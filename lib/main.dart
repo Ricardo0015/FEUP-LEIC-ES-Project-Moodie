@@ -286,6 +286,7 @@ class MyApp extends StatelessWidget {
         value: AuthService().user,
         child: MaterialApp(
             title: 'Moodie',
+            debugShowCheckedModeBanner: false,
             theme: ThemeData(
 // This is the theme of your application.
 //

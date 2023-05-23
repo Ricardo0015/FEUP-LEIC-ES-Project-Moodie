@@ -30,6 +30,7 @@ class _WriteCommentState extends State<WriteComment> {
   late Function _reloadComments;
   final List<Mood> _moods = globals.moods;
   late List<MoodRating> _moodRatings;
+  late String _profilePic;
 
   void initializeRatings() {
     List<MoodRating> result = [];
@@ -46,12 +47,21 @@ class _WriteCommentState extends State<WriteComment> {
     });
   }
 
+  void loadProfilePic() async {
+    String result =
+    await _auth.getProfileImage(40);
+    setState(() {
+      _profilePic = result;
+    });
+  }
+
   @override
   void initState() {
     _movieId = widget.movieId;
     _ffs = widget.ffs;
     _reloadComments = widget.reloadComments;
     initializeRatings();
+    loadProfilePic();
     super.initState();
   }
 
@@ -80,18 +90,26 @@ class _WriteCommentState extends State<WriteComment> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        IconButton(
-                          iconSize: 15,
-                          padding: EdgeInsets.zero,
-                          icon: Image.asset('./assets/images/avatar.png'),
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => Profile(userId: _auth.getCurrentUid()!),
-                              ),
-                            );
-                          },
+                        SizedBox(
+                          height: 40,
+                          width: 40,
+                          child: FloatingActionButton(
+                            shape: const CircleBorder(),
+                            child: ClipOval(
+                                child: Image.network(
+                                  _profilePic,
+                                  fit: BoxFit.cover,
+                                )),
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      Profile(userId: _auth.getCurrentUid()!),
+                                ),
+                              );
+                            },
+                          ),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(top: 8.0),
