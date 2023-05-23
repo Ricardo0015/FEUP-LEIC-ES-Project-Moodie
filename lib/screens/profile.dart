@@ -96,7 +96,7 @@ class _ProfileState extends State<Profile> {
                 softWrap: true,
               ),
               actions: [
-                Builder(
+                _auth.getCurrentUid() == _uid ? Builder(
                   builder: (context) => IconButton(
                     key: const Key("settingsButton"),
                     icon: const Icon(Icons.settings),
@@ -106,7 +106,7 @@ class _ProfileState extends State<Profile> {
                     tooltip:
                         MaterialLocalizations.of(context).openAppDrawerTooltip,
                   ),
-                ),
+                ) : const SizedBox(),
               ],
             ),
             endDrawer: _auth.getCurrentUid() == _uid
@@ -241,12 +241,14 @@ class _ProfileState extends State<Profile> {
                                     ),
                                   ),
                                 ),
-                                child: const Padding(
-                                  padding: EdgeInsets.fromLTRB(
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(
                                       40.0, 20.0, 40.0, 10.0),
                                   child: Text(
-                                    'Your comments',
-                                    style: TextStyle(
+                                    _uid == _auth.getCurrentUid()
+                                        ? 'Your comments'
+                                        : 'Comments',
+                                    style: const TextStyle(
                                       fontFamily: 'Josefin Sans',
                                       fontWeight: FontWeight.bold,
                                       color: Colors.black,

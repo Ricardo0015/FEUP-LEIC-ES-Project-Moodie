@@ -30,6 +30,7 @@ class Movie extends StatefulWidget {
 class _MovieState extends State<Movie> {
   List<Comment> _listComments = [];
   final List<String> _listProfilePics = [];
+  final List<String> _listDisplayNames = [];
   int _numComments = 20;
   Map _info = {};
   List<MoodRating> _moodRatings = [];
@@ -40,13 +41,6 @@ class _MovieState extends State<Movie> {
   final AuthService _auth = AuthService();
   late FirestoreService _fss;
   late String _currentDisplayName;
-
-  void getDisplayName(String uid) async{
-    String result = await _fss.getDisplayNameById(uid);
-    setState(() {
-      _currentDisplayName = result;
-    });
-  }
 
   void loadComments() async {
     Map result = (await _tmdb.getMovieDetails(_id));
@@ -61,6 +55,13 @@ class _MovieState extends State<Movie> {
       print(profileImage);
       _listProfilePics.add(profileImage);
     }
+
+    for (Comment comment in result2) {
+      String displayName =
+      (await _fss.getDisplayNameById(comment.getUserId()));
+      _listDisplayNames.add(displayName);
+    }
+
     setState(() {
       _info = result;
       _listComments = result2;
@@ -560,9 +561,6 @@ class _MovieState extends State<Movie> {
                                     shrinkWrap: true,
                                     itemCount: _numComments,
                                     itemBuilder: (BuildContext context, index) {
-                                      getDisplayName(_listComments[
-                                      index]
-                                          .getUserId());
                                       return Row(
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceEvenly,
@@ -623,7 +621,7 @@ class _MovieState extends State<Movie> {
                                                                     .all(
                                                                     5.0),
                                                                 child: Text(
-                                                                  _currentDisplayName,
+                                                                  _listDisplayNames[index],
                                                                   softWrap:
                                                                   false,
                                                                   overflow:
