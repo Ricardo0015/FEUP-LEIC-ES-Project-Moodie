@@ -385,7 +385,7 @@ class _SearchResultsState extends State<SearchResults> {
                             setState(() {
                               _moodFilter = [];
                             });
-                            loadMovies();
+                            loadMovies(newQuery: false);
                           },
                           icon: const Icon(
                             Icons.close,
