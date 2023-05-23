@@ -19,22 +19,16 @@ class _HeaderState extends State<Header> {
   final AuthService _auth = AuthService();
   late double _height;
   late bool _includeBackButton;
-  bool _loading = true;
 
   @override
   void initState() {
     _height = widget.height;
     _includeBackButton = widget.includeBackButton;
     super.initState();
-    _loading = false;
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) {
-      return const CircularProgressIndicator();
-    }
-    else {
       return AppBar(
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: false,
@@ -100,4 +94,3 @@ class _HeaderState extends State<Header> {
       );
     }
   }
-}
