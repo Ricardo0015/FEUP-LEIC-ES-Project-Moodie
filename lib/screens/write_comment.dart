@@ -88,7 +88,7 @@ class _WriteCommentState extends State<WriteComment> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const Profile(),
+                                builder: (context) => Profile(userId: _auth.getCurrentUid()!),
                               ),
                             );
                           },

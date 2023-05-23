@@ -29,7 +29,7 @@ class Movie extends StatefulWidget {
 
 class _MovieState extends State<Movie> {
   List<Comment> _listComments = [];
-  List<String> _listProfilePics = [];
+  final List<String> _listProfilePics = [];
   int _numComments = 20;
   Map _info = {};
   List<MoodRating> _moodRatings = [];
@@ -57,7 +57,7 @@ class _MovieState extends State<Movie> {
 
     for (Comment comment in result2) {
       String profileImage =
-          (await _auth.getProfileImageWithUID(50, comment.getUserId()))!;
+          (await _auth.getProfileImageWithUID(50, comment.getUserId()));
       print(profileImage);
       _listProfilePics.add(profileImage);
     }
@@ -586,7 +586,7 @@ class _MovieState extends State<Movie> {
                                                       MaterialPageRoute(
                                                         builder: (context) => _auth
                                                                 .isLoggedIn()
-                                                            ? const Profile()
+                                                            ? Profile(userId: _listComments[index].getUserId())
                                                             : const ProfileLoginWrapper(),
                                                       ),
                                                     );
@@ -658,8 +658,6 @@ class _MovieState extends State<Movie> {
                                                                           index],
                                                                           ffs:
                                                                           _fss,
-                                                                          movieId: widget
-                                                                              .id,
                                                                           reloadComments:
                                                                           loadComments)),
                                                                 );
