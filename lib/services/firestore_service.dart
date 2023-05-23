@@ -10,7 +10,8 @@ class FirestoreService {
       FirebaseFirestore.instance.collection('movies');
   final CollectionReference _dbComments =
       FirebaseFirestore.instance.collection('comments');
-  final CollectionReference _dbUsers = FirebaseFirestore.instance.collection("users");
+  final CollectionReference _dbUsers =
+      FirebaseFirestore.instance.collection("users");
 
   CollectionReference getDbMovies() {
     return _dbMovies;
@@ -20,20 +21,18 @@ class FirestoreService {
     return _dbComments;
   }
 
-  void addUser(String uid, String email, String displayName){
+  void addUser(String uid, String email, String displayName) {
     final data = {'email': email, 'displayName': displayName};
     _dbUsers.doc(uid).set(data);
   }
 
-  Future<String?> getUserEmail(String uid) async{
+  Future<String?> getUserEmail(String uid) async {
     return await _dbUsers.doc(uid).get().then(
-          (DocumentSnapshot doc) {
-            print("test print 2");
+      (DocumentSnapshot doc) {
         Map<String, dynamic> values = doc.data() as Map<String, dynamic>;
-        print(doc.exists);
-        print(doc);
         return values['email'];
-      }, onError: (e) => print("Error getting document: $e"),
+      },
+      onError: (e) => print("Error getting document: $e"),
     );
   }
 
@@ -263,5 +262,15 @@ class FirestoreService {
       onError: (e) => print("Error completing: $e"),
     );
     return results;
+  }
+
+  Future<String> getDisplayNameById(String uid) async {
+    return await _dbUsers.doc(uid).get().then(
+      (DocumentSnapshot doc) {
+        final values = doc.data() as Map<String, dynamic>;
+        return values['displayName'];
+      },
+      onError: (e) => print("Error completing: $e"),
+    );
   }
 }

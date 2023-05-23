@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:moodie/common/loadingpage.dart';
 import 'package:moodie/models/comment.dart';
 import 'package:moodie/models/mood_rating.dart';
 import 'package:moodie/screens/profile.dart';
@@ -8,16 +9,14 @@ import 'package:auto_size_text/auto_size_text.dart';
 
 class ViewComment extends StatefulWidget {
   final FirestoreService ffs;
-  final int movieId;
   final Function reloadComments;
   final Comment comment;
 
   const ViewComment(
       {Key? key,
-        required this.movieId,
-        required this.ffs,
-        required this.reloadComments,
-        required this.comment})
+      required this.ffs,
+      required this.reloadComments,
+      required this.comment})
       : super(key: key);
 
   @override
@@ -26,7 +25,6 @@ class ViewComment extends StatefulWidget {
 
 class _ViewCommentState extends State<ViewComment> {
   final AuthService _auth = AuthService();
-  late int _movieId;
   late FirestoreService _ffs;
   late final Comment _comment;
   String _errorMessage = '';
@@ -35,6 +33,8 @@ class _ViewCommentState extends State<ViewComment> {
   bool _editActive = false;
   late bool _isAuthor;
   late String _commentEdited;
+  late String _profilePic;
+  bool _loading = true;
 
   deleteCommentPopup(BuildContext context,
       {VoidCallback? yesClick, VoidCallback? noClick}) {
@@ -42,12 +42,12 @@ class _ViewCommentState extends State<ViewComment> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          backgroundColor: Color.fromRGBO(112, 29, 83, 1),
-          contentPadding: EdgeInsets.symmetric(horizontal: 20),
-          surfaceTintColor: Color.fromRGBO(146, 56, 114, 1),
-          insetPadding: EdgeInsets.symmetric(horizontal: 15),
+          backgroundColor: const Color.fromRGBO(112, 29, 83, 1),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+          surfaceTintColor: const Color.fromRGBO(146, 56, 114, 1),
+          insetPadding: const EdgeInsets.symmetric(horizontal: 15),
           shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
           content: Padding(
             padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 0),
             child: SizedBox(
@@ -144,9 +144,20 @@ class _ViewCommentState extends State<ViewComment> {
     );
   }
 
+  void loadProfilePic() async {
+    setState(() {
+      _loading = true;
+    });
+    String result =
+        await _auth.getProfileImageWithUID(40, _comment.getUserId());
+    setState(() {
+      _profilePic = result;
+      _loading = false;
+    });
+  }
+
   @override
   void initState() {
-    _movieId = widget.movieId;
     _ffs = widget.ffs;
     _reloadComments = widget.reloadComments;
     _comment = widget.comment;
@@ -157,11 +168,13 @@ class _ViewCommentState extends State<ViewComment> {
           .compareTo(b.getMood().getMoodName())); //Create deep copy of list
     _isAuthor = _auth.getCurrentUid() == _comment.getUserId();
     _commentEdited = _comment.getComment();
+    loadProfilePic();
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
+    if(_loading) return LoadingPage();
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -185,18 +198,26 @@ class _ViewCommentState extends State<ViewComment> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        IconButton(
-                          iconSize: 15,
-                          padding: EdgeInsets.zero,
-                          icon: Image.asset('./assets/images/avatar.png'),
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const Profile(),
-                              ),
-                            );
-                          },
+                        SizedBox(
+                          height: 40,
+                          width: 40,
+                          child: FloatingActionButton(
+                            shape: const CircleBorder(),
+                            child: ClipOval(
+                                child: Image.network(
+                              _profilePic,
+                              fit: BoxFit.cover,
+                            )),
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      Profile(userId: _comment.getUserId()),
+                                ),
+                              );
+                            },
+                          ),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(top: 8.0),
@@ -209,7 +230,7 @@ class _ViewCommentState extends State<ViewComment> {
                                 borderRadius: BorderRadius.circular(10.0),
                               ),
                               backgroundColor:
-                              const Color.fromRGBO(146, 56, 114, 1),
+                                  const Color.fromRGBO(146, 56, 114, 1),
                             ),
                             child: const Icon(Icons.arrow_back_ios_new),
                             onPressed: () {
@@ -296,63 +317,63 @@ class _ViewCommentState extends State<ViewComment> {
                           ),
                           _isAuthor
                               ? Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              if (!_editActive)
-                                Padding(
-                                  padding:
-                                  const EdgeInsets.only(right: 8.0),
-                                  child: TextButton.icon(
-                                    style: TextButton.styleFrom(
-                                        foregroundColor:
-                                        const Color(0xffCFB942),
-                                        textStyle: const TextStyle(
-                                            fontSize: 16,
-                                            fontFamily: 'Inter')),
-                                    onPressed: () {
-                                      setState(() {
-                                        _editActive = true;
-                                      });
-                                    },
-                                    icon: const Icon(
-                                      Icons.create_rounded,
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    if (!_editActive)
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 8.0),
+                                        child: TextButton.icon(
+                                          style: TextButton.styleFrom(
+                                              foregroundColor:
+                                                  const Color(0xffCFB942),
+                                              textStyle: const TextStyle(
+                                                  fontSize: 16,
+                                                  fontFamily: 'Inter')),
+                                          onPressed: () {
+                                            setState(() {
+                                              _editActive = true;
+                                            });
+                                          },
+                                          icon: const Icon(
+                                            Icons.create_rounded,
+                                          ),
+                                          label: const Text("Edit"),
+                                        ),
+                                      ),
+                                    TextButton.icon(
+                                      style: TextButton.styleFrom(
+                                          foregroundColor:
+                                              const Color(0xffCFB942),
+                                          textStyle: const TextStyle(
+                                              fontSize: 16,
+                                              fontFamily: 'Inter')),
+                                      onPressed: () {
+                                        deleteCommentPopup(context,
+                                            yesClick: () {
+                                          if (_comment.getUserId() !=
+                                              _auth.getCurrentUid()) {
+                                            setState(() {
+                                              _errorMessage =
+                                                  'You are not authorized to delete this comment';
+                                            });
+                                            return;
+                                          }
+                                          _ffs.deleteComment(widget.comment);
+                                          _reloadComments();
+                                          Navigator.pop(context);
+                                          Navigator.pop(context);
+                                        }, noClick: () {
+                                          Navigator.pop(context);
+                                        });
+                                      },
+                                      icon: const Icon(
+                                        Icons.delete_rounded,
+                                      ),
+                                      label: const Text("Delete"),
                                     ),
-                                    label: const Text("Edit"),
-                                  ),
-                                ),
-                              TextButton.icon(
-                                style: TextButton.styleFrom(
-                                    foregroundColor:
-                                    const Color(0xffCFB942),
-                                    textStyle: const TextStyle(
-                                        fontSize: 16,
-                                        fontFamily: 'Inter')),
-                                onPressed: () {
-                                  deleteCommentPopup(context,
-                                      yesClick: () {
-                                        if (_comment.getUserId() !=
-                                            _auth.getCurrentUid()) {
-                                          setState(() {
-                                            _errorMessage =
-                                            'You are not authorized to delete this comment';
-                                          });
-                                          return;
-                                        }
-                                        _ffs.deleteComment(widget.comment);
-                                        _reloadComments();
-                                        Navigator.pop(context);
-                                        Navigator.pop(context);
-                                      }, noClick: () {
-                                        Navigator.pop(context);
-                                      });
-                                },
-                                icon: const Icon(
-                                  Icons.delete_rounded,
-                                ),
-                                label: const Text("Delete"),
-                              ),
-                            ],
-                          )
+                                  ],
+                                )
                               : const Text(''),
                         ],
                       ),
@@ -399,8 +420,8 @@ class _ViewCommentState extends State<ViewComment> {
                                 max: 100,
                                 onChanged: _editActive
                                     ? (newRating) => setState(() =>
-                                    _moodRatings[index]
-                                        .setRating(newRating))
+                                        _moodRatings[index]
+                                            .setRating(newRating))
                                     : null,
                               ),
                               Text(
@@ -422,37 +443,37 @@ class _ViewCommentState extends State<ViewComment> {
                     padding: const EdgeInsets.only(left: 8.0),
                     child: _isAuthor
                         ? ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        minimumSize: Size(
-                            MediaQuery.of(context).size.width * 0.1,
-                            MediaQuery.of(context).size.width * 0.1),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10.0),
-                        ),
-                        backgroundColor:
-                        const Color.fromRGBO(146, 56, 114, 1),
-                        disabledBackgroundColor:
-                        const Color.fromRGBO(84, 23, 63, 1),
-                      ),
-                      onPressed: _editActive
-                          ? () {
-                        if (_commentEdited.isEmpty) {
-                          setState(() {
-                            _errorMessage = 'Enter a valid comment';
-                          });
-                        } else {
-                          _ffs.editComment(_comment, _commentEdited,
-                              _moodRatings);
-                          _reloadComments();
-                          Navigator.pop(context);
-                        }
-                      }
-                          : null,
-                      child: const Icon(
-                        Icons.check_rounded,
-                        color: Colors.white,
-                      ),
-                    )
+                            style: ElevatedButton.styleFrom(
+                              minimumSize: Size(
+                                  MediaQuery.of(context).size.width * 0.1,
+                                  MediaQuery.of(context).size.width * 0.1),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10.0),
+                              ),
+                              backgroundColor:
+                                  const Color.fromRGBO(146, 56, 114, 1),
+                              disabledBackgroundColor:
+                                  const Color.fromRGBO(84, 23, 63, 1),
+                            ),
+                            onPressed: _editActive
+                                ? () {
+                                    if (_commentEdited.isEmpty) {
+                                      setState(() {
+                                        _errorMessage = 'Enter a valid comment';
+                                      });
+                                    } else {
+                                      _ffs.editComment(_comment, _commentEdited,
+                                          _moodRatings);
+                                      _reloadComments();
+                                      Navigator.pop(context);
+                                    }
+                                  }
+                                : null,
+                            child: const Icon(
+                              Icons.check_rounded,
+                              color: Colors.white,
+                            ),
+                          )
                         : null,
                   ),
               ],
