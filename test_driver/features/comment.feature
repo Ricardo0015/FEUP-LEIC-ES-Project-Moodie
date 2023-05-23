@@ -15,7 +15,7 @@ Feature: Comment checks - The commenting feature should react appropriately give
     Given I wait until the "movieScreen" is present
 
   Scenario Outline: Filling the text of the comment and pressing the submit button should create a comment and display it in the movie screen
-    When I tap the "createComment" button
+    When I tap the "addCommentButton" button
     And I fill the "commentBox" field with "<validComment>"
     And I tap the "createCommentButton" button
     Then I have "movieScreen" on screen

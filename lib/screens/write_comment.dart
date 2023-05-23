@@ -214,7 +214,7 @@ class _WriteCommentState extends State<WriteComment> {
                   ),
                 ),
                 SizedBox(
-                  key: Key("moodSlider"),
+                  key: const Key("moodSlider"),
                   height: MediaQuery.of(context).size.height * 0.3,
                   child: ListView.builder(
                     itemCount: 5,

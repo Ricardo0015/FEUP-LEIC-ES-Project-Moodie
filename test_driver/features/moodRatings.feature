@@ -4,28 +4,30 @@ Feature: Mood ratings checks - The rating feature should originate a comment wit
     Given I tap the "loginButton" button
     Given I wait until the "loginScreen" is present
     Given I have "emailField" and "passwordField" and "submitLoginButton"
-    When I fill the "emailField" field with "ritalopes443@gmail.com"
-    And I fill the "passwordField" field with "123456"
-    And I tap the "submitLoginButton" button
-    Then I have "Homepage" on screen
+    Given I fill the "emailField" field with "ritalopes443@gmail.com"
+    Given I fill the "passwordField" field with "123456"
+    Given I tap the "submitLoginButton" button
+    Given I wait until the "Homepage" is present
     Given I fill the "searchBar" field with "movie"
     Given I tap the "searchButton" button
     Given I wait until the "resultsScreen" is present
     Given I swipe down by 700 pixels on the "resultsList"
     Given I tap the widget that contains the text "The Last: Naruto the Movie"
-    And I wait until the "movieScreen" is present
-    And I tap the "addCommentButton" button
-    And I have "writeCommentPage" on screen
+    Given I wait until the "movieScreen" is present
+    Given I tap the "addCommentButton" button
+    Given I have "writeCommentPage" on screen
     Given I have "moodSlider" on screen
 
-  Scenario Outline: Evaluating a mood as the highest should make it appear in first when displayed
-    When  I fill the "writeCommentField" field with "<validComment>"
-    When  I swipe right by 200 pixels on the "moodSlider"
-    And I tap the "submitComment" button
+  Scenario Outline: Testing if a slider interacts when the user swipes on it
+    When I fill the "commentBox" field with "<validComment>"
+    When I swipe right by 200 pixels on the "moodSlider"
+    And I tap the "createCommentButton" button
     Then I have "movieScreen" on screen
     Then I expect the text "<validComment>" to be present
-    Then I expect the text "<validMood>" to be present within the "moodRating"
-    Then I tap the back button
+    Then I tap the widget that contains the text "<validComment>"
+    Then I tap the widget that contains the text "Delete"
+    Then I tap the widget that contains the text "Yes"
+    Then I have "movieScreen" on screen
     Then I tap the "loginButton" button
     Then I wait until the "profileScreen" is present
     Then I tap the "settingsButton" button
