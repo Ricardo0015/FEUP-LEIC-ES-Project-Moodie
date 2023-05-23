@@ -19,7 +19,6 @@ class _HeaderState extends State<Header> {
   final AuthService _auth = AuthService();
   late double _height;
   late bool _includeBackButton;
-  late
   bool _loading = true;
 
   @override
@@ -27,14 +26,7 @@ class _HeaderState extends State<Header> {
     _height = widget.height;
     _includeBackButton = widget.includeBackButton;
     super.initState();
-    loadProfilePic();
-  }
-
-  void loadProfilePic() async {
-
-    setState(() {
-      _loading = false;
-    });
+    _loading = false;
   }
 
   @override
