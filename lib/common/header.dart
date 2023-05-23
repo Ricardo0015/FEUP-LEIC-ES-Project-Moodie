@@ -61,13 +61,7 @@ class _HeaderState extends State<Header> {
                   Navigator.pop(context);
                 },
               )
-                  : IconButton(
-                color: Colors.white,
-                icon: const Icon(Icons.more_horiz),
-                onPressed: () {
-                  //TODO: Options (?)
-                },
-              ),
+                  : const SizedBox(),
               Text(
                 'Moodie',
                 style: TextStyle(
@@ -95,7 +89,7 @@ class _HeaderState extends State<Header> {
                   shape: const CircleBorder(),
                   child: ClipOval(
                       child: Image.network(
-                        _auth.getProfileImage(40),
+                        _auth.getProfileImage(50),
                         fit: BoxFit.cover,
                       )),
                   onPressed: () {

@@ -26,8 +26,7 @@ class FirestoreService {
   }
 
   Future<String?> getUserEmail(String uid) async{
-    print("test print 1");
-    await _dbUsers.doc(uid).get().then(
+    return await _dbUsers.doc(uid).get().then(
           (DocumentSnapshot doc) {
             print("test print 2");
         Map<String, dynamic> values = doc.data() as Map<String, dynamic>;
@@ -36,7 +35,6 @@ class FirestoreService {
         return values['email'];
       }, onError: (e) => print("Error getting document: $e"),
     );
-    return null;
   }
 
   void addMovie(int movieId, List<Mood> moods) {
