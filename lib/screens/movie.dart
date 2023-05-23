@@ -466,7 +466,7 @@ class _MovieState extends State<Movie> {
                                                 ),
                                               ),
                                               const Text(
-                                                'Write a comment',
+                                                'Write a review',
                                                 softWrap: true,
                                                 textAlign: TextAlign.center,
                                                 style: TextStyle(
@@ -486,6 +486,7 @@ class _MovieState extends State<Movie> {
                                                       const Color(0xff923872),
                                                 ),
                                                 child: IconButton(
+                                                  key: const Key("addCommentButton"),
                                                   color: Colors.white,
                                                   icon: const Icon(Icons.add),
                                                   onPressed: () {
@@ -506,7 +507,6 @@ class _MovieState extends State<Movie> {
                                             ],
                                           );
                                         }
-
                                         return Padding(
                                           padding: const EdgeInsets.all(5.0),
                                           child: Row(
@@ -772,6 +772,7 @@ class _MovieState extends State<Movie> {
                                                                         ),
                                                                         Text(
                                                                           _listComments[index].getMoods()[idx].getMood().getMoodName(),
+                                                                          key: Key("moodRating"),
                                                                           textAlign: TextAlign.center,
                                                                           style: const TextStyle(
                                                                             fontFamily: 'Josefin Sans',

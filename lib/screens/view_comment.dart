@@ -174,7 +174,7 @@ class _ViewCommentState extends State<ViewComment> {
 
   @override
   Widget build(BuildContext context) {
-    if(_loading) return LoadingPage();
+    if(_loading) return const LoadingPage();
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
