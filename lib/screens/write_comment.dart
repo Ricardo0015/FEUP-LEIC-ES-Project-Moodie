@@ -55,6 +55,30 @@ class _WriteCommentState extends State<WriteComment> {
     super.initState();
   }
 
+  double getFontSize(int commentSize) {
+    if (commentSize > 900) {
+      return 10;
+    } else if (commentSize > 800) {
+      return 11;
+    } else if (commentSize > 700) {
+      return 12;
+    } else if (commentSize > 600) {
+      return 13;
+    } else if (commentSize > 500) {
+      return 14;
+    } else if (commentSize > 400) {
+      return 15;
+    } else if (commentSize > 300) {
+      return 16;
+    } else if (commentSize > 200) {
+      return 17;
+    } else if (commentSize > 100) {
+      return 19;
+    } else {
+      return 20;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -122,11 +146,11 @@ class _WriteCommentState extends State<WriteComment> {
                             minLines: 20,
                             maxLines: 30,
                             maxLength: 1000,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: Colors.white,
                               fontFamily: 'Inter',
                               fontWeight: FontWeight.w400,
-                              fontSize: 12,
+                              fontSize: getFontSize(_comment.length),
                             ),
                             onChanged: (val) {
                               setState(() => _comment = val);
