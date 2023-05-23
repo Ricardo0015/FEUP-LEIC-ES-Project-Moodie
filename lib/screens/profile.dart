@@ -3,7 +3,7 @@ import 'package:moodie/models/comment.dart';
 import 'package:moodie/screens/movie.dart';
 import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
-
+import 'package:moodie/common/loadingpage.dart';
 import '../services/authentication/auth_service.dart';
 
 class Profile extends StatefulWidget {
@@ -56,7 +56,7 @@ class _ProfileState extends State<Profile> {
 
     print(_auth.getCurrentDisplayName());
     if (_loading) {
-      return const CircularProgressIndicator();
+      return const LoadingPage();
     } else {
       return Container(
           key: const Key("profileScreen"),
