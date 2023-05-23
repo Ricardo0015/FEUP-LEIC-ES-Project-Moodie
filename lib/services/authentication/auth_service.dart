@@ -98,8 +98,11 @@ class AuthService {
       }
     }
 
-  Future<String?> getProfileImageWithUID(int size, String uid) async{
+  Future<String> getProfileImageWithUID(int size, String uid) async{
     String? email = await _fss.getUserEmail(uid);
-    return email == null ? null : Gravatar(email).imageUrl(size: size, defaultImage: Uri.encodeFull('https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp'));
+    if(email == null){
+      return 'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp';
+    }
+    return Gravatar(email).imageUrl(size: size, defaultImage: Uri.encodeFull('https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp'));
   }
 }

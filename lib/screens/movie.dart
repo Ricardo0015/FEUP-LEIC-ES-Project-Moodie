@@ -63,10 +63,9 @@ class _MovieState extends State<Movie> {
 
   void loadProfilePictures() async {
     for(Comment comment in _listComments){
-      print(await _fss.getUserEmail(comment.getUserId()));
-      //String profileImage = (await _auth.getProfileImageWithUID(40, comment.getUserId()))!;
-      //print(profileImage);
-      //_listProfilePics.add(profileImage);
+      String profileImage = (await _auth.getProfileImageWithUID(40, comment.getUserId()))!;
+      print(profileImage);
+      _listProfilePics.add(profileImage);
     }
   }
 
@@ -539,7 +538,7 @@ class _MovieState extends State<Movie> {
                                                   shape: const CircleBorder(),
                                                   child: ClipOval(
                                                     child: Image.network(
-                                                      _listProfilePics[index],
+                                                      _listProfilePics[0],
                                                       fit: BoxFit.cover,
                                                     )
                                                   ),
