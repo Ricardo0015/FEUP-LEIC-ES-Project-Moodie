@@ -9,7 +9,6 @@ import 'package:moodie/screens/authentication/login.dart';
 import 'package:moodie/common/header.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_driver/driver_extension.dart';
-import 'package:moodie/main.dart';
 import 'package:moodie/services/firestore_service.dart';
 
 void main() async{

@@ -29,6 +29,7 @@ class Movie extends StatefulWidget {
 
 class _MovieState extends State<Movie> {
   List<Comment> _listComments = [];
+  List<String> _listProfilePics = [];
   int _numComments = 20;
   Map _info = {};
   List<MoodRating> _moodRatings = [];
@@ -44,6 +45,13 @@ class _MovieState extends State<Movie> {
     List<MoodRating> result3 = (await _fss.getMovieRatings(_id))
       ..sort((a, b) =>
           a.getMood().getMoodName().compareTo(b.getMood().getMoodName()));
+
+    for (Comment comment in result2) {
+      String profileImage =
+          (await _auth.getProfileImageWithUID(50, comment.getUserId()))!;
+      print(profileImage);
+      _listProfilePics.add(profileImage);
+    }
     setState(() {
       _info = result;
       _listComments = result2;
@@ -107,27 +115,29 @@ class _MovieState extends State<Movie> {
               actions: [
                 Padding(
                   padding: const EdgeInsets.only(right: 10),
-                  child: Builder(
-                    builder: (context) => Container(
-                      height: 50,
-                      width: 50,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.white, width: 3.0),
-                        shape: BoxShape.circle,
-                      ),
-                      child: IconButton(
-                        iconSize: 30,
-                        padding: EdgeInsets.zero,
-                        icon: Image.asset('./assets/images/avatar.png'),
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const ProfileLoginWrapper(),
-                            ),
-                          );
-                        },
-                      ),
+                  child: Container(
+                    height: 40,
+                    width: 40,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.white, width: 3.0),
+                      shape: BoxShape.circle,
+                    ),
+                    child: FloatingActionButton(
+                      key: const Key("loginButton"),
+                      shape: const CircleBorder(),
+                      child: ClipOval(
+                          child: Image.network(
+                            _auth.getProfileImage(50),
+                            fit: BoxFit.cover,
+                          )),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const ProfileLoginWrapper(),
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ),
@@ -251,14 +261,15 @@ class _MovieState extends State<Movie> {
                                                     Positioned(
                                                       left: 0,
                                                       child: SizedBox(
-                                                        width: _listComments.isEmpty
+                                                        width: _listComments
+                                                                .isEmpty
                                                             ? 0
                                                             : (_moodRatings[index]
-                                                            .getRating() /
-                                                            _listComments
-                                                                .length) *
-                                                            110 /
-                                                            100,
+                                                                        .getRating() /
+                                                                    _listComments
+                                                                        .length) *
+                                                                110 /
+                                                                100,
                                                         height: 30.0,
                                                         child: DecoratedBox(
                                                           decoration:
@@ -330,7 +341,8 @@ class _MovieState extends State<Movie> {
                                                     Positioned(
                                                       left: 0,
                                                       child: SizedBox(
-                                                        width: _listComments.isEmpty
+                                                        width: _listComments
+                                                                .isEmpty
                                                             ? 0
                                                             : (_moodRatings[index +
                                                                             3]
@@ -394,13 +406,15 @@ class _MovieState extends State<Movie> {
                                             children: [
                                               Builder(
                                                 builder: (context) => SizedBox(
-                                                  height: 50,
-                                                  width: 50,
-                                                  child: IconButton(
-                                                    iconSize: 30,
-                                                    padding: EdgeInsets.zero,
-                                                    icon: Image.asset(
-                                                        './assets/images/avatar.png'),
+                                                  height: 40,
+                                                  width: 40,
+                                                  child: FloatingActionButton(
+                                                    shape: const CircleBorder(),
+                                                    child: ClipOval(
+                                                        child: Image.network(
+                                                      _auth.getProfileImage(50),
+                                                      fit: BoxFit.cover,
+                                                    )),
                                                     onPressed: () {
                                                       Navigator.push(
                                                         context,
@@ -461,25 +475,29 @@ class _MovieState extends State<Movie> {
                                             mainAxisAlignment:
                                                 MainAxisAlignment.spaceBetween,
                                             children: [
-                                              Builder(
-                                                builder: (context) => SizedBox(
-                                                  height: 50,
-                                                  width: 50,
-                                                  child: IconButton(
-                                                    iconSize: 30,
-                                                    padding: EdgeInsets.zero,
-                                                    icon: Image.asset(
-                                                        './assets/images/avatar.png'),
-                                                    onPressed: () {
-                                                      Navigator.push(
-                                                        context,
-                                                        MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              const ProfileLoginWrapper(),
-                                                        ),
-                                                      );
-                                                    },
-                                                  ),
+                                              Container(
+                                                height: 40,
+                                                width: 40,
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(color: Colors.white, width: 3.0),
+                                                  shape: BoxShape.circle,
+                                                ),
+                                                child: FloatingActionButton(
+                                                  key: const Key("loginButton"),
+                                                  shape: const CircleBorder(),
+                                                  child: ClipOval(
+                                                      child: Image.network(
+                                                        _auth.getProfileImage(50),
+                                                        fit: BoxFit.cover,
+                                                      )),
+                                                  onPressed: () {
+                                                    Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                        builder: (context) => const ProfileLoginWrapper(),
+                                                      ),
+                                                    );
+                                                  },
                                                 ),
                                               ),
                                               const Text(
@@ -513,13 +531,15 @@ class _MovieState extends State<Movie> {
                                           children: [
                                             Builder(
                                               builder: (context) => SizedBox(
-                                                height: 50,
-                                                width: 50,
-                                                child: IconButton(
-                                                  iconSize: 30,
-                                                  padding: EdgeInsets.zero,
-                                                  icon: Image.asset(
-                                                      './assets/images/avatar.png'),
+                                                height: 40,
+                                                width: 40,
+                                                child: FloatingActionButton(
+                                                  shape: const CircleBorder(),
+                                                  child: ClipOval(
+                                                      child: Image.network(
+                                                    _listProfilePics[index],
+                                                    fit: BoxFit.cover,
+                                                  )),
                                                   onPressed: () {
                                                     Navigator.push(
                                                       context,
@@ -612,7 +632,8 @@ class _MovieState extends State<Movie> {
                                                                             Axis.vertical,
                                                                         child:
                                                                             Text(
-                                                                          _listComments[index].getComment(),
+                                                                          _listComments[index]
+                                                                              .getComment(),
                                                                           softWrap:
                                                                               true,
                                                                           style:

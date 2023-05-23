@@ -344,9 +344,10 @@ class _ProfileState extends State<Profile> {
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.white, width: 5.0),
                     shape: BoxShape.circle,
-                  ),
-                  child: const Image(
-                    image: AssetImage('./assets/images/avatar.png'),
+                    image: DecorationImage(
+                      fit: BoxFit.fill,
+                      image: NetworkImage(_auth.getProfileImage(160)),
+                    )
                   ),
                 ),
               )

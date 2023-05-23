@@ -13,9 +13,9 @@ class WriteComment extends StatefulWidget {
 
   const WriteComment(
       {super.key,
-      required this.movieId,
-      required this.ffs,
-      required this.reloadComments});
+        required this.movieId,
+        required this.ffs,
+        required this.reloadComments});
 
   @override
   State<WriteComment> createState() => _WriteCommentState();
@@ -104,7 +104,7 @@ class _WriteCommentState extends State<WriteComment> {
                                 borderRadius: BorderRadius.circular(10.0),
                               ),
                               backgroundColor:
-                                  const Color.fromRGBO(146, 56, 114, 1),
+                              const Color.fromRGBO(146, 56, 114, 1),
                             ),
                             child: const Icon(Icons.arrow_back_ios_new),
                             onPressed: () {
@@ -118,50 +118,53 @@ class _WriteCommentState extends State<WriteComment> {
                     Expanded(
                       child: Column(
                         children: [
-                          TextFormField(
-                            minLines: 20,
-                            maxLines: 30,
-                            maxLength: 1000,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w400,
-                              fontSize: 12,
-                            ),
-                            onChanged: (val) {
-                              setState(() => _comment = val);
-                              setState(() {
-                                _errorMessage = '';
-                              });
-                            },
-                            decoration: InputDecoration(
-                              errorStyle: const TextStyle(height: 0),
-                              contentPadding: const EdgeInsets.all(10.0),
-                              fillColor: const Color.fromRGBO(146, 56, 114, 1),
-                              filled: true,
-                              hintText: 'Write a comment',
-                              hintStyle: const TextStyle(
+                          Padding(
+                            padding: const EdgeInsets.only(right: 20.0),
+                            child: TextFormField(
+                              minLines: 10,
+                              maxLines: 20,
+                              maxLength: 1000,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontFamily: 'Inter',
                                 fontWeight: FontWeight.w400,
-                                fontSize: 12,
+                                fontSize: 14,
                               ),
-                              counterStyle: const TextStyle(
-                                color: Colors.white,
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w400,
-                                fontSize: 12,
-                              ),
-                              border: InputBorder.none,
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
-                                borderSide:
-                                    const BorderSide(color: Colors.transparent),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
-                                borderSide:
-                                    const BorderSide(color: Colors.transparent),
+                              onChanged: (val) {
+                                setState(() => _comment = val);
+                                setState(() {
+                                  _errorMessage = '';
+                                });
+                              },
+                              decoration: InputDecoration(
+                                errorStyle: const TextStyle(height: 0),
+                                contentPadding: const EdgeInsets.all(10.0),
+                                fillColor: const Color.fromRGBO(146, 56, 114, 1),
+                                filled: true,
+                                hintText: 'Write a comment',
+                                hintStyle: const TextStyle(
+                                  color: Colors.white,
+                                  fontFamily: 'Inter',
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 12,
+                                ),
+                                counterStyle: const TextStyle(
+                                  color: Colors.white,
+                                  fontFamily: 'Inter',
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 12,
+                                ),
+                                border: InputBorder.none,
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide:
+                                  const BorderSide(color: Colors.transparent),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide:
+                                  const BorderSide(color: Colors.transparent),
+                                ),
                               ),
                             ),
                           ),
@@ -181,38 +184,6 @@ class _WriteCommentState extends State<WriteComment> {
                         ],
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 8.0),
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          minimumSize: Size(
-                              MediaQuery.of(context).size.width * 0.1,
-                              MediaQuery.of(context).size.width * 0.1),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10.0),
-                          ),
-                          backgroundColor:
-                              const Color.fromRGBO(146, 56, 114, 1),
-                        ),
-                        child: const Icon(Icons.check_rounded),
-                        onPressed: () async {
-                          if (_comment.isEmpty) {
-                            setState(() {
-                              _errorMessage = 'Enter a valid comment';
-                            });
-                          } else {
-                            _ffs.addComment(_comment, _movieId,
-                                _auth.getCurrentUid()!, _moodRatings);
-                            print(await _ffs.getMovieRatings(_movieId));
-                            _reloadComments();
-
-                            if (context.mounted) {
-                              Navigator.pop(context);
-                            }
-                          }
-                        },
-                      ),
-                    ),
                   ],
                 ),
                 Padding(
@@ -222,7 +193,8 @@ class _WriteCommentState extends State<WriteComment> {
                     height: 3.5,
                   ),
                 ),
-                Expanded(
+                SizedBox(
+                  height: MediaQuery.of(context).size.height * 0.3,
                   child: ListView.builder(
                     itemCount: 5,
                     itemBuilder: (BuildContext context, index) {
@@ -261,6 +233,38 @@ class _WriteCommentState extends State<WriteComment> {
                           ],
                         ),
                       );
+                    },
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: Size(
+                          MediaQuery.of(context).size.width * 0.1,
+                          MediaQuery.of(context).size.width * 0.1),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                      backgroundColor:
+                      const Color.fromRGBO(146, 56, 114, 1),
+                    ),
+                    child: const Icon(Icons.check_rounded),
+                    onPressed: () async {
+                      if (_comment.isEmpty) {
+                        setState(() {
+                          _errorMessage = 'Enter a valid comment';
+                        });
+                      } else {
+                        _ffs.addComment(_comment, _movieId,
+                            _auth.getCurrentUid()!, _moodRatings);
+                        print(await _ffs.getMovieRatings(_movieId));
+                        _reloadComments();
+
+                        if (context.mounted) {
+                          Navigator.pop(context);
+                        }
+                      }
                     },
                   ),
                 ),

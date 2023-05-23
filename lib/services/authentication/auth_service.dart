@@ -1,7 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_gravatar/flutter_gravatar.dart';
+import 'package:moodie/services/firestore_service.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
+  final FirestoreService _fss = FirestoreService();
 
   //Auth Change user stream
   Stream<User?> get user {
@@ -58,6 +61,7 @@ class AuthService {
       UserCredential credential = await _auth.createUserWithEmailAndPassword(
           email: email, password: password);
       await credential.user?.updateDisplayName(username);
+      _fss.addUser(_auth.currentUser!.uid, email, username);
       return credential.user;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
@@ -82,5 +86,23 @@ class AuthService {
       print(e.toString());
       return null;
     }
+  }
+
+  String getProfileImage(int size) {
+    if(_auth.currentUser == null){
+      return 'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp';
+    } else {
+      return Gravatar(_auth.currentUser!.email!).imageUrl(size: size,
+          defaultImage: Uri.encodeFull(
+              'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp'));
+      }
+    }
+
+  Future<String> getProfileImageWithUID(int size, String uid) async{
+    String? email = await _fss.getUserEmail(uid);
+    if(email == null){
+      return 'https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp';
+    }
+    return Gravatar(email).imageUrl(size: size, defaultImage: Uri.encodeFull('https://cdn.iconscout.com/icon/free/png-256/free-avatar-370-456322.png?f=webp'));
   }
 }

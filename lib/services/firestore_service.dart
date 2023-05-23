@@ -10,6 +10,7 @@ class FirestoreService {
       FirebaseFirestore.instance.collection('movies');
   final CollectionReference _dbComments =
       FirebaseFirestore.instance.collection('comments');
+  final CollectionReference _dbUsers = FirebaseFirestore.instance.collection("users");
 
   CollectionReference getDbMovies() {
     return _dbMovies;
@@ -17,6 +18,23 @@ class FirestoreService {
 
   CollectionReference getDbComments() {
     return _dbComments;
+  }
+
+  void addUser(String uid, String email, String displayName){
+    final data = {'email': email, 'displayName': displayName};
+    _dbUsers.doc(uid).set(data);
+  }
+
+  Future<String?> getUserEmail(String uid) async{
+    return await _dbUsers.doc(uid).get().then(
+          (DocumentSnapshot doc) {
+            print("test print 2");
+        Map<String, dynamic> values = doc.data() as Map<String, dynamic>;
+        print(doc.exists);
+        print(doc);
+        return values['email'];
+      }, onError: (e) => print("Error getting document: $e"),
+    );
   }
 
   void addMovie(int movieId, List<Mood> moods) {
@@ -51,8 +69,16 @@ class FirestoreService {
     _dbComments.add(data);
   }
 
-  void editComment(Comment oldComment, String newComment,
+  Future<Comment?> editComment(Comment oldComment, String newComment,
       List<MoodRating> newRatings) async {
+    final updatedComment = Comment(
+      oldComment.getId(),
+      newComment,
+      newRatings,
+      oldComment.getMovieId(),
+      oldComment.getUserId(),
+    );
+
     final refComment = _dbComments.doc(oldComment.getId());
 
     refComment.update({'comment': newComment});
@@ -62,18 +88,24 @@ class FirestoreService {
     }
 
     final refMovie = _dbMovies.doc(oldComment.getMovieId().toString());
-    refMovie.get().then((DocumentSnapshot doc) {
-      for (var m in newRatings) {
-        MoodRating oldRatingMood = oldComment.getMoods().firstWhere((mood) =>
-            mood.getMood().getMoodName() == m.getMood().getMoodName());
-        double oldRating = oldRatingMood.getRating();
+    await refMovie.get().then(
+      (DocumentSnapshot doc) {
+        for (var m in newRatings) {
+          double oldRating = oldComment
+              .getMoods()
+              .firstWhere((mood) =>
+                  mood.getMood().getMoodName() == m.getMood().getMoodName())
+              .getRating();
 
-        refMovie.update(
-            {m.getMood().getMoodName(): FieldValue.increment(m.getRating())});
-        refMovie.update(
-            {m.getMood().getMoodName(): FieldValue.increment(-oldRating)});
-      }
-    });
+          refMovie.update({
+            m.getMood().getMoodName():
+                doc.get(m.getMood().getMoodName()) + m.getRating() - oldRating,
+          });
+        }
+      },
+      onError: (e) => print("Error completing: $e"),
+    );
+    return updatedComment;
   }
 
   void deleteComment(Comment comment) {
