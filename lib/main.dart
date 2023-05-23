@@ -33,7 +33,7 @@ class _HomepageState extends State<Homepage> {
   final TmdbService _tmdb = TmdbService();
   final FirestoreService _fss = FirestoreService();
   List _listMovies = [];
-  bool _loading = false;
+  bool _loading = true;
 
   void loadMovies() async {
     List result = (await _tmdb.getTrendingMovies())['results'];
