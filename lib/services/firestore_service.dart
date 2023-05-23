@@ -51,8 +51,16 @@ class FirestoreService {
     _dbComments.add(data);
   }
 
-  void editComment(Comment oldComment, String newComment,
+  Future<Comment?> editComment(Comment oldComment, String newComment,
       List<MoodRating> newRatings) async {
+    final updatedComment = Comment(
+      oldComment.getId(),
+      newComment,
+      newRatings,
+      oldComment.getMovieId(),
+      oldComment.getUserId(),
+    );
+
     final refComment = _dbComments.doc(oldComment.getId());
 
     refComment.update({'comment': newComment});
@@ -62,18 +70,24 @@ class FirestoreService {
     }
 
     final refMovie = _dbMovies.doc(oldComment.getMovieId().toString());
-    refMovie.get().then((DocumentSnapshot doc) {
-      for (var m in newRatings) {
-        MoodRating oldRatingMood = oldComment.getMoods().firstWhere((mood) =>
-            mood.getMood().getMoodName() == m.getMood().getMoodName());
-        double oldRating = oldRatingMood.getRating();
+    await refMovie.get().then(
+      (DocumentSnapshot doc) {
+        for (var m in newRatings) {
+          double oldRating = oldComment
+              .getMoods()
+              .firstWhere((mood) =>
+                  mood.getMood().getMoodName() == m.getMood().getMoodName())
+              .getRating();
 
-        refMovie.update(
-            {m.getMood().getMoodName(): FieldValue.increment(m.getRating())});
-        refMovie.update(
-            {m.getMood().getMoodName(): FieldValue.increment(-oldRating)});
-      }
-    });
+          refMovie.update({
+            m.getMood().getMoodName():
+                doc.get(m.getMood().getMoodName()) + m.getRating() - oldRating,
+          });
+        }
+      },
+      onError: (e) => print("Error completing: $e"),
+    );
+    return updatedComment;
   }
 
   void deleteComment(Comment comment) {

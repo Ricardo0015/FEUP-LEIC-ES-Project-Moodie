@@ -13,9 +13,9 @@ class WriteComment extends StatefulWidget {
 
   const WriteComment(
       {super.key,
-      required this.movieId,
-      required this.ffs,
-      required this.reloadComments});
+        required this.movieId,
+        required this.ffs,
+        required this.reloadComments});
 
   @override
   State<WriteComment> createState() => _WriteCommentState();
@@ -104,7 +104,7 @@ class _WriteCommentState extends State<WriteComment> {
                                 borderRadius: BorderRadius.circular(10.0),
                               ),
                               backgroundColor:
-                                  const Color.fromRGBO(146, 56, 114, 1),
+                              const Color.fromRGBO(146, 56, 114, 1),
                             ),
                             child: const Icon(Icons.arrow_back_ios_new),
                             onPressed: () {
@@ -158,12 +158,12 @@ class _WriteCommentState extends State<WriteComment> {
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
                                   borderSide:
-                                      const BorderSide(color: Colors.transparent),
+                                  const BorderSide(color: Colors.transparent),
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
                                   borderSide:
-                                      const BorderSide(color: Colors.transparent),
+                                  const BorderSide(color: Colors.transparent),
                                 ),
                               ),
                             ),
