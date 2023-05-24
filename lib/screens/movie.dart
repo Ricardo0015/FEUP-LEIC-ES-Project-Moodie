@@ -29,8 +29,8 @@ class Movie extends StatefulWidget {
 
 class _MovieState extends State<Movie> {
   List<Comment> _listComments = [];
-  final List<String> _listProfilePics = [];
-  final List<String> _listDisplayNames = [];
+  List<String> _listProfilePics = [];
+  List<String> _listDisplayNames = [];
   int _numComments = 20;
   Map _info = {};
   List<MoodRating> _moodRatings = [];
@@ -49,19 +49,27 @@ class _MovieState extends State<Movie> {
       ..sort((a, b) =>
           a.getMood().getMoodName().compareTo(b.getMood().getMoodName()));
 
+    List<String> profileResults = [];
+
     for (Comment comment in result2) {
       String profileImage =
           (await _auth.getProfileImageWithUID(50, comment.getUserId()));
       print(profileImage);
-      _listProfilePics.add(profileImage);
+      profileResults.add(profileImage);
     }
+    setState(() {
+      _listProfilePics = profileResults;
+    });
+
+    List<String> usernamesResults = [];
 
     for (Comment comment in result2) {
       String displayName = (await _fss.getDisplayNameById(comment.getUserId()));
-      _listDisplayNames.add(displayName);
+      usernamesResults.add(displayName);
     }
 
     setState(() {
+      _listDisplayNames = usernamesResults;
       _info = result;
       _listComments = result2;
       _moodRatings = result3;
@@ -484,7 +492,8 @@ class _MovieState extends State<Movie> {
                                                       const Color(0xff923872),
                                                 ),
                                                 child: IconButton(
-                                                  key: const Key("addCommentButton"),
+                                                  key: const Key(
+                                                      "addCommentButton"),
                                                   color: Colors.white,
                                                   icon: const Icon(Icons.add),
                                                   onPressed: () {
@@ -709,7 +718,6 @@ class _MovieState extends State<Movie> {
                                                                             ),
                                                                           ),
                                                                         ),
-
                                                                       )),
                                                                 ),
                                                               ),

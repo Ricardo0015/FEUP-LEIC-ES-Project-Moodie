@@ -5,7 +5,6 @@ import 'package:moodie/services/firestore_service.dart';
 import 'package:moodie/services/tmdb_service.dart';
 import 'package:moodie/common/loadingpage.dart';
 import '../services/authentication/auth_service.dart';
-import 'package:auto_size_text/auto_size_text.dart';
 
 class Profile extends StatefulWidget {
   String userId;
@@ -20,7 +19,6 @@ class _ProfileState extends State<Profile> {
   final AuthService _auth = AuthService();
   final FirestoreService _fss = FirestoreService();
   final TmdbService _tmdb = TmdbService();
-  late final Comment _comment;
 
   List _listMovieComments = [];
   bool _loading = true;
@@ -113,7 +111,7 @@ class _ProfileState extends State<Profile> {
   void initState() {
     super.initState();
     _uid = widget.userId;
-    loadUserInfo();
+    //loadUserInfo();
   }
 
   @override
