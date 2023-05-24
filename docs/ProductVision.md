@@ -14,5 +14,5 @@ An app that that provides you with a way to match your preferences to a show, si
 
 ### Assumptions and dependencies
 
-- IMDB database
+- TMDB database
 - Use of the app by an acceptable amount of people to allow more reliability in the moods attributed to each movie
