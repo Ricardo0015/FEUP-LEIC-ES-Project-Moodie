@@ -1,15 +1,16 @@
 ## Architecture and Design
 
 ### Logical architecture
-- Movies and moods UI - Refers to the user interface (his interaction with the app)
+- Movies and moods UI - Refers to the user interface (their interaction with the app)
 - Movies and Moods display logic - Refers to the logic of how the information is displayed to the user
-- Movies and Moods database schema - Refers to the schema of how to store and organize data in a database
-- IMDB API - Refers to the IMDB analysis in order to use the movie data to be able to show it on the app
+- Firestore - Refers to the provider of our databases (movies, comments and users)
+- Firebase Authentication - Refers to the provider of our authentication services
+- TMDB API - Refers to the TMDB interface in order to display movie data in the app
+- Gravatar - Refers to the API that manages and provides users' profile pictures
 
 <p align="center" justify="center">
-  <img width="469" alt="image" src="https://user-images.githubusercontent.com/93601984/235800110-381da09c-9744-4b26-9c83-e4a415334a65.png">
+  <img width="469" alt="image" src="https://github.com/FEUP-LEIC-ES-2022-23/2LEIC13T2/assets/114681434/15ee2aae-458e-4e56-8715-3ce3b86387ab">
 </p>
-
 
 ### Physical architecture
 
