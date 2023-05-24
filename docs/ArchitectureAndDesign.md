@@ -1,7 +1,7 @@
 ## Architecture and Design
 
 ### Logical architecture
-- Movies and moods UI - Refers to the user interface (their interaction with the app)
+- Movies and Moods UI - Refers to the user interface (their interaction with the app)
 - Movies and Moods display logic - Refers to the logic of how the information is displayed to the user
 - Firestore - Refers to the provider of our databases (movies, comments and users)
 - Firebase Authentication - Refers to the provider of our authentication services
@@ -18,21 +18,18 @@
 
 - Flutter - Framework for mobile applications, used to create the app
 - Dart - Programming language, used by flutter
-- NoSQL - Relational database management system based on SQL, used to store data
-- API - Communication between two or more computers, necessary to use information from IMDB
+- API - Communication between two or more computers, necessary to use information from TMDB
 
 #### Short description
 
-- Moodie application - Refers to the application used by each user
-- UI - Refers to how the information will appear to the user
-- Business logic services - Refers to the services responsible for determining how data can be created, stored, and changed
-- Database - Refers to the database used to store profile information, movies, comments and moods
-- IMDB API - As stated above, the API is necessary to use information from IMDB
+- Moodie Application - Refers to the application running on each users' device
+- TMDB API Server - Refers to the API server, which stores movie information from TMDB
+- Firestore Server - Refers to the firestore server used to store profile information, movies and comments
+- Firebase Authentication Server - Refers to the firebase authentication server, used to store users and their authentication state
 
 <p align="center" justify="center">
-  <img width="397" alt="image" src="https://user-images.githubusercontent.com/93601984/235799228-efc9d912-a331-47f5-8bc1-b2c53c8e6261.png">
+  <img width="397" alt="image" src="https://github.com/FEUP-LEIC-ES-2022-23/2LEIC13T2/assets/114681434/763c80f0-a417-4ade-8026-13958a902e29">
 </p>
-
 
 ### Vertical prototype
 
