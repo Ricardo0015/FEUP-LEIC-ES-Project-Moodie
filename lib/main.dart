@@ -71,7 +71,7 @@ class _HomepageState extends State<Homepage> {
         child: Scaffold(
           backgroundColor: Colors.transparent,
           appBar: const Header(includeBackButton: false),
-          body: Column(
+          body: ListView(
             children: <Widget>[
               SearchBar(tmdb: _tmdb, fss: _fss),
               Padding(

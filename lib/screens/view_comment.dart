@@ -190,7 +190,7 @@ class _ViewCommentState extends State<ViewComment> {
         body: Padding(
           padding: const EdgeInsets.all(20.0),
           child: SafeArea(
-            child: Column(
+            child: ListView(
               children: [
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,

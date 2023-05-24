@@ -82,7 +82,7 @@ class _WriteCommentState extends State<WriteComment> {
         body: Padding(
           padding: const EdgeInsets.all(20.0),
           child: SafeArea(
-            child: Column(
+            child: ListView(
               children: [
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
