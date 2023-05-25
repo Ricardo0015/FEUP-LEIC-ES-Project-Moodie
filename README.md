@@ -19,14 +19,12 @@ So far, contributions are exclusively made by the initial team, but we hope to o
 
 Please contact us! 
 
+**Warning:** To run acceptance tests, please make sure you are logged out! And keep in mind register acceptance tests will only work once, because after successfully registering an account, the test email will already be in use. and generate a warning.
+
 Thank you!
 
 Diogo Monteiro
-
 Matilde Faro
-
 Ricardo Cardoso
-
 Ricardo Leite
-
 Rita Lopes
