@@ -87,7 +87,8 @@ class _SearchResultsState extends State<SearchResults> {
           controller: _scrollController,
           child: NotificationListener(
             onNotification: (ScrollEndNotification notification) {
-              if (notification.metrics.pixels == notification.metrics.maxScrollExtent &&
+              if (notification.metrics.pixels ==
+                      notification.metrics.maxScrollExtent &&
                   !_loading) {
                 setState(() {
                   _page++;
@@ -192,7 +193,7 @@ class _SearchResultsState extends State<SearchResults> {
     if (newQuery) {
       result = (await widget.tmdb.getMovie(_query, _page))['results'];
       setState(() {
-        if (result.isNotEmpty) _listMovies.addAll(result);
+        _listMovies = result;
         _numMovies = _listMovies.length;
       });
     }
