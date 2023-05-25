@@ -7,19 +7,21 @@ Feature: Register checks - The register feature should react appropriately given
     Given I wait until the "signUpScreen" is present
     Given I have "signupEmailField" and "signupUsernameField" and "signupPasswordField"
 
+
   Scenario Outline: email, username and password are valid, the confirm password matches the password and the sign up button is clicked
     When I fill the "signupEmailField" field with "<validEmail>"
     And I fill the "signupUsernameField" field with "<validUsername>"
     And I fill the "signupPasswordField" field with "<validPassword>"
     And I fill the "confirmPasswordField" field with "<validConfirmPassword>"
     And I tap the "submitSignUpButton" button
-    Then I have "profileScreen" on screen
+    Then I wait until the "profileScreen" is present
     Then I tap the "settingsButton" button
     Then I tap the "logoutButton" button
 
     Examples:
       | validEmail      | validUsername | validPassword | validConfirmPassword |
       | abcde@gmail.com | Ricardo       | 123456        | 123456               |
+
 
   Scenario Outline: email, username and password are valid, but the confirm password doesn't match the password and the sign up button is clicked
     When I fill the "signupEmailField" field with "<validEmail>"
@@ -68,7 +70,6 @@ Feature: Register checks - The register feature should react appropriately given
     And I fill the "signupPasswordField" field with "<password>"
     And I fill the "confirmPasswordField" field with "<confirmPassword>"
     And I tap the "submitSignUpButton" button
-    And I tap the "submitLoginButton" button
     Then I expect the text "Enter a valid email address" to be present
     Examples:
       | invalidEmail     | username | password     | confirmPassword |

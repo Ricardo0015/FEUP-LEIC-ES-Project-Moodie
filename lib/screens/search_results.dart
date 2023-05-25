@@ -192,7 +192,7 @@ class _SearchResultsState extends State<SearchResults> {
     if (newQuery) {
       result = (await widget.tmdb.getMovie(_query, _page))['results'];
       setState(() {
-        _listMovies.addAll(result);
+        if (result.isNotEmpty) _listMovies.addAll(result);
         _numMovies = _listMovies.length;
       });
     }

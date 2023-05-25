@@ -36,7 +36,7 @@ class _ProfileState extends State<Profile> {
           surfaceTintColor: const Color.fromRGBO(146, 56, 114, 1),
           insetPadding: const EdgeInsets.symmetric(horizontal: 15),
           shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
           content: Padding(
             padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 0),
             child: Column(
@@ -63,7 +63,7 @@ class _ProfileState extends State<Profile> {
                         color: const Color.fromRGBO(146, 56, 114, 1)),
                     child: const Padding(
                       padding:
-                      EdgeInsets.symmetric(vertical: 10, horizontal: 35),
+                          EdgeInsets.symmetric(vertical: 10, horizontal: 35),
                       child: Text(
                         "Ok",
                         style: TextStyle(
@@ -84,6 +84,8 @@ class _ProfileState extends State<Profile> {
   }
 
   void loadUserInfo() async {
+    await Future.delayed(Duration(seconds: 1));
+
     List<Comment> comments = (await _fss.getUserComments(_uid));
     List movies = [];
 
@@ -95,9 +97,11 @@ class _ProfileState extends State<Profile> {
       Map movie = await _tmdb.getMovieDetails(c.getMovieId());
       movies.add(movie);
     }
+    String displayName;
+    String profilePic;
 
-    String displayName = await _fss.getDisplayNameById(_uid);
-    String profilePic = await _auth.getProfileImageWithUID(160, _uid);
+    displayName = await _fss.getDisplayNameById(_uid);
+    profilePic = await _auth.getProfileImageWithUID(160, _uid);
 
     setState(() {
       _profilePic = profilePic;
@@ -111,7 +115,7 @@ class _ProfileState extends State<Profile> {
   void initState() {
     super.initState();
     _uid = widget.userId;
-    //loadUserInfo();
+    loadUserInfo();
   }
 
   @override
@@ -123,11 +127,11 @@ class _ProfileState extends State<Profile> {
           key: const Key("profileScreen"),
           decoration: const BoxDecoration(
               gradient: LinearGradient(colors: [
-                Color(0xff6F1C54),
-                Color(0xff6F1C54),
-                Color(0xff4A1D3A),
-                Color(0xff281E26),
-              ], begin: Alignment.topCenter, end: Alignment.bottomCenter)),
+            Color(0xff6F1C54),
+            Color(0xff6F1C54),
+            Color(0xff4A1D3A),
+            Color(0xff281E26),
+          ], begin: Alignment.topCenter, end: Alignment.bottomCenter)),
           child: Scaffold(
             backgroundColor: Colors.transparent,
             appBar: AppBar(
@@ -155,72 +159,72 @@ class _ProfileState extends State<Profile> {
               actions: [
                 _auth.getCurrentUid() == _uid
                     ? Builder(
-                  builder: (context) => IconButton(
-                    key: const Key("settingsButton"),
-                    icon: const Icon(Icons.settings),
-                    iconSize: 40.0,
-                    color: Colors.white,
-                    onPressed: () => Scaffold.of(context).openEndDrawer(),
-                    tooltip: MaterialLocalizations.of(context)
-                        .openAppDrawerTooltip,
-                  ),
-                )
+                        builder: (context) => IconButton(
+                          key: const Key("settingsButton"),
+                          icon: const Icon(Icons.settings),
+                          iconSize: 40.0,
+                          color: Colors.white,
+                          onPressed: () => Scaffold.of(context).openEndDrawer(),
+                          tooltip: MaterialLocalizations.of(context)
+                              .openAppDrawerTooltip,
+                        ),
+                      )
                     : const SizedBox(),
               ],
             ),
             endDrawer: _auth.getCurrentUid() == _uid
                 ? Drawer(
-              child: ListView(
-                padding: EdgeInsets.zero,
-                children: [
-                  const SizedBox(
-                    height: 115.0,
-                    child: DrawerHeader(
-                      decoration: BoxDecoration(
-                        color: Color(0xff6F1C54),
-                        borderRadius: BorderRadius.only(
-                            bottomRight: Radius.circular(10.0),
-                            bottomLeft: Radius.circular(10.0)),
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.all(10),
-                        child: Text(
-                          'Settings',
-                          style: TextStyle(
-                            fontFamily: 'Josefin Sans',
-                            fontSize: 30.0,
-                            color: Colors.white,
+                    child: ListView(
+                      padding: EdgeInsets.zero,
+                      children: [
+                        const SizedBox(
+                          height: 115.0,
+                          child: DrawerHeader(
+                            decoration: BoxDecoration(
+                              color: Color(0xff6F1C54),
+                              borderRadius: BorderRadius.only(
+                                  bottomRight: Radius.circular(10.0),
+                                  bottomLeft: Radius.circular(10.0)),
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.all(10),
+                              child: Text(
+                                'Settings',
+                                style: TextStyle(
+                                  fontFamily: 'Josefin Sans',
+                                  fontSize: 30.0,
+                                  color: Colors.white,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
                           ),
-                          textAlign: TextAlign.center,
                         ),
-                      ),
+                        ListTile(
+                          key: const Key("logoutButton"),
+                          leading: const Icon(
+                            Icons.logout,
+                            color: Color.fromRGBO(112, 29, 83, 1),
+                          ),
+                          title: const Text(
+                            'Log out',
+                            style: TextStyle(
+                              fontFamily: 'Josefin Sans',
+                              fontSize: 18.0,
+                            ),
+                          ),
+                          onTap: () async {
+                            await _auth.logOut();
+                            if (context.mounted) {
+                              int count = 0;
+                              Navigator.of(context)
+                                  .popUntil((_) => count++ >= 2);
+                            }
+                          },
+                        ),
+                      ],
                     ),
-                  ),
-                  ListTile(
-                    key: const Key("logoutButton"),
-                    leading: const Icon(
-                      Icons.logout,
-                      color: Color.fromRGBO(112, 29, 83, 1),
-                    ),
-                    title: const Text(
-                      'Log out',
-                      style: TextStyle(
-                        fontFamily: 'Josefin Sans',
-                        fontSize: 18.0,
-                      ),
-                    ),
-                    onTap: () async {
-                      await _auth.logOut();
-                      if (context.mounted) {
-                        int count = 0;
-                        Navigator.of(context)
-                            .popUntil((_) => count++ >= 2);
-                      }
-                    },
-                  ),
-                ],
-              ),
-            )
+                  )
                 : null,
             body: Stack(alignment: AlignmentDirectional.topCenter, children: [
               Padding(
@@ -274,7 +278,7 @@ class _ProfileState extends State<Profile> {
                                         MaterialPageRoute(
                                             builder: (context) => Movie(
                                                 id: _listMovieComments[index]
-                                                ['id'],
+                                                    ['id'],
                                                 tmdb: _tmdb,
                                                 fss: _fss)),
                                       );
@@ -285,23 +289,23 @@ class _ProfileState extends State<Profile> {
                                       child: Container(
                                         clipBehavior: Clip.hardEdge,
                                         height:
-                                        MediaQuery.of(context).size.height *
-                                            0.2,
+                                            MediaQuery.of(context).size.height *
+                                                0.2,
                                         decoration: BoxDecoration(
                                           borderRadius:
-                                          BorderRadius.circular(10.0),
+                                              BorderRadius.circular(10.0),
                                           image: DecorationImage(
                                             image: _listMovieComments[index]
-                                            ['backdrop_path'] ==
-                                                null
+                                                        ['backdrop_path'] ==
+                                                    null
                                                 ? const AssetImage(
-                                                'assets/images/noPreview.jpg')
-                                            as ImageProvider<Object>
+                                                        'assets/images/noPreview.jpg')
+                                                    as ImageProvider<Object>
                                                 : NetworkImage(
-                                                _tmdb.buildBackdropUrl(
-                                                    _listMovieComments[
-                                                    index]
-                                                    ['backdrop_path'])),
+                                                    _tmdb.buildBackdropUrl(
+                                                        _listMovieComments[
+                                                                index]
+                                                            ['backdrop_path'])),
                                             fit: BoxFit.cover,
                                           ),
                                         ),
@@ -312,7 +316,7 @@ class _ProfileState extends State<Profile> {
                                                 10.0, 5.0, 10.0, 5.0),
                                             decoration: BoxDecoration(
                                               borderRadius:
-                                              BorderRadius.circular(10.0),
+                                                  BorderRadius.circular(10.0),
                                               color: const Color.fromRGBO(
                                                   207, 185, 66, 1),
                                             ),
@@ -321,7 +325,7 @@ class _ProfileState extends State<Profile> {
                                                   left: 15.0, right: 15.0),
                                               child: Text(
                                                 _listMovieComments[index]
-                                                ['title'],
+                                                    ['title'],
                                                 style: const TextStyle(
                                                   fontFamily: 'Josefin Sans',
                                                   fontWeight: FontWeight.bold,
@@ -345,7 +349,6 @@ class _ProfileState extends State<Profile> {
               ),
               InkWell(
                 onTap: () {
-
                   profilePicturePopup(context, okClick: () {
                     Navigator.pop(context);
                   });
@@ -355,7 +358,7 @@ class _ProfileState extends State<Profile> {
                   width: 160,
                   decoration: BoxDecoration(
                     border:
-                    Border.all(color: const Color(0xff6F1C54), width: 15.0),
+                        Border.all(color: const Color(0xff6F1C54), width: 15.0),
                     shape: BoxShape.circle,
                   ),
                   child: Container(
